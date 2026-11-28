@@ -20,7 +20,7 @@ As versões exatas das dependências estão registradas em [package-lock.json](p
 ## Funcionalidades
 
 - Apresentação pessoal e links para e-mail, LinkedIn, GitHub e Behance.
-- Oito projetos nesta ordem: Flui, Notare, Jardimental, Estelar, SportsX, Emojis!, ReUse e Iara Games. Em desktop, a grade abre com quatro cards e os demais ficam na rolagem da área de projetos. Em telas menores, todos seguem a rolagem da página.
+- Oito projetos nesta ordem: Flui, Notare, Jardimental, Estelar, SportsX, Emojis!, ReUse e Iara Games. Em desktop, a grade abre com quatro cards completos e uma faixa de 4 px das duas imagens seguintes. Em telas menores, o botão “Ver mais projetos” expande a lista.
 - Cards que abrem modais com descrição completa, tecnologias, créditos quando aplicáveis e links externos.
 - Galerias com três imagens por projeto, navegação circular anterior/próxima e indicação da posição atual.
 - Rotação automática das imagens a cada cinco segundos, interrompida ao navegar manualmente, focar os controles da galeria ou entrar com o ponteiro na área da imagem. A navegação manual continua disponível com movimento reduzido ou animações pausadas.
@@ -135,7 +135,7 @@ Os destinos de repositórios, páginas e protótipos estão definidos nos dados 
 
 O [workflow](.github/workflows/portfolio.yml) executa `npm ci`, TypeScript e build em pushes para `main` e `testes`, em pull requests destinados a `main` e por acionamento manual. A preparação e a publicação no GitHub Pages estão condicionadas à referência `main` e a eventos que não sejam pull requests.
 
-A versão 2.25.0 amplia a curadoria para oito projetos e usa a estrutura de modais da série 2.24.
+A série 2.25 amplia a curadoria para oito projetos e usa a estrutura de modais da série 2.24.
 
 ## Limitações conhecidas
 

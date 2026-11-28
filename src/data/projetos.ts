@@ -16,8 +16,8 @@ import estelar2 from '../assets/imagens/modais/estelar-2.webp';
 import estelar3 from '../assets/imagens/modais/estelar-3.webp';
 import capaSportsx from '../assets/imagens/capa-sportsx.webp';
 import sportsx1 from '../assets/imagens/modais/sportsx-1.webp';
-import sportsx2 from '../assets/imagens/modais/sportsx-galeria-2.jpg';
-import sportsx3 from '../assets/imagens/modais/sportsx-galeria-3.jpg';
+import sportsx2 from '../assets/imagens/modais/sportsx-2.webp';
+import sportsx3 from '../assets/imagens/modais/sportsx-3.webp';
 import capaEmojis from '../assets/imagens/capa-emojis.png';
 import emojis1 from '../assets/imagens/modais/emojis-galeria-1.jpg';
 import emojis2 from '../assets/imagens/modais/emojis-galeria-2.png';
@@ -28,8 +28,8 @@ import reuse2 from '../assets/imagens/modais/reuse-galeria-2.jpg';
 import reuse3 from '../assets/imagens/modais/reuse-galeria-3.png';
 import capaIaragames from '../assets/imagens/capa-iara.webp';
 import iaragames1 from '../assets/imagens/modais/iara-1.webp';
-import iaragames2 from '../assets/imagens/modais/iara-games-galeria-2.jpg';
-import iaragames3 from '../assets/imagens/modais/iara-games-galeria-3.jpg';
+import iaragames2 from '../assets/imagens/modais/iara-2.webp';
+import iaragames3 from '../assets/imagens/modais/iara-3.webp';
 import type { ColaboradorProjeto, Projeto } from '../types/projeto';
 
 const colaboradores = {
@@ -156,8 +156,8 @@ export const projetos: Projeto[] = [
     textoAlternativo: "Atleta praticando escalada ao lado de cards de modalidades esportivas.",
     imagensModal: [
       { src: sportsx1, textoAlternativo: "Apresentação visual do SportsX com escalada e cards de modalidades." },
-      { src: sportsx2, textoAlternativo: "Tela do SportsX que apresenta a modalidade slackline." },
-      { src: sportsx3, textoAlternativo: "Mapa demonstrativo do SportsX com um local de prática selecionado." },
+      { src: sportsx2, textoAlternativo: "Telas do SportsX com modalidades esportivas, página inicial e perfil de praticante" },
+      { src: sportsx3, textoAlternativo: "Telas do SportsX com detalhes de modalidade, área para patrocinadores e formulário de contato" },
     ],
     tags: ["HTML", "CSS", "JavaScript", "Leaflet", "OpenStreetMap", "Figma"],
     links: [
@@ -225,8 +225,8 @@ export const projetos: Projeto[] = [
     textoAlternativo: "Personagem Iara ao lado de capas de jogos brasileiros.",
     imagensModal: [
       { src: iaragames1, textoAlternativo: "Ilustração da Iara ao lado de capas de jogos no estudo de caso." },
-      { src: iaragames2, textoAlternativo: "Ficha de Chroma Squad com galeria, descrição e dados do jogo." },
-      { src: iaragames3, textoAlternativo: "Tela de cadastro simulado da Iara Games com aviso de dados fictícios." },
+      { src: iaragames2, textoAlternativo: "Telas da Iara Games com página inicial, fórum e perfil da personagem" },
+      { src: iaragames3, textoAlternativo: "Telas da Iara Games com detalhes de jogos, catálogo e página de compra" },
     ],
     tags: ["HTML", "CSS", "JavaScript", "Bootstrap", "Node-RED Dashboard"],
     links: [
