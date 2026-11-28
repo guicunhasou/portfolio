@@ -507,6 +507,22 @@ function ModalProjeto({
               {contribuicao.map((paragrafo) => (
                 <p key={paragrafo}>{paragrafo}</p>
               ))}
+              {projeto.reconhecimento && (
+                <p>
+                  <a
+                    className="link-discreto"
+                    href={projeto.reconhecimento.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {projeto.reconhecimento.rotulo}
+                    <span className="somente-leitor">
+                      {' '}
+                      ({traducao.geral.abreNovaAba})
+                    </span>
+                  </a>
+                </p>
+              )}
             </div>
           </div>
         </div>

@@ -47,16 +47,18 @@ function SecaoProjetos({
           <h2 id="titulo-projetos">{traducao.projetos.tituloSecao}</h2>
         </header>
 
-        <ul className="lista-cards-projetos">
-          {projetosVisiveis.map((projeto) => (
-            <li className="item-projeto" key={projeto.id}>
-              <CardProjeto
-                projeto={projeto}
-                aoAbrirDetalhes={abrirModal}
-              />
-            </li>
-          ))}
-        </ul>
+        <div className="rolagem-projetos">
+          <ul className="lista-cards-projetos" role="list">
+            {projetosVisiveis.map((projeto) => (
+              <li className="item-projeto" key={projeto.id}>
+                <CardProjeto
+                  projeto={projeto}
+                  aoAbrirDetalhes={abrirModal}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       {projetoSelecionado && (

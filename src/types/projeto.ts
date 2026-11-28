@@ -22,6 +22,7 @@ export type Projeto = {
   descricaoCompleta: string;
   contribuicao?: string[];
   colaboradores?: ColaboradorProjeto[];
+  reconhecimento?: { rotulo: string; url: string };
   imagem?: string;
   textoAlternativo: string;
   imagensModal?: ImagemModalProjeto[];

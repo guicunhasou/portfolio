@@ -20,7 +20,7 @@ As versões exatas das dependências estão registradas em [package-lock.json](p
 ## Funcionalidades
 
 - Apresentação pessoal e links para e-mail, LinkedIn, GitHub e Behance.
-- Quatro projetos: Estelar, SportsX, Jardimental e Iara Games.
+- Oito projetos nesta ordem: Flui, Notare, Jardimental, Estelar, SportsX, Emojis!, ReUse e Iara Games. Em desktop, a grade abre com quatro cards e os demais ficam na rolagem da área de projetos. Em telas menores, todos seguem a rolagem da página.
 - Cards que abrem modais com descrição completa, tecnologias, créditos quando aplicáveis e links externos.
 - Galerias com três imagens por projeto, navegação circular anterior/próxima e indicação da posição atual.
 - Rotação automática das imagens a cada cinco segundos, interrompida ao navegar manualmente, focar os controles da galeria ou entrar com o ponteiro na área da imagem. A navegação manual continua disponível com movimento reduzido ou animações pausadas.
@@ -124,7 +124,7 @@ Esses recursos descrevem a implementação existente e não representam uma decl
 
 ## Projetos acadêmicos e demonstrações
 
-Estelar, SportsX e Iara Games são apresentados como trabalhos desenvolvidos em equipe, com créditos e descrições de contribuição individual. Jardimental é um estudo de caso de UX/UI com foco em prototipação. As imagens mostram interfaces dos trabalhos; não significam que todas as funcionalidades ilustradas estejam disponíveis nesta aplicação.
+Os trabalhos em equipe apresentam créditos e contribuições individuais. Jardimental é um estudo de caso de UX/UI com foco em prototipação. Emojis! é apresentado como estudo visual e ReUse tem demonstração em vídeo.
 
 Os destinos de repositórios, páginas e protótipos estão definidos nos dados dos projetos. O portfólio encaminha para esses materiais externos e não executa suas aplicações. A disponibilidade e as permissões de acesso de demonstrações, Figma e demais serviços podem variar.
 
@@ -135,7 +135,7 @@ Os destinos de repositórios, páginas e protótipos estão definidos nos dados 
 
 O [workflow](.github/workflows/portfolio.yml) executa `npm ci`, TypeScript e build em pushes para `main` e `testes`, em pull requests destinados a `main` e por acionamento manual. A preparação e a publicação no GitHub Pages estão condicionadas à referência `main` e a eventos que não sejam pull requests.
 
-Esta versão reúne as correções de rolagem e fechamento dos modais, navegação manual das galerias, descrições de contribuições individuais, contraste do rodapé e metadados do domínio oficial. A configuração legada do GitHub Pages foi preservada.
+A versão 2.25.0 amplia a curadoria para oito projetos e usa a estrutura de modais da série 2.24.
 
 ## Limitações conhecidas
 
@@ -143,6 +143,5 @@ Esta versão reúne as correções de rolagem e fechamento dos modais, navegaç�
 - Os modais dependem de suporte nativo a `<dialog>`, `showModal()` e recursos modernos de CSS, incluindo unidades `dvh`. Não há polyfill configurado.
 - Não há navegação por gestos de swipe nas galerias; a navegação manual usa os botões anterior e próxima.
 - O contraste do rodapé foi conferido nos temas claro e escuro; os cálculos de cores não equivalem a uma auditoria completa de acessibilidade.
-- A validação local incluiu TypeScript, build, os quatro modais em três tamanhos, galerias por teclado, fechamento por Escape e retorno de foco. Toque em dispositivos físicos e leitores de tela não foram validados.
 
-Antes de homologar uma versão, confira os quatro modais, a rolagem até os links em telas baixas, a navegação das galerias, os cinco idiomas, os dois temas, o teclado e as preferências de movimento. Inclua telas estreitas e texto ampliado nos testes manuais.
+Antes de homologar uma versão, confira a rolagem e a ordem dos oito cards, seus modais, a rolagem até os links em telas baixas, a navegação das galerias, os cinco idiomas, os dois temas, o teclado e as preferências de movimento. Inclua telas estreitas e texto ampliado nos testes manuais.
