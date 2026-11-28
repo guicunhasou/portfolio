@@ -46,6 +46,8 @@ type TraducaoInterface = {
   };
   projetos: {
     tituloSecao: string;
+    verMaisProjetos: string;
+    verMenosProjetos: string;
     verDetalhes: string;
     fechar: string;
     colaboracaoCom: string;
@@ -128,6 +130,8 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
     },
     projetos: {
       tituloSecao: 'Projetos selecionados',
+      verMaisProjetos: 'Ver mais projetos',
+      verMenosProjetos: 'Ver menos projetos',
       verDetalhes: 'Ver detalhes de',
       fechar: 'Fechar',
       colaboracaoCom: 'em colaboração com',
@@ -208,6 +212,8 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
     },
     projetos: {
       tituloSecao: 'Selected projects',
+      verMaisProjetos: 'Show more projects',
+      verMenosProjetos: 'Show fewer projects',
       verDetalhes: 'View details for',
       fechar: 'Close',
       colaboracaoCom: 'in collaboration with',
@@ -288,6 +294,8 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
     },
     projetos: {
       tituloSecao: 'Proyectos seleccionados',
+      verMaisProjetos: 'Ver más proyectos',
+      verMenosProjetos: 'Ver menos proyectos',
       verDetalhes: 'Ver detalles de',
       fechar: 'Cerrar',
       colaboracaoCom: 'en colaboración con',
@@ -368,6 +376,8 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
     },
     projetos: {
       tituloSecao: 'Projets sélectionnés',
+      verMaisProjetos: 'Voir plus de projets',
+      verMenosProjetos: 'Voir moins de projets',
       verDetalhes: 'Voir les détails de',
       fechar: 'Fermer',
       colaboracaoCom: 'en collaboration avec',
@@ -448,6 +458,8 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
     },
     projetos: {
       tituloSecao: 'Ausgewählte Projekte',
+      verMaisProjetos: 'Mehr Projekte anzeigen',
+      verMenosProjetos: 'Weniger Projekte anzeigen',
       verDetalhes: 'Details anzeigen für',
       fechar: 'Schließen',
       colaboracaoCom: 'in Zusammenarbeit mit',
@@ -535,8 +547,8 @@ const traducoesProjetos: Record<IdiomaTraduzido, Record<string, TraducaoProjeto>
       textoAlternativo: "A climber beside cards for different sports.",
       textosAlternativosModal: [
         "SportsX artwork with climbing and cards for different sports.",
-        "SportsX screen introducing slacklining.",
-        "Sample SportsX map with a practice location selected.",
+        "SportsX screens with sports categories, home page and athlete profile",
+        "SportsX screens with sport details, sponsor area and contact form",
       ],
       rotulosLinks: ["Open demo", "View source"],
     },
@@ -568,8 +580,8 @@ const traducoesProjetos: Record<IdiomaTraduzido, Record<string, TraducaoProjeto>
       textoAlternativo: "Iara character beside covers of Brazilian games.",
       textosAlternativosModal: [
         "Illustration of Iara beside game covers.",
-        "Chroma Squad detail page with gallery and game information.",
-        "Simulated Iara Games sign-up screen with a fictional-data notice.",
+        "Iara Games screens with home page, forum and character profile",
+        "Iara Games screens with game details, catalog and purchase page",
       ],
       rotulosLinks: ["Open demo", "View source"],
     },
@@ -626,8 +638,8 @@ const traducoesProjetos: Record<IdiomaTraduzido, Record<string, TraducaoProjeto>
       textoAlternativo: "Una persona escalando junto a fichas de diferentes deportes.",
       textosAlternativosModal: [
         "Presentación de SportsX con escalada y fichas de modalidades.",
-        "Pantalla de SportsX que presenta el slackline.",
-        "Mapa de SportsX con un lugar de práctica seleccionado.",
+        "Pantallas de SportsX con modalidades deportivas, página inicial y perfil de deportista",
+        "Pantallas de SportsX con detalles de modalidad, área para patrocinadores y formulario de contacto",
       ],
       rotulosLinks: ["Abrir demostración", "Ver código"],
     },
@@ -659,8 +671,8 @@ const traducoesProjetos: Record<IdiomaTraduzido, Record<string, TraducaoProjeto>
       textoAlternativo: "Personaje de Iara junto a portadas de juegos brasileños.",
       textosAlternativosModal: [
         "Ilustración de Iara junto a portadas de juegos.",
-        "Ficha de Chroma Squad con galería e información del juego.",
-        "Pantalla de registro simulado de Iara Games con aviso de datos ficticios.",
+        "Pantallas de Iara Games con página inicial, foro y perfil del personaje",
+        "Pantallas de Iara Games con detalles de juegos, catálogo y página de compra",
       ],
       rotulosLinks: ["Abrir demostración", "Ver código"],
     },
@@ -717,8 +729,8 @@ const traducoesProjetos: Record<IdiomaTraduzido, Record<string, TraducaoProjeto>
       textoAlternativo: "Une personne pratique l’escalade à côté de cartes présentant d’autres sports.",
       textosAlternativosModal: [
         "Visuel SportsX avec escalade et cartes de disciplines.",
-        "Écran de SportsX présentant la slackline.",
-        "Carte de démonstration SportsX avec un lieu de pratique sélectionné.",
+        "Écrans de SportsX avec disciplines sportives, page d’accueil et profil de pratiquant",
+        "Écrans de SportsX avec détails d’une discipline, espace sponsors et formulaire de contact",
       ],
       rotulosLinks: ["Ouvrir la démo", "Voir le code"],
     },
@@ -750,8 +762,8 @@ const traducoesProjetos: Record<IdiomaTraduzido, Record<string, TraducaoProjeto>
       textoAlternativo: "Personnage d’Iara à côté de jaquettes de jeux brésiliens.",
       textosAlternativosModal: [
         "Illustration d’Iara à côté de jaquettes de jeux.",
-        "Fiche Chroma Squad avec galerie et informations sur le jeu.",
-        "Écran d’inscription simulée d’Iara Games avec un avis sur les données fictives.",
+        "Écrans d’Iara Games avec page d’accueil, forum et profil du personnage",
+        "Écrans d’Iara Games avec détails des jeux, catalogue et page d’achat",
       ],
       rotulosLinks: ["Ouvrir la démo", "Voir le code"],
     },
@@ -808,8 +820,8 @@ const traducoesProjetos: Record<IdiomaTraduzido, Record<string, TraducaoProjeto>
       textoAlternativo: "Eine kletternde Person neben Karten für verschiedene Sportarten.",
       textosAlternativosModal: [
         "SportsX-Visual mit Klettern und Karten verschiedener Sportarten.",
-        "SportsX-Bildschirm zur Einführung in Slacklining.",
-        "SportsX-Demokarte mit ausgewähltem Übungsort.",
+        "SportsX-Bildschirme mit Sportarten, Startseite und Profil eines Sportlers",
+        "SportsX-Bildschirme mit Sportdetails, Sponsorenbereich und Kontaktformular",
       ],
       rotulosLinks: ["Demo öffnen", "Quellcode ansehen"],
     },
@@ -841,8 +853,8 @@ const traducoesProjetos: Record<IdiomaTraduzido, Record<string, TraducaoProjeto>
       textoAlternativo: "Iara-Figur neben Covern brasilianischer Spiele.",
       textosAlternativosModal: [
         "Illustration von Iara neben Spielcovern.",
-        "Detailseite zu Chroma Squad mit Galerie und Spielinformationen.",
-        "Simulierte Registrierung von Iara Games mit Hinweis auf fiktive Daten.",
+        "Iara-Games-Bildschirme mit Startseite, Forum und Profil der Figur",
+        "Iara-Games-Bildschirme mit Spieldetails, Katalog und Kaufseite",
       ],
       rotulosLinks: ["Demo öffnen", "Quellcode ansehen"],
     },
