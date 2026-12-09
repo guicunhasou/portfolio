@@ -18,9 +18,10 @@ function SecaoProjetos({
     useState<string | null>(null);
   const [projetosExpandidos, setProjetosExpandidos] = useState(false);
   const acionadorModalRef = useRef<HTMLButtonElement | null>(null);
-  const projetosTraduzidos = projetos.map((projeto) =>
-    traduzirProjeto(projeto, idioma),
-  );
+  // Emojis! permanece cadastrado para uma versão futura.
+  const projetosTraduzidos = projetos
+    .filter((projeto) => projeto.id !== "emojis")
+    .map((projeto) => traduzirProjeto(projeto, idioma));
   const projetoSelecionado =
     projetosTraduzidos.find(({ id }) => id === idProjetoSelecionado) ?? null;
 
