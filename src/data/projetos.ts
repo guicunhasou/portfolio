@@ -150,7 +150,7 @@ export const projetos: Projeto[] = [
     id: "sportsx",
     nome: "SportsX",
     descricaoCurta: "Plataforma web para descobrir esportes pouco divulgados.",
-    descricaoCompleta: "Criamos o SportsX em equipe no Enterprise Challenge da FIAP com Concentrix e Google. O protótipo conecta modalidades a locais de prática e apresenta a proposta de comunidade. Contribuí com JavaScript e documentação, incluindo o carrossel circular de depoimentos e melhorias na navegação e na busca.",
+    descricaoCompleta: "Criamos o SportsX em equipe no Enterprise Challenge da FIAP com Concentrix e Google. O protótipo conecta modalidades a locais de prática e apresenta a proposta de comunidade. Contribuí com JavaScript e documentação, incluindo o carrossel circular de depoimentos e melhorias na navegação e na busca. O projeto conquistou o 2º lugar no FIAP NEXT 2025.",
     colaboradores: [colaboradores.isa, colaboradores.kauane, colaboradores.matheus, colaboradores.mirna],
     imagem: capaSportsx,
     textoAlternativo: "Atleta praticando escalada ao lado de cards de modalidades esportivas.",
