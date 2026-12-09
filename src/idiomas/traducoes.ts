@@ -543,7 +543,7 @@ const traducoesProjetos: Record<IdiomaTraduzido, Record<string, TraducaoProjeto>
     },
     "sportsx": {
       descricaoCurta: "A Web platform for discovering lesser-known sports.",
-      descricaoCompleta: "Our team created SportsX for FIAP’s Enterprise Challenge with Concentrix and Google. The prototype connects sports with places to practice and illustrates the community concept. I contributed JavaScript and documentation, including the circular testimonial carousel and improvements to navigation and search.",
+      descricaoCompleta: "Our team created SportsX for FIAP’s Enterprise Challenge with Concentrix and Google. The prototype connects sports with places to practice and illustrates the community concept. I contributed JavaScript and documentation, including the circular testimonial carousel and improvements to navigation and search. The project took second place at FIAP NEXT 2025.",
       textoAlternativo: "A climber beside cards for different sports.",
       textosAlternativosModal: [
         "SportsX artwork with climbing and cards for different sports.",
@@ -634,7 +634,7 @@ const traducoesProjetos: Record<IdiomaTraduzido, Record<string, TraducaoProjeto>
     },
     "sportsx": {
       descricaoCurta: "Plataforma web para descubrir deportes poco difundidos.",
-      descricaoCompleta: "Creamos SportsX en equipo para el Enterprise Challenge de FIAP con Concentrix y Google. El prototipo conecta modalidades con lugares de práctica y presenta la propuesta de comunidad. Contribuí con JavaScript y documentación, incluidos el carrusel circular de testimonios y mejoras en navegación y búsqueda.",
+      descricaoCompleta: "Creamos SportsX en equipo para el Enterprise Challenge de FIAP con Concentrix y Google. El prototipo conecta modalidades con lugares de práctica y presenta la propuesta de comunidad. Contribuí con JavaScript y documentación, incluidos el carrusel circular de testimonios y mejoras en navegación y búsqueda. El proyecto obtuvo el segundo puesto en FIAP NEXT 2025.",
       textoAlternativo: "Una persona escalando junto a fichas de diferentes deportes.",
       textosAlternativosModal: [
         "Presentación de SportsX con escalada y fichas de modalidades.",
@@ -725,7 +725,7 @@ const traducoesProjetos: Record<IdiomaTraduzido, Record<string, TraducaoProjeto>
     },
     "sportsx": {
       descricaoCurta: "Une plateforme Web pour découvrir des sports peu médiatisés.",
-      descricaoCompleta: "Nous avons créé SportsX pour l’Enterprise Challenge de la FIAP avec Concentrix et Google. Le prototype relie les disciplines aux lieux de pratique et présente le projet de communauté. J’ai contribué au JavaScript et à la documentation, notamment au carrousel circulaire de témoignages et à l’amélioration de la navigation et de la recherche.",
+      descricaoCompleta: "Nous avons créé SportsX pour l’Enterprise Challenge de la FIAP avec Concentrix et Google. Le prototype relie les disciplines aux lieux de pratique et présente le projet de communauté. J’ai contribué au JavaScript et à la documentation, notamment au carrousel circulaire de témoignages et à l’amélioration de la navigation et de la recherche. Le projet a obtenu la deuxième place au FIAP NEXT 2025.",
       textoAlternativo: "Une personne pratique l’escalade à côté de cartes présentant d’autres sports.",
       textosAlternativosModal: [
         "Visuel SportsX avec escalade et cartes de disciplines.",
@@ -816,7 +816,7 @@ const traducoesProjetos: Record<IdiomaTraduzido, Record<string, TraducaoProjeto>
     },
     "sportsx": {
       descricaoCurta: "Eine Webplattform zur Entdeckung weniger bekannter Sportarten.",
-      descricaoCompleta: "Wir entwickelten SportsX für die Enterprise Challenge der FIAP mit Concentrix und Google. Der Prototyp verbindet Sportarten mit passenden Orten und zeigt das Community-Konzept. Ich arbeitete an JavaScript und Dokumentation mit, darunter am Karussell für Erfahrungsberichte sowie an Navigation und Suche.",
+      descricaoCompleta: "Wir entwickelten SportsX für die Enterprise Challenge der FIAP mit Concentrix und Google. Der Prototyp verbindet Sportarten mit passenden Orten und zeigt das Community-Konzept. Ich arbeitete an JavaScript und Dokumentation mit, darunter am Karussell für Erfahrungsberichte sowie an Navigation und Suche. Das Projekt belegte beim FIAP NEXT 2025 den zweiten Platz.",
       textoAlternativo: "Eine kletternde Person neben Karten für verschiedene Sportarten.",
       textosAlternativosModal: [
         "SportsX-Visual mit Klettern und Karten verschiedener Sportarten.",

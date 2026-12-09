@@ -66,10 +66,10 @@ O [App.tsx](src/App.tsx) reúne os componentes e usa um portal para posicionar o
 - Node.js compatível com `^20.19.0 || >=22.12.0`, conforme o campo `engines` do [package.json](package.json). O workflow utiliza Node.js 22.
 - npm e acesso à rede para instalar as dependências.
 
-Para obter a branch de desenvolvimento:
+Para obter o repositório:
 
 ```bash
-git clone --branch testes https://github.com/guicunhasou/portfolio.git
+git clone https://github.com/guicunhasou/portfolio.git
 cd portfolio
 npm ci
 npm run dev
