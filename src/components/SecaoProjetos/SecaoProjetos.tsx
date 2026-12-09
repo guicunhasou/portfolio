@@ -15,15 +15,15 @@ function SecaoProjetos({
 }: PropriedadesSecaoProjetos) {
   const { idioma, traducao } = useIdioma();
   const [idProjetoSelecionado, setIdProjetoSelecionado] =
-  useState<string | null>(null);
+    useState<string | null>(null);
+  const [projetosExpandidos, setProjetosExpandidos] = useState(false);
   const acionadorModalRef = useRef<HTMLButtonElement | null>(null);
-  const projetosVisiveis = projetos.map((projeto) =>
-    traduzirProjeto(projeto, idioma),
-  );
+  // Emojis! permanece cadastrado para uma versão futura.
+  const projetosTraduzidos = projetos
+    .filter((projeto) => projeto.id !== "emojis")
+    .map((projeto) => traduzirProjeto(projeto, idioma));
   const projetoSelecionado =
-  projetosVisiveis.find(
-    ({ id }) => id === idProjetoSelecionado,
-  ) ?? null;
+    projetosTraduzidos.find(({ id }) => id === idProjetoSelecionado) ?? null;
 
   const abrirModal = (projeto: Projeto, acionador: HTMLButtonElement) => {
     acionadorModalRef.current = acionador;
@@ -36,6 +36,16 @@ function SecaoProjetos({
     setIdProjetoSelecionado(null);
   };
 
+  const renderizarLista = (lista: Projeto[]) => (
+    <ul className="lista-cards-projetos" role="list">
+      {lista.map((projeto) => (
+        <li className="item-projeto" key={projeto.id}>
+          <CardProjeto projeto={projeto} aoAbrirDetalhes={abrirModal} />
+        </li>
+      ))}
+    </ul>
+  );
+
   return (
     <>
       <section
@@ -47,16 +57,29 @@ function SecaoProjetos({
           <h2 id="titulo-projetos">{traducao.projetos.tituloSecao}</h2>
         </header>
 
-        <ul className="lista-cards-projetos">
-          {projetosVisiveis.map((projeto) => (
-            <li className="item-projeto" key={projeto.id}>
-              <CardProjeto
-                projeto={projeto}
-                aoAbrirDetalhes={abrirModal}
-              />
-            </li>
-          ))}
-        </ul>
+        <div className="rolagem-projetos">
+          {renderizarLista(projetosTraduzidos.slice(0, 4))}
+          <button
+            type="button"
+            className="botao-acao botao-completo alternar-projetos"
+            aria-controls="projetos-adicionais"
+            aria-expanded={projetosExpandidos}
+            onClick={() => setProjetosExpandidos((expandido) => !expandido)}
+          >
+            {projetosExpandidos
+              ? traducao.projetos.verMenosProjetos
+              : traducao.projetos.verMaisProjetos}
+          </button>
+          <div
+            id="projetos-adicionais"
+            className="projetos-adicionais"
+            data-expandido={projetosExpandidos}
+          >
+            <div className="recorte-projetos-adicionais">
+              {renderizarLista(projetosTraduzidos.slice(4))}
+            </div>
+          </div>
+        </div>
       </section>
 
       {projetoSelecionado && (

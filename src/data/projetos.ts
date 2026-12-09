@@ -1,235 +1,241 @@
-import imagemEstelar from "../assets/imagens/capa-estelar.webp";
-import imagemSportsX from "../assets/imagens/capa-sportsx.webp";
-import imagemIaraGames from "../assets/imagens/capa-iara.webp";
-import imagemJardimental from "../assets/imagens/capa-jardimental.webp";
-import estelar1 from "../assets/imagens/modais/estelar-1.webp";
-import estelar2 from "../assets/imagens/modais/estelar-2.webp";
-import estelar3 from "../assets/imagens/modais/estelar-3.webp";
-import sportsx1 from "../assets/imagens/modais/sportsx-1.webp";
-import sportsx2 from "../assets/imagens/modais/sportsx-2.webp";
-import sportsx3 from "../assets/imagens/modais/sportsx-3.webp";
-import jardimental1 from "../assets/imagens/modais/jardimental-1.webp";
-import jardimental2 from "../assets/imagens/modais/jardimental-2.webp";
-import jardimental3 from "../assets/imagens/modais/jardimental-3.webp";
-import iara1 from "../assets/imagens/modais/iara-1.webp";
-import iara2 from "../assets/imagens/modais/iara-2.webp";
-import iara3 from "../assets/imagens/modais/iara-3.webp";
-import type { ColaboradorProjeto, Projeto } from "../types/projeto";
+import flui1 from '../assets/imagens/modais/flui-galeria-1.webp';
+import flui2 from '../assets/imagens/modais/flui-galeria-2.webp';
+import flui3 from '../assets/imagens/modais/flui-galeria-3.webp';
+import notare1 from '../assets/imagens/modais/notare-galeria-1.webp';
+import notare2 from '../assets/imagens/modais/notare-galeria-2.webp';
+import notare3 from '../assets/imagens/modais/notare-galeria-3.webp';
+import capaJardimental from '../assets/imagens/capa-jardimental.webp';
+import jardimental1 from '../assets/imagens/modais/jardimental-1.webp';
+import jardimental2 from '../assets/imagens/modais/jardimental-2.webp';
+import jardimental3 from '../assets/imagens/modais/jardimental-3.webp';
+import capaEstelar from '../assets/imagens/capa-estelar.webp';
+import estelar1 from '../assets/imagens/modais/estelar-1.webp';
+import estelar2 from '../assets/imagens/modais/estelar-2.webp';
+import estelar3 from '../assets/imagens/modais/estelar-3.webp';
+import capaSportsx from '../assets/imagens/capa-sportsx.webp';
+import sportsx1 from '../assets/imagens/modais/sportsx-1.webp';
+import sportsx2 from '../assets/imagens/modais/sportsx-2.webp';
+import sportsx3 from '../assets/imagens/modais/sportsx-3.webp';
+import capaEmojis from '../assets/imagens/capa-emojis.png';
+import emojis1 from '../assets/imagens/modais/emojis-galeria-1.jpg';
+import emojis2 from '../assets/imagens/modais/emojis-galeria-2.png';
+import emojis3 from '../assets/imagens/modais/emojis-galeria-3.png';
+import reuse1 from '../assets/imagens/modais/reuse-galeria-1.webp';
+import reuse2 from '../assets/imagens/modais/reuse-galeria-2.webp';
+import reuse3 from '../assets/imagens/modais/reuse-galeria-3.webp';
+import capaIaragames from '../assets/imagens/capa-iara.webp';
+import iaragames1 from '../assets/imagens/modais/iara-1.webp';
+import iaragames2 from '../assets/imagens/modais/iara-2.webp';
+import iaragames3 from '../assets/imagens/modais/iara-3.webp';
+import type { ColaboradorProjeto, Projeto } from '../types/projeto';
 
-const colaboradorasProjetos: ColaboradorProjeto[] = [
-  {
-    nome: "Isa Alves",
-    url: "https://www.linkedin.com/in/isalvesb/",
-  },
-  {
-    nome: "Kauane Cavalcante",
-    url: "https://www.linkedin.com/in/kauanecavalcante",
-  },
-  {
-    nome: "Mirna Marinho",
-    url: "https://www.linkedin.com/in/amimarinho/",
-  },
-];
+const colaboradores = {
+  isa: { nome: "Isa Alves", url: "https://www.linkedin.com/in/isalvesb/" },
+  kauane: { nome: "Kauane Cavalcante", url: "https://www.linkedin.com/in/kauanecavalcante" },
+  mirna: { nome: "Mirna Marinho", url: "https://www.linkedin.com/in/amimarinho/" },
+  matheus: { nome: "Matheus Dias Gomes Silva" },
+} satisfies Record<string, ColaboradorProjeto>;
 
 export const projetos: Projeto[] = [
   {
-    id: "estelar",
-    nome: "Estelar",
-    descricaoCurta:
-      "App mobile de saúde mental e bem-estar para astronautas em missões de longa duração.",
-    descricaoCompleta:
-      "Criamos o Estelar para a Global Solution Space Connect da FIAP de 2026. O app mobile propõe uma rotina de cuidado emocional para astronautas em missões longas. O check-in registra humor, energia, estresse e sono. Ao longo da missão, os registros se tornam pontos de uma constelação que mostra como o bem-estar evoluiu.",
-    contribuicao: [
-      "Participei da concepção, da identidade visual e da prototipação no Figma. Em React Native e TypeScript, contribuí para refinar o check-in e a jornada em forma de constelação, além de padronizar componentes e mensagens de feedback entre as telas.",
-      "A equipe reuniu registro local, respiração guiada e um radar de suporte no mesmo fluxo de missão. A galeria mostra como o registro diário leva à jornada e como o app oferece caminhos de cuidado imediato.",
-    ],
-    colaboradores: colaboradorasProjetos,
-    imagem: imagemEstelar,
-    textoAlternativo:
-      "Astronauta segurando um coração luminoso ao lado de interfaces de acompanhamento emocional e uma constelação colorida",
+    id: "flui",
+    nome: "Flui",
+    descricaoCurta: "Mapa e planejador de recarga para veículos elétricos.",
+    descricaoCompleta: "Projeto em equipe para ajudar motoristas a explorar pontos de recarga, comparar conectores e potência e planejar paradas. Contribuí para o planejador de viagem, a lógica da FluIA e a integração Web. A demonstração usa estações e disponibilidade simuladas.",
+    reconhecimento: {
+      rotulo: "2º lugar no EV Mobility Challenge do NEXT FIAP 2026",
+      url: "https://www.fiap.com.br/2026/11/03/vencedores-next-2026-anunciados-no-palco-principal-lista-completa/",
+    },
+    colaboradores: [colaboradores.isa, colaboradores.kauane, colaboradores.mirna],
+    imagem: flui1,
+    textoAlternativo: "Marca Flui, motorista, carro elétrico em recarga e tela do mapa.",
     imagensModal: [
-      {
-        src: estelar1,
-        textoAlternativo:
-          "Astronauta segurando um coração luminoso ao lado da constelação da jornada emocional e de indicadores de bem-estar do Estelar",
-      },
-      {
-        src: estelar2,
-        textoAlternativo:
-          "Telas do Estelar para cuidado imediato, jornada emocional, registro de eventos e acompanhamento da missão",
-      },
-      {
-        src: estelar3,
-        textoAlternativo:
-          "Telas do Estelar com radar de suporte, painel da missão e área de conexão com a Terra",
-      },
+      { src: flui1, textoAlternativo: "Marca Flui, motorista, carro elétrico em recarga e tela do mapa." },
+      { src: flui2, textoAlternativo: "Busca e filtros, detalhes de uma estação e planejador de viagens." },
+      { src: flui3, textoAlternativo: "Duas telas da FluIA com recomendação de recarga e sua explicação." },
     ],
-    tags: ["React Native", "Expo Router", "TypeScript", "UX/UI", "Figma"],
+    tags: ["React Native", "Expo", "TypeScript", "Google Maps", "Leaflet", "AsyncStorage"],
     links: [
       {
-        rotulo: "Repositório",
-        url: "https://github.com/amimarinho/Estelar",
-        tipo: "repositorio",
+        rotulo: "Abrir demonstração",
+        url: "https://flui-next.vercel.app/",
+        tipo: 'site',
       },
       {
-        rotulo: "Figma",
-        url: "https://www.figma.com/proto/iE0wnaC0eO3JqJgl6DSydU/Global-Solutions-Space-Connect-Estelar?node-id=1018-1370&viewport=167%2C913%2C0.41&t=8e3fCfVlCn0Vi6yu-0&scaling=scale-down&content-scaling=fixed&starting-point-node-id=1018%3A1370",
-        tipo: "figma",
+        rotulo: "Ver código",
+        url: "https://github.com/guicunhasou/flui",
+        tipo: 'repositorio',
       },
     ],
   },
   {
-    id: "sportsx",
-    nome: "SportsX",
-    descricaoCurta:
-      "Plataforma web responsiva criada para dar visibilidade a esportes menos valorizados.",
-    descricaoCompleta:
-      "Criamos o SportsX no Enterprise Challenge da FIAP com Concentrix e Google para dar espaço a esportes pouco divulgados. Na vitrine web, a pessoa descobre modalidades, consulta perfis e usa a busca e o mapa para encontrar locais de prática.",
-    contribuicao: [
-      "Trabalhei em JavaScript e na documentação. Contribuí para o carrossel circular de depoimentos, que permite avançar e voltar sem chegar a um fim abrupto, e organizei a documentação técnica para facilitar a manutenção em equipe.",
-      "Na revisão da versão web, contribuí com ajustes de navegação e busca. O SportsX foi selecionado para o NEXT FIAP 2025 e ficou em segundo lugar, conforme meu registro da participação.",
-    ],
-    colaboradores: colaboradorasProjetos,
-    imagem: imagemSportsX,
-    textoAlternativo:
-      "Atleta praticando escalada ao lado de cards que apresentam diferentes modalidades esportivas",
+    id: "notare",
+    nome: "Notare",
+    descricaoCurta: "MVP de acompanhamento e organização de ações escolares.",
+    descricaoCompleta: "Desenvolvemos o Notare na Startup One da FIAP para reunir registros, prioridades e planos de acompanhamento escolar. Contribuí para o MVP, incluindo as preferências de sugestões por perfil. A demonstração funciona no navegador com perfis e dados fictícios.",
+    colaboradores: [colaboradores.isa, colaboradores.kauane, colaboradores.mirna],
+    imagem: notare1,
+    textoAlternativo: "Marca Notare, profissional em ambiente escolar e notebook com painel de acompanhamento.",
     imagensModal: [
-      {
-        src: sportsx1,
-        textoAlternativo:
-          "Atleta praticando escalada ao lado de cards de corrida de trilha, asa-delta e escalada",
-      },
-      {
-        src: sportsx2,
-        textoAlternativo:
-          "Telas do SportsX com modalidades esportivas, página inicial e perfil de praticante",
-      },
-      {
-        src: sportsx3,
-        textoAlternativo:
-          "Telas do SportsX com detalhes de modalidade, área para patrocinadores e formulário de contato",
-      },
+      { src: notare1, textoAlternativo: "Marca Notare, profissional em ambiente escolar e notebook com painel de acompanhamento." },
+      { src: notare2, textoAlternativo: "Dois notebooks com lista de estudantes e ficha de acompanhamento." },
+      { src: notare3, textoAlternativo: "Três notebooks com telas de acompanhamento e organização escolar." },
     ],
-    tags: ["UX/UI", "HTML", "CSS", "JavaScript", "Acessibilidade"],
+    tags: ["HTML", "CSS", "JavaScript", "localStorage"],
     links: [
       {
-        rotulo: "Site",
-        url: "https://fiap-webdesign.github.io/enterprise-challenge-sportsx/",
-        tipo: "site",
+        rotulo: "Abrir demonstração",
+        url: "https://notare-startup.vercel.app/",
+        tipo: 'site',
       },
       {
-        rotulo: "Repositório",
-        url: "https://github.com/fiap-webdesign/enterprise-challenge-sportsx",
-        tipo: "repositorio",
-      },
-      {
-        rotulo: "Figma",
-        url: "https://www.figma.com/design/QtaMgmCtG6Y0UcIVD4mC70/Enterprise-Challenge?node-id=348-2&t=G8Y0sdoiVUFy7WKq-1",
-        tipo: "figma",
+        rotulo: "Ver código",
+        url: "https://github.com/guicunhasou/Notare",
+        tipo: 'repositorio',
       },
     ],
   },
   {
     id: "jardimental",
     nome: "Jardimental",
-    descricaoCurta:
-      "Estudo de caso UX/UI de um app para acompanhamento de hábitos de saúde mental.",
-    descricaoCompleta:
-      "Criei o Jardimental como estudo de caso de UX/UI para explorar como um diário pode incentivar hábitos de bem-estar. No protótipo, a pessoa registra o humor, consulta o histórico e ganha flores para um jardim virtual ao concluir hábitos.",
-    contribuicao: [
-      "Concebi o jardim como representação visual da rotina. Organizei a arquitetura do app no Figma e desenhei os fluxos que ligam o check-in diário, o resumo do humor e o jardim, para que a pessoa acompanhe a evolução de formas complementares.",
-      "Desenvolvi a identidade botânica e prototipei telas de conteúdos de relaxamento e comunidade. O estudo de caso detalha como essas escolhas aparecem nas telas e como a recompensa visual se integra ao acompanhamento diário.",
-    ],
-    imagem: imagemJardimental,
-    textoAlternativo:
-      "Telas do aplicativo com registro de humor, jardim virtual florido e histórico emocional",
+    descricaoCurta: "Estudo de caso de um diário de hábitos com jardim virtual.",
+    descricaoCompleta: "Criei o Jardimental como estudo de caso de UX/UI para explorar uma forma acolhedora de acompanhar humor e hábitos de bem-estar. O protótipo relaciona check-ins e histórico a um jardim virtual que evolui com a rotina.",
+    imagem: capaJardimental,
+    textoAlternativo: "Telas do Jardimental com um jardim virtual e histórico emocional.",
     imagensModal: [
-      {
-        src: jardimental1,
-        textoAlternativo:
-          "Telas do Jardimental com registro de humor, jardim virtual e histórico emocional",
-      },
-      {
-        src: jardimental2,
-        textoAlternativo:
-          "Telas do Jardimental com evolução emocional, check-in diário e resumo do humor",
-      },
-      {
-        src: jardimental3,
-        textoAlternativo:
-          "Telas do Jardimental com comunidade, jardim virtual e conteúdo de relaxamento",
-      },
+      { src: jardimental1, textoAlternativo: "Telas do Jardimental com registro de humor, jardim virtual e histórico emocional." },
+      { src: jardimental2, textoAlternativo: "Telas de evolução emocional, check-in diário e resumo do humor." },
+      { src: jardimental3, textoAlternativo: "Telas de jardim virtual, comunidade e conteúdo de relaxamento." },
     ],
-    tags: [
-      "Pesquisa UX",
-      "Figma",
-      "Prototipagem",
-      "Arquitetura da Informação",
-      "Gamificação",
-    ],
+    tags: ["Figma", "Adobe Photoshop"],
     links: [
       {
-        rotulo: "Estudo de caso",
+        rotulo: "Ver estudo de caso",
         url: "https://www.behance.net/gallery/186602883/Jardimental-Estudo-de-Caso-UXUI",
-        tipo: "behance",
+        tipo: 'behance',
+      },
+    ],
+  },
+  {
+    id: "estelar",
+    nome: "Estelar",
+    descricaoCurta: "Experiência mobile de bem-estar para astronautas em missões prolongadas.",
+    descricaoCompleta: "Desenvolvemos o Estelar em equipe para a Global Solution Space Connect da FIAP, em 2026. Colaborei na concepção, na identidade visual e na prototipação em Figma, além de contribuir para o check-in emocional, a jornada em forma de constelação e os componentes de interface reutilizáveis.",
+    colaboradores: [colaboradores.isa, colaboradores.kauane, colaboradores.mirna],
+    imagem: capaEstelar,
+    textoAlternativo: "Astronauta segurando um coração luminoso ao lado de uma constelação.",
+    imagensModal: [
+      { src: estelar1, textoAlternativo: "Astronauta ao lado da constelação da jornada emocional e de indicadores de bem-estar." },
+      { src: estelar2, textoAlternativo: "Telas de cuidado imediato, jornada, eventos e acompanhamento da missão." },
+      { src: estelar3, textoAlternativo: "Telas de radar de suporte, painel da missão e conexão com a Terra." },
+    ],
+    tags: ["Figma", "React Native", "Expo Router", "TypeScript", "NativeWind", "Lottie", "AsyncStorage"],
+    links: [
+      {
+        rotulo: "Assistir ao pitch",
+        url: "https://www.youtube.com/watch?v=V8ryc3rPgbU",
+        tipo: 'outro',
       },
       {
-        rotulo: "Figma",
-        url: "https://www.figma.com/design/ZrPQwEFRN4NBoRsO2I4aCa/JARDIMENTAL?node-id=89-116&t=jBzMcGUvaKzY9hy1-1",
-        tipo: "figma",
+        rotulo: "Ver código",
+        url: "https://github.com/amimarinho/Estelar",
+        tipo: 'repositorio',
+      },
+    ],
+  },
+  {
+    id: "sportsx",
+    nome: "SportsX",
+    descricaoCurta: "Plataforma web para descobrir esportes pouco divulgados.",
+    descricaoCompleta: "Criamos o SportsX em equipe no Enterprise Challenge da FIAP com Concentrix e Google. O protótipo conecta modalidades a locais de prática e apresenta a proposta de comunidade. Contribuí com JavaScript e documentação, incluindo o carrossel circular de depoimentos e melhorias na navegação e na busca. O projeto conquistou o 2º lugar no FIAP NEXT 2025.",
+    colaboradores: [colaboradores.isa, colaboradores.kauane, colaboradores.matheus, colaboradores.mirna],
+    imagem: capaSportsx,
+    textoAlternativo: "Atleta praticando escalada ao lado de cards de modalidades esportivas.",
+    imagensModal: [
+      { src: sportsx1, textoAlternativo: "Apresentação visual do SportsX com escalada e cards de modalidades." },
+      { src: sportsx2, textoAlternativo: "Telas do SportsX com modalidades esportivas, página inicial e perfil de praticante" },
+      { src: sportsx3, textoAlternativo: "Telas do SportsX com detalhes de modalidade, área para patrocinadores e formulário de contato" },
+    ],
+    tags: ["HTML", "CSS", "JavaScript", "Leaflet", "OpenStreetMap", "Figma"],
+    links: [
+      {
+        rotulo: "Abrir demonstração",
+        url: "https://fiap-webdesign.github.io/enterprise-challenge-sportsx/",
+        tipo: 'site',
+      },
+      {
+        rotulo: "Ver código",
+        url: "https://github.com/fiap-webdesign/enterprise-challenge-sportsx",
+        tipo: 'repositorio',
+      },
+    ],
+  },
+  {
+    id: "emojis",
+    nome: "Emojis!",
+    descricaoCurta: "Editor autoral de expressões ilustradas, apresentado em galeria.",
+    descricaoCompleta: "Desenhei um catálogo de olhos e bocas combináveis e implementei um editor com prévia imediata, seleção pelas setas e sorteio. A galeria mostra como a composição visual muda com cada escolha na versão 1.3.0.",
+    imagem: capaEmojis,
+    textoAlternativo: "Marca Emojis! sobre um padrão de expressões ilustradas.",
+    imagensModal: [
+      { src: emojis1, textoAlternativo: "Editor Emojis! com um rosto sorridente, setas para trocar olhos e boca e botão de sorteio." },
+      { src: emojis2, textoAlternativo: "Base, olhos, boca e resultado da sobreposição das três camadas de uma expressão." },
+      { src: emojis3, textoAlternativo: "Três expressões montadas com combinações distintas de olhos e bocas da versão 1.3.0." },
+    ],
+    tags: ["HTML", "CSS", "JavaScript", "SVG"],
+    links: [],
+  },
+  {
+    id: "reuse",
+    nome: "ReUse",
+    descricaoCurta: "Marketplace acadêmico para compra, venda, troca e doação entre pessoas.",
+    descricaoCompleta: "Desenvolvemos em equipe uma experiência Web e mobile para prolongar a vida útil de objetos. Contribuí para a integração e validação da entrega e para a documentação do plano de marketing. O vídeo e a galeria mostram descoberta de itens, filtros e detalhes de anúncios com dados fictícios.",
+    colaboradores: [colaboradores.isa, colaboradores.kauane, colaboradores.mirna],
+    imagem: reuse1,
+    textoAlternativo: "Marca ReUse, objetos reutilizáveis e notebook com vitrine de anúncios.",
+    imagensModal: [
+      { src: reuse1, textoAlternativo: "Marca ReUse, objetos reutilizáveis e notebook com vitrine de anúncios." },
+      { src: reuse2, textoAlternativo: "Vitrine de itens no notebook e detalhes de um anúncio no celular." },
+      { src: reuse3, textoAlternativo: "Tela de conversas no notebook e detalhes de anúncio em um tablet." },
+    ],
+    tags: ["Next.js", "React Native", "Expo", "Supabase", "Prisma"],
+    links: [
+      {
+        rotulo: "Assistir ao pitch",
+        url: "https://www.youtube.com/watch?v=6i3HlwCB0co",
+        tipo: 'outro',
+      },
+      {
+        rotulo: "Ver código",
+        url: "https://github.com/isalvesb/ReUse",
+        tipo: 'repositorio',
       },
     ],
   },
   {
     id: "iara-games",
     nome: "Iara Games",
-    descricaoCurta:
-      "Projeto acadêmico focado em interfaces interativas, dados e acessibilidade.",
-    descricaoCompleta:
-      "A equipe criou a Iara Games como vitrine acadêmica para facilitar a descoberta de jogos brasileiros. A versão Web reúne catálogo, fichas com detalhes dos jogos e um cadastro demonstrativo validado no navegador com dados fictícios.",
-    contribuicao: [
-      "Trabalhei no front-end com foco na tipografia, nos estados de foco e na navegação por teclado. Também contribuí para o cadastro demonstrativo, com validação local e avisos sobre o uso de dados fictícios.",
-      "Em um experimento separado, colaborei no protótipo de um fórum no Node-RED Dashboard, com listagem e busca de tópicos. A galeria reúne telas da vitrine e desse protótipo.",
-    ],
-    colaboradores: colaboradorasProjetos.filter(
-      ({ nome }) => nome !== "Mirna Marinho",
-    ),
-    imagem: imagemIaraGames,
-    textoAlternativo:
-      "Personagem Iara sentada em uma floresta ao lado de capas de diferentes jogos",
+    descricaoCurta: "Catálogo demonstrativo para descobrir jogos e estúdios brasileiros.",
+    descricaoCompleta: "A equipe criou uma vitrine com catálogo, fichas de jogos e cadastro simulado. Trabalhei no front-end com foco em navegação por teclado, tipografia e cadastro demonstrativo. Também colaborei em um protótipo separado de fórum com listagem e busca em Node-RED Dashboard.",
+    colaboradores: [colaboradores.isa, colaboradores.kauane, colaboradores.matheus],
+    imagem: capaIaragames,
+    textoAlternativo: "Personagem Iara ao lado de capas de jogos brasileiros.",
     imagensModal: [
-      {
-        src: iara1,
-        textoAlternativo:
-          "Personagem Iara sentada na floresta ao lado de capas de jogos brasileiros",
-      },
-      {
-        src: iara2,
-        textoAlternativo:
-          "Telas da Iara Games com página inicial, fórum e perfil da personagem",
-      },
-      {
-        src: iara3,
-        textoAlternativo:
-          "Telas da Iara Games com detalhes de jogos, catálogo e página de compra",
-      },
+      { src: iaragames1, textoAlternativo: "Ilustração da Iara ao lado de capas de jogos no estudo de caso." },
+      { src: iaragames2, textoAlternativo: "Telas da Iara Games com página inicial, fórum e perfil da personagem" },
+      { src: iaragames3, textoAlternativo: "Telas da Iara Games com detalhes de jogos, catálogo e página de compra" },
     ],
-    tags: ["Front-end", "UX/UI", "JavaScript", "Bootstrap", "Node-RED"],
+    tags: ["HTML", "CSS", "JavaScript", "Bootstrap", "Node-RED Dashboard"],
     links: [
       {
-        rotulo: "Site",
+        rotulo: "Abrir demonstração",
         url: "https://guicunhasou.github.io/iara-games/index.html",
-        tipo: "site",
+        tipo: 'site',
       },
       {
-        rotulo: "Repositório",
+        rotulo: "Ver código",
         url: "https://github.com/guicunhasou/iara-games",
-        tipo: "repositorio",
-      },
-      {
-        rotulo: "Figma",
-        url: "https://www.figma.com/design/pMH6zTuYQDshExMhQQGLeK/Iara-Games?node-id=97-10&t=rxvJ9SQssHLTYwbs-1",
-        tipo: "figma",
+        tipo: 'repositorio',
       },
     ],
   },

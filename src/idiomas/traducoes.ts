@@ -46,6 +46,8 @@ type TraducaoInterface = {
   };
   projetos: {
     tituloSecao: string;
+    verMaisProjetos: string;
+    verMenosProjetos: string;
     verDetalhes: string;
     fechar: string;
     colaboracaoCom: string;
@@ -128,6 +130,8 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
     },
     projetos: {
       tituloSecao: 'Projetos selecionados',
+      verMaisProjetos: 'Ver mais projetos',
+      verMenosProjetos: 'Ver menos projetos',
       verDetalhes: 'Ver detalhes de',
       fechar: 'Fechar',
       colaboracaoCom: 'em colaboração com',
@@ -208,6 +212,8 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
     },
     projetos: {
       tituloSecao: 'Selected projects',
+      verMaisProjetos: 'Show more projects',
+      verMenosProjetos: 'Show fewer projects',
       verDetalhes: 'View details for',
       fechar: 'Close',
       colaboracaoCom: 'in collaboration with',
@@ -288,6 +294,8 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
     },
     projetos: {
       tituloSecao: 'Proyectos seleccionados',
+      verMaisProjetos: 'Ver más proyectos',
+      verMenosProjetos: 'Ver menos proyectos',
       verDetalhes: 'Ver detalles de',
       fechar: 'Cerrar',
       colaboracaoCom: 'en colaboración con',
@@ -368,6 +376,8 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
     },
     projetos: {
       tituloSecao: 'Projets sélectionnés',
+      verMaisProjetos: 'Voir plus de projets',
+      verMenosProjetos: 'Voir moins de projets',
       verDetalhes: 'Voir les détails de',
       fechar: 'Fermer',
       colaboracaoCom: 'en collaboration avec',
@@ -448,6 +458,8 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
     },
     projetos: {
       tituloSecao: 'Ausgewählte Projekte',
+      verMaisProjetos: 'Mehr Projekte anzeigen',
+      verMenosProjetos: 'Weniger Projekte anzeigen',
       verDetalhes: 'Details anzeigen für',
       fechar: 'Schließen',
       colaboracaoCom: 'in Zusammenarbeit mit',
@@ -474,353 +486,377 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
 type TraducaoProjeto = {
   descricaoCurta: string;
   descricaoCompleta: string;
-  contribuicao: string[];
+  reconhecimento?: string;
   textoAlternativo: string;
   textosAlternativosModal: string[];
-  tags: string[];
   rotulosLinks: string[];
 };
 
 type IdiomaTraduzido = Exclude<Idioma, 'pt'>;
 
-const traducoesProjetos: Record<
-  IdiomaTraduzido,
-  Record<string, TraducaoProjeto>
-> = {
+const traducoesProjetos: Record<IdiomaTraduzido, Record<string, TraducaoProjeto>> = {
   en: {
-    estelar: {
-      descricaoCurta:
-        'Mobile mental health and well-being app for astronauts on long-duration missions.',
-      descricaoCompleta:
-        'We created Estelar for FIAP’s 2026 Global Solution Space Connect. The mobile app proposes a routine for emotional care during long space missions. Astronauts log mood, energy, stress and sleep. Over time, those entries form a constellation that shows how their well-being has changed.',
-      contribuicao: [
-        'I helped develop the concept, visual identity and Figma prototype. In React Native and TypeScript, I helped refine the emotional check-in and constellation journey, and standardized components and feedback across screens.',
-        'Our team brought together on-device logging, guided breathing and a support radar within the mission flow. The gallery shows how daily entries feed the journey and how the app provides access to immediate care.',
-      ],
-      textoAlternativo:
-        'Astronaut holding a glowing heart beside emotional tracking interfaces and a colorful constellation',
+    "flui": {
+      descricaoCurta: "A charging map and trip planner for electric vehicles.",
+      descricaoCompleta: "Our team built Flui to help drivers explore charging points, compare connector types and power, and plan stops. I contributed to the trip planner, FluIA logic, and Web integration. The demo uses simulated stations and availability.",
+      reconhecimento: "Second place in the EV Mobility Challenge at NEXT FIAP 2026",
+      textoAlternativo: "Flui logo, driver, charging electric car and map screen.",
       textosAlternativosModal: [
-        'Astronaut holding a glowing heart beside the emotional journey constellation and Estelar well-being indicators',
-        'Estelar screens for immediate care, emotional journey, event logging and mission tracking',
-        'Estelar screens featuring the support radar, mission dashboard and Earth connection area',
+        "Flui logo, driver, charging electric car and map screen.",
+        "Search and filters, charging station details and trip planner.",
+        "Two FluIA screens showing a charging recommendation and its explanation.",
       ],
-      tags: ['React Native', 'Expo Router', 'TypeScript', 'UX/UI', 'Figma'],
-      rotulosLinks: ['Repository', 'Figma'],
+      rotulosLinks: ["Open demo", "View source"],
     },
-    sportsx: {
-      descricaoCurta:
-        'Responsive web platform designed to bring visibility to overlooked sports.',
-      descricaoCompleta:
-        'We built SportsX for FIAP’s Enterprise Challenge with Concentrix and Google to give lesser-known sports more visibility. On the site, visitors can explore sports, browse profiles and use the search and map to find places to practice.',
-      contribuicao: [
-        'I worked on JavaScript and documentation. I contributed to the looping testimonial carousel, where visitors can move in either direction without hitting an abrupt end, and organized the technical documentation so the team could maintain the project.',
-        'I also contributed navigation and search refinements in the web revision. SportsX was selected for NEXT FIAP 2025 and placed second, according to my record of our participation.',
-      ],
-      textoAlternativo:
-        'Athlete rock climbing beside cards featuring different sports',
+    "notare": {
+      descricaoCurta: "An MVP for monitoring student needs and organizing school follow-up.",
+      descricaoCompleta: "Our FIAP Startup One team developed Notare to bring records, priorities, and student follow-up plans together. I contributed to the MVP, including suggestion preferences for each profile. The browser demo uses fictional profiles and data.",
+      textoAlternativo: "Notare logo, school professional and laptop with a monitoring dashboard.",
       textosAlternativosModal: [
-        'Rock climber beside cards for trail running, hang gliding and climbing',
-        'SportsX screens with sports categories, home page and athlete profile',
-        'SportsX screens with sport details, sponsor area and contact form',
+        "Notare logo, school professional and laptop with a monitoring dashboard.",
+        "Two laptops showing a student list and a follow-up profile.",
+        "Three laptops showing school follow-up and organization screens.",
       ],
-      tags: ['UX/UI', 'HTML', 'CSS', 'JavaScript', 'Accessibility'],
-      rotulosLinks: ['Website', 'Repository', 'Figma'],
+      rotulosLinks: ["Open demo", "View source"],
     },
-    jardimental: {
-      descricaoCurta:
-        'UX/UI case study for an app that helps track mental health habits.',
-      descricaoCompleta:
-        'I created Jardimental as a UX/UI case study to explore how a journal could encourage well-being habits. In the prototype, people log their mood, review past entries and earn flowers for a virtual garden when they complete habits.',
-      contribuicao: [
-        'I designed the garden as a visual record of daily routines. In Figma, I organized the app’s information architecture and designed the flows linking the daily check-in, mood summary and garden so people can track progress in complementary ways.',
-        'I developed the botanical identity and prototyped screens for relaxation content and community. The case study shows how those choices appear in the interface and how the visual reward fits into daily tracking.',
-      ],
-      textoAlternativo:
-        'App screens featuring mood logging, a blooming virtual garden and emotional history',
+    "jardimental": {
+      descricaoCurta: "A UX/UI case study for a habit journal with a virtual garden.",
+      descricaoCompleta: "I created Jardimental as a UX/UI case study to explore a welcoming way to track mood and well-being habits. The prototype connects check-ins and history to a virtual garden that grows with the user’s routine.",
+      textoAlternativo: "Jardimental screens showing a virtual garden and mood history.",
       textosAlternativosModal: [
-        'Jardimental screens with mood logging, virtual garden and emotional history',
-        'Jardimental screens with emotional progress, daily check-in and mood summary',
-        'Jardimental screens with community, virtual garden and relaxation content',
+        "Jardimental screens with mood check-in, virtual garden, and mood history.",
+        "Screens for mood trends, daily check-in, and mood summary.",
+        "Screens for the virtual garden, community, and relaxation content.",
       ],
-      tags: [
-        'UX Research',
-        'Figma',
-        'Prototyping',
-        'Information Architecture',
-        'Gamification',
-      ],
-      rotulosLinks: ['Case study', 'Figma'],
+      rotulosLinks: ["View case study"],
     },
-    'iara-games': {
-      descricaoCurta:
-        'Academic project focused on interactive interfaces, data and accessibility.',
-      descricaoCompleta:
-        'Our team created Iara Games as an academic showcase for discovering Brazilian games. The website includes a catalog, game detail pages and a sample sign-up form validated in the browser using fictional data.',
-      contribuicao: [
-        'I worked on the front end, focusing on typography, focus states and keyboard navigation. I also contributed to the sample sign-up, including local validation and notices about fictional data.',
-        'In a separate experiment, I helped prototype a forum in Node-RED Dashboard that lists topics and lets users search them. The gallery includes screens from the showcase and the forum prototype.',
-      ],
-      textoAlternativo:
-        'Iara character sitting in a forest beside covers from different games',
+    "estelar": {
+      descricaoCurta: "A mobile well-being experience for astronauts on long missions.",
+      descricaoCompleta: "Our team developed Estelar for FIAP’s 2026 Space Connect Global Solution. I collaborated on the concept, visual identity, and Figma prototype, and contributed to the emotional check-in, constellation-based journey, and reusable interface components.",
+      textoAlternativo: "Astronaut holding a glowing heart beside a constellation.",
       textosAlternativosModal: [
-        'Iara character sitting in the forest beside covers of Brazilian games',
-        'Iara Games screens with home page, forum and character profile',
-        'Iara Games screens with game details, catalog and purchase page',
+        "Astronaut beside the emotional journey constellation and well-being indicators.",
+        "Screens for immediate care, emotional journey, events, and mission status.",
+        "Screens for support radar, mission status, and connection with Earth.",
       ],
-      tags: ['Front-end', 'UX/UI', 'JavaScript', 'Bootstrap', 'Node-RED'],
-      rotulosLinks: ['Website', 'Repository', 'Figma'],
+      rotulosLinks: ["Watch the pitch", "View source"],
+    },
+    "sportsx": {
+      descricaoCurta: "A Web platform for discovering lesser-known sports.",
+      descricaoCompleta: "Our team created SportsX for FIAP’s Enterprise Challenge with Concentrix and Google. The prototype connects sports with places to practice and illustrates the community concept. I contributed JavaScript and documentation, including the circular testimonial carousel and improvements to navigation and search. The project took second place at FIAP NEXT 2025.",
+      textoAlternativo: "A climber beside cards for different sports.",
+      textosAlternativosModal: [
+        "SportsX artwork with climbing and cards for different sports.",
+        "SportsX screens with sports categories, home page and athlete profile",
+        "SportsX screens with sport details, sponsor area and contact form",
+      ],
+      rotulosLinks: ["Open demo", "View source"],
+    },
+    "emojis": {
+      descricaoCurta: "An original illustrated-expression editor, presented as a gallery.",
+      descricaoCompleta: "I drew a collection of mix-and-match eyes and mouths and built an editor with instant previews, arrow controls, and random selection. The gallery shows how each choice changes the composition in version 1.3.0.",
+      textoAlternativo: "Emojis! logo over a pattern of illustrated faces.",
+      textosAlternativosModal: [
+        "Emojis! editor with a smiling face, arrows for eyes and mouth, and a random button.",
+        "Face base, eyes, mouth, and the result of layering all three.",
+        "Three expressions made from different eyes and mouths in version 1.3.0.",
+      ],
+      rotulosLinks: [],
+    },
+    "reuse": {
+      descricaoCurta: "An academic marketplace for buying, selling, swapping, and donating items.",
+      descricaoCompleta: "Our team developed a Web and mobile experience to help people keep items in use for longer. I contributed to integration, release validation, and documentation of the marketing plan. The video and gallery show item discovery, filters, and listing details with fictional data.",
+      textoAlternativo: "ReUse logo, reusable items and laptop with a marketplace showcase.",
+      textosAlternativosModal: [
+        "ReUse logo, reusable items and laptop with a marketplace showcase.",
+        "Item showcase on a laptop and listing details on a phone.",
+        "Conversation screen on a laptop and listing details on a tablet.",
+      ],
+      rotulosLinks: ["Watch the pitch", "View source"],
+    },
+    "iara-games": {
+      descricaoCurta: "A demo catalogue for discovering Brazilian games and studios.",
+      descricaoCompleta: "Our team built a showcase with a catalogue, game detail pages, and a simulated sign-up. I contributed to the front end, focusing on keyboard navigation, typography, and the demo sign-up. I also helped prototype a separate forum with topic listing and search in Node-RED Dashboard.",
+      textoAlternativo: "Iara character beside covers of Brazilian games.",
+      textosAlternativosModal: [
+        "Illustration of Iara beside game covers.",
+        "Iara Games screens with home page, forum and character profile",
+        "Iara Games screens with game details, catalog and purchase page",
+      ],
+      rotulosLinks: ["Open demo", "View source"],
     },
   },
   es: {
-    estelar: {
-      descricaoCurta:
-        'App móvil de salud mental y bienestar para astronautas en misiones de larga duración.',
-      descricaoCompleta:
-        'Creamos Estelar para la Global Solution Space Connect 2026 de la FIAP. La aplicación móvil propone una rutina de cuidado emocional para astronautas en misiones largas. El registro recoge el estado de ánimo, la energía, el estrés y el sueño. Con el tiempo, las entradas forman una constelación que muestra la evolución del bienestar.',
-      contribuicao: [
-        'Participé en la concepción, la identidad visual y el prototipado en Figma. En React Native y TypeScript, contribuí a mejorar el registro emocional y el recorrido en forma de constelación, además de unificar componentes y mensajes de respuesta entre pantallas.',
-        'El equipo reunió el registro local, la respiración guiada y un radar de apoyo en el flujo de la misión. La galería muestra cómo los registros diarios alimentan el recorrido y cómo se accede a recursos de cuidado inmediato.',
-      ],
-      textoAlternativo:
-        'Astronauta sosteniendo un corazón luminoso junto a interfaces de seguimiento emocional y una constelación colorida',
+    "flui": {
+      descricaoCurta: "Mapa y planificador de recarga para vehículos eléctricos.",
+      descricaoCompleta: "En equipo, creamos Flui para explorar puntos de recarga, comparar conectores y potencia y planificar paradas. Contribuí al planificador de viajes, a la lógica de FluIA y a la integración web. La demostración utiliza estaciones y disponibilidad simuladas.",
+      reconhecimento: "Segundo lugar en el EV Mobility Challenge de NEXT FIAP 2026",
+      textoAlternativo: "Marca Flui, conductor, coche eléctrico en recarga y pantalla del mapa.",
       textosAlternativosModal: [
-        'Astronauta sosteniendo un corazón luminoso junto a la constelación del recorrido emocional y los indicadores de bienestar de Estelar',
-        'Pantallas de Estelar para cuidado inmediato, recorrido emocional, registro de eventos y seguimiento de la misión',
-        'Pantallas de Estelar con radar de apoyo, panel de la misión y área de conexión con la Tierra',
+        "Marca Flui, conductor, coche eléctrico en recarga y pantalla del mapa.",
+        "Búsqueda y filtros, detalles de una estación y planificador de viajes.",
+        "Dos pantallas de FluIA con una recomendación de recarga y su explicación.",
       ],
-      tags: ['React Native', 'Expo Router', 'TypeScript', 'UX/UI', 'Figma'],
-      rotulosLinks: ['Repositorio', 'Figma'],
+      rotulosLinks: ["Abrir demostración", "Ver código"],
     },
-    sportsx: {
-      descricaoCurta:
-        'Plataforma web responsiva creada para dar visibilidad a deportes menos valorados.',
-      descricaoCompleta:
-        'Creamos SportsX en el Enterprise Challenge de la FIAP con Concentrix y Google para dar visibilidad a deportes poco difundidos. En el sitio se pueden explorar modalidades, consultar perfiles y usar el buscador y el mapa para encontrar lugares de práctica.',
-      contribuicao: [
-        'Trabajé con JavaScript y en la documentación. Contribuí al carrusel circular de testimonios, que permite avanzar y retroceder de forma continua, y organicé la documentación técnica para facilitar el mantenimiento en equipo.',
-        'También contribuí a mejorar la navegación y la búsqueda en la revisión del sitio. SportsX fue seleccionado para NEXT FIAP 2025 y obtuvo el segundo puesto, según mi registro de nuestra participación.',
-      ],
-      textoAlternativo:
-        'Atleta practicando escalada junto a tarjetas que presentan distintas modalidades deportivas',
+    "notare": {
+      descricaoCurta: "MVP para organizar el seguimiento escolar.",
+      descricaoCompleta: "Desarrollamos Notare en Startup One de FIAP para reunir registros, prioridades y planes de seguimiento escolar. Contribuí al MVP, incluidas las preferencias de sugerencias por perfil. La demostración web utiliza perfiles y datos ficticios.",
+      textoAlternativo: "Marca Notare, profesional en un entorno escolar y portátil con panel de seguimiento.",
       textosAlternativosModal: [
-        'Atleta practicando escalada junto a tarjetas de trail running, ala delta y escalada',
-        'Pantallas de SportsX con modalidades deportivas, página inicial y perfil de deportista',
-        'Pantallas de SportsX con detalles de modalidad, área para patrocinadores y formulario de contacto',
+        "Marca Notare, profesional en un entorno escolar y portátil con panel de seguimiento.",
+        "Dos portátiles con lista de estudiantes y ficha de seguimiento.",
+        "Tres portátiles con pantallas de seguimiento y organización escolar.",
       ],
-      tags: ['UX/UI', 'HTML', 'CSS', 'JavaScript', 'Accesibilidad'],
-      rotulosLinks: ['Sitio web', 'Repositorio', 'Figma'],
+      rotulosLinks: ["Abrir demostración", "Ver código"],
     },
-    jardimental: {
-      descricaoCurta:
-        'Caso de estudio UX/UI de una app para acompañar hábitos de salud mental.',
-      descricaoCompleta:
-        'Creé Jardimental como caso de estudio de UX/UI para explorar cómo un diario puede fomentar hábitos de bienestar. En el prototipo, las personas registran su estado de ánimo, consultan el historial y consiguen flores para un jardín virtual al completar hábitos.',
-      contribuicao: [
-        'Concebí el jardín como representación visual de la rutina. Organicé la arquitectura de la aplicación en Figma y diseñé los flujos que conectan el registro diario, el resumen del estado de ánimo y el jardín, para ofrecer distintas formas de seguir el progreso.',
-        'Desarrollé la identidad botánica y prototipé pantallas de contenidos de relajación y comunidad. El caso de estudio muestra cómo estas decisiones se reflejan en la interfaz y cómo la recompensa visual se integra en el seguimiento diario.',
-      ],
-      textoAlternativo:
-        'Pantallas de la aplicación con registro de ánimo, jardín virtual florecido e historial emocional',
+    "jardimental": {
+      descricaoCurta: "Estudio de caso de UX/UI de un diario de hábitos con jardín virtual.",
+      descricaoCompleta: "Creé Jardimental como estudio de caso de UX/UI para explorar una forma cercana de registrar el estado de ánimo y los hábitos de bienestar. El prototipo relaciona los registros y el historial con un jardín virtual que crece con la rutina.",
+      textoAlternativo: "Pantallas de Jardimental con jardín virtual e historial de ánimo.",
       textosAlternativosModal: [
-        'Pantallas de Jardimental con registro de ánimo, jardín virtual e historial emocional',
-        'Pantallas de Jardimental con evolución emocional, check-in diario y resumen del ánimo',
-        'Pantallas de Jardimental con comunidad, jardín virtual y contenido de relajación',
+        "Pantallas de Jardimental con registro de ánimo, jardín virtual e historial.",
+        "Pantallas de evolución, registro diario y resumen del estado de ánimo.",
+        "Pantallas de jardín virtual, comunidad y contenido de relajación.",
       ],
-      tags: [
-        'Investigación UX',
-        'Figma',
-        'Prototipado',
-        'Arquitectura de la Información',
-        'Gamificación',
-      ],
-      rotulosLinks: ['Caso de estudio', 'Figma'],
+      rotulosLinks: ["Ver estudio de caso"],
     },
-    'iara-games': {
-      descricaoCurta:
-        'Proyecto académico enfocado en interfaces interactivas, datos y accesibilidad.',
-      descricaoCompleta:
-        'Creamos Iara Games como escaparate académico para facilitar el descubrimiento de videojuegos brasileños. El sitio web reúne un catálogo, fichas de juegos y un registro de demostración que se valida en el navegador con datos ficticios.',
-      contribuicao: [
-        'Trabajé en el front-end, con especial atención a la tipografía, los estados de foco y la navegación por teclado. También contribuí al registro de demostración mediante la validación local y los avisos sobre el uso de datos ficticios.',
-        'En un experimento separado, colaboré en el prototipo de un foro en Node-RED Dashboard con listado y búsqueda de temas. La galería muestra pantallas del escaparate y del prototipo.',
-      ],
-      textoAlternativo:
-        'Personaje Iara sentada en un bosque junto a portadas de distintos juegos',
+    "estelar": {
+      descricaoCurta: "Experiencia móvil de bienestar para astronautas en misiones prolongadas.",
+      descricaoCompleta: "Desarrollamos Estelar en equipo para la Global Solution Space Connect de FIAP en 2026. Colaboré en el concepto, la identidad visual y el prototipo en Figma, además de contribuir al registro emocional, al recorrido en forma de constelación y a los componentes reutilizables.",
+      textoAlternativo: "Astronauta con un corazón luminoso junto a una constelación.",
       textosAlternativosModal: [
-        'Personaje Iara sentada en el bosque junto a portadas de juegos brasileños',
-        'Pantallas de Iara Games con página inicial, foro y perfil del personaje',
-        'Pantallas de Iara Games con detalles de juegos, catálogo y página de compra',
+        "Astronauta junto a la constelación del recorrido emocional y los indicadores de bienestar.",
+        "Pantallas de cuidado inmediato, recorrido emocional, eventos y estado de la misión.",
+        "Pantallas del radar de apoyo, estado de la misión y conexión con la Tierra.",
       ],
-      tags: ['Front-end', 'UX/UI', 'JavaScript', 'Bootstrap', 'Node-RED'],
-      rotulosLinks: ['Sitio web', 'Repositorio', 'Figma'],
+      rotulosLinks: ["Ver el pitch", "Ver código"],
+    },
+    "sportsx": {
+      descricaoCurta: "Plataforma web para descubrir deportes poco difundidos.",
+      descricaoCompleta: "Creamos SportsX en equipo para el Enterprise Challenge de FIAP con Concentrix y Google. El prototipo conecta modalidades con lugares de práctica y presenta la propuesta de comunidad. Contribuí con JavaScript y documentación, incluidos el carrusel circular de testimonios y mejoras en navegación y búsqueda. El proyecto obtuvo el segundo puesto en FIAP NEXT 2025.",
+      textoAlternativo: "Una persona escalando junto a fichas de diferentes deportes.",
+      textosAlternativosModal: [
+        "Presentación de SportsX con escalada y fichas de modalidades.",
+        "Pantallas de SportsX con modalidades deportivas, página inicial y perfil de deportista",
+        "Pantallas de SportsX con detalles de modalidad, área para patrocinadores y formulario de contacto",
+      ],
+      rotulosLinks: ["Abrir demostración", "Ver código"],
+    },
+    "emojis": {
+      descricaoCurta: "Editor de expresiones ilustradas presentado en una galería.",
+      descricaoCompleta: "Dibujé un catálogo de ojos y bocas combinables y creé un editor con vista previa inmediata, selección mediante flechas y opción aleatoria. La galería muestra cómo cambia la composición en la versión 1.3.0.",
+      textoAlternativo: "Marca de Emojis! sobre un patrón de expresiones ilustradas.",
+      textosAlternativosModal: [
+        "Editor Emojis! con una cara sonriente, flechas para ojos y boca y un botón aleatorio.",
+        "Base, ojos, boca y resultado de superponer las tres capas.",
+        "Tres expresiones con distintas combinaciones de ojos y bocas de la versión 1.3.0.",
+      ],
+      rotulosLinks: [],
+    },
+    "reuse": {
+      descricaoCurta: "Marketplace académico de compra, venta, intercambio y donación.",
+      descricaoCompleta: "Desarrollamos en equipo una experiencia web y móvil para prolongar la vida útil de los objetos. Contribuí a la integración, a la validación de la entrega y a la documentación del plan de marketing. El vídeo y la galería muestran el catálogo, los filtros y los anuncios con datos ficticios.",
+      textoAlternativo: "Marca ReUse, objetos reutilizables y portátil con escaparate de anuncios.",
+      textosAlternativosModal: [
+        "Marca ReUse, objetos reutilizables y portátil con escaparate de anuncios.",
+        "Catálogo de artículos en un portátil y detalles de un anuncio en un móvil.",
+        "Pantalla de conversaciones en un portátil y detalles de un anuncio en una tableta.",
+      ],
+      rotulosLinks: ["Ver el pitch", "Ver código"],
+    },
+    "iara-games": {
+      descricaoCurta: "Catálogo demostrativo para descubrir juegos y estudios brasileños.",
+      descricaoCompleta: "Creamos una vitrina con catálogo, fichas de juegos y registro simulado. Contribuí al front-end con foco en navegación por teclado, tipografía y registro demostrativo. También colaboré en un prototipo de foro separado con listado y búsqueda en Node-RED Dashboard.",
+      textoAlternativo: "Personaje de Iara junto a portadas de juegos brasileños.",
+      textosAlternativosModal: [
+        "Ilustración de Iara junto a portadas de juegos.",
+        "Pantallas de Iara Games con página inicial, foro y perfil del personaje",
+        "Pantallas de Iara Games con detalles de juegos, catálogo y página de compra",
+      ],
+      rotulosLinks: ["Abrir demostración", "Ver código"],
     },
   },
   fr: {
-    estelar: {
-      descricaoCurta:
-        'Application mobile de santé mentale et de bien-être pour les astronautes en mission longue durée.',
-      descricaoCompleta:
-        'Nous avons créé Estelar pour la Global Solution Space Connect 2026 de la FIAP. L’application mobile propose aux astronautes une routine de bien-être émotionnel pendant les missions de longue durée. Ils consignent leur humeur, leur énergie, leur stress et leur sommeil. Au fil de la mission, ces entrées forment une constellation qui rend visible l’évolution de leur bien-être.',
-      contribuicao: [
-        'J’ai participé à la conception, à l’identité visuelle et au prototypage sur Figma. Avec React Native et TypeScript, j’ai contribué à affiner le bilan émotionnel et le parcours en constellation, ainsi qu’à harmoniser les composants et les messages entre les écrans.',
-        'L’équipe a intégré la sauvegarde locale, la respiration guidée et un radar de soutien au parcours de mission. La galerie montre comment les entrées quotidiennes alimentent ce parcours et comment accéder aux ressources de soutien immédiat.',
-      ],
-      textoAlternativo:
-        'Astronaute tenant un cœur lumineux près d’interfaces de suivi émotionnel et d’une constellation colorée',
+    "flui": {
+      descricaoCurta: "Une carte et un planificateur de recharge pour véhicules électriques.",
+      descricaoCompleta: "En équipe, nous avons créé Flui pour explorer les bornes, comparer les connecteurs et les puissances, et planifier les arrêts. J’ai contribué au planificateur, à la logique de FluIA et à l’intégration Web. Les bornes et leur disponibilité sont simulées dans la démo.",
+      reconhecimento: "Deuxième place au EV Mobility Challenge du NEXT FIAP 2026",
+      textoAlternativo: "Logo Flui, conducteur, voiture électrique en recharge et écran de carte.",
       textosAlternativosModal: [
-        'Astronaute tenant un cœur lumineux près de la constellation du parcours émotionnel et des indicateurs de bien-être d’Estelar',
-        'Écrans d’Estelar consacrés aux soins immédiats, au parcours émotionnel, au journal des événements et au suivi de mission',
-        'Écrans d’Estelar avec radar de soutien, tableau de bord de mission et espace de connexion avec la Terre',
+        "Logo Flui, conducteur, voiture électrique en recharge et écran de carte.",
+        "Recherche et filtres, détails d’une borne et planificateur de trajets.",
+        "Deux écrans FluIA avec une recommandation de recharge et son explication.",
       ],
-      tags: ['React Native', 'Expo Router', 'TypeScript', 'UX/UI', 'Figma'],
-      rotulosLinks: ['Dépôt', 'Figma'],
+      rotulosLinks: ["Ouvrir la démo", "Voir le code"],
     },
-    sportsx: {
-      descricaoCurta:
-        'Plateforme web responsive conçue pour donner de la visibilité aux sports moins médiatisés.',
-      descricaoCompleta:
-        'Nous avons créé SportsX dans le cadre de l’Enterprise Challenge de la FIAP, avec Concentrix et Google, pour donner de la visibilité aux sports peu médiatisés. Le site permet de découvrir des disciplines, de consulter des profils et de trouver des lieux de pratique grâce à la recherche et à la carte.',
-      contribuicao: [
-        'J’ai travaillé sur le JavaScript et la documentation. J’ai contribué au carrousel de témoignages, qui défile en boucle dans les deux sens, et organisé la documentation technique pour faciliter la maintenance en équipe.',
-        'J’ai aussi contribué à améliorer la navigation et la recherche lors de la révision du site. SportsX a été sélectionné pour le NEXT FIAP 2025 et y a obtenu la deuxième place, d’après mes notes sur notre participation.',
-      ],
-      textoAlternativo:
-        'Athlète pratiquant l’escalade près de cartes présentant différentes disciplines sportives',
+    "notare": {
+      descricaoCurta: "Un MVP pour organiser le suivi scolaire.",
+      descricaoCompleta: "Nous avons développé Notare dans le cadre de Startup One à la FIAP pour centraliser les dossiers, les priorités et les plans de suivi scolaire. J’ai contribué au MVP, notamment aux préférences de suggestion par profil. La démo Web utilise des profils et des données fictifs.",
+      textoAlternativo: "Logo Notare, professionnelle en milieu scolaire et ordinateur avec tableau de suivi.",
       textosAlternativosModal: [
-        'Athlète pratiquant l’escalade près de cartes de trail, deltaplane et escalade',
-        'Écrans de SportsX avec disciplines sportives, page d’accueil et profil de pratiquant',
-        'Écrans de SportsX avec détails d’une discipline, espace sponsors et formulaire de contact',
+        "Logo Notare, professionnelle en milieu scolaire et ordinateur avec tableau de suivi.",
+        "Deux ordinateurs avec une liste d’élèves et une fiche de suivi.",
+        "Trois ordinateurs présentant des écrans de suivi et d’organisation scolaire.",
       ],
-      tags: ['UX/UI', 'HTML', 'CSS', 'JavaScript', 'Accessibilité'],
-      rotulosLinks: ['Site', 'Dépôt', 'Figma'],
+      rotulosLinks: ["Ouvrir la démo", "Voir le code"],
     },
-    jardimental: {
-      descricaoCurta:
-        'Étude de cas UX/UI d’une application de suivi des habitudes de santé mentale.',
-      descricaoCompleta:
-        'J’ai créé Jardimental comme étude de cas UX/UI pour explorer comment un journal peut encourager des habitudes de bien-être. Le prototype permet de noter son humeur, de consulter son historique et de gagner des fleurs pour un jardin virtuel en accomplissant ses habitudes.',
-      contribuicao: [
-        'J’ai pensé le jardin comme une représentation visuelle de la routine. Sur Figma, j’ai organisé l’architecture de l’application et conçu les parcours qui relient le bilan quotidien, le résumé de l’humeur et le jardin, afin de proposer plusieurs façons de suivre ses progrès.',
-        'J’ai développé l’identité botanique et prototypé les écrans de relaxation et de communauté. L’étude de cas montre comment ces choix se traduisent à l’écran et comment la récompense visuelle s’inscrit dans le suivi quotidien.',
-      ],
-      textoAlternativo:
-        'Écrans de l’application avec suivi de l’humeur, jardin virtuel fleuri et historique émotionnel',
+    "jardimental": {
+      descricaoCurta: "Une étude de cas UX/UI sur un journal d’habitudes avec jardin virtuel.",
+      descricaoCompleta: "J’ai créé Jardimental pour explorer une manière accueillante de suivre son humeur et ses habitudes de bien-être. Dans le prototype, les bilans et leur historique font évoluer un jardin virtuel au fil de la routine.",
+      textoAlternativo: "Écrans de Jardimental avec jardin virtuel et historique de l’humeur.",
       textosAlternativosModal: [
-        'Écrans de Jardimental avec suivi de l’humeur, jardin virtuel et historique émotionnel',
-        'Écrans de Jardimental avec progression émotionnelle, check-in quotidien et résumé de l’humeur',
-        'Écrans de Jardimental avec communauté, jardin virtuel et contenus de relaxation',
+        "Écrans de Jardimental avec bilan d’humeur, jardin virtuel et historique.",
+        "Écrans d’évolution, de bilan quotidien et de synthèse de l’humeur.",
+        "Écrans du jardin virtuel, de la communauté et des contenus de relaxation.",
       ],
-      tags: [
-        'Recherche UX',
-        'Figma',
-        'Prototypage',
-        'Architecture de l’information',
-        'Gamification',
-      ],
-      rotulosLinks: ['Étude de cas', 'Figma'],
+      rotulosLinks: ["Voir l’étude de cas"],
     },
-    'iara-games': {
-      descricaoCurta:
-        'Projet universitaire axé sur les interfaces interactives, les données et l’accessibilité.',
-      descricaoCompleta:
-        'Notre équipe a créé Iara Games comme vitrine universitaire pour faciliter la découverte de jeux brésiliens. Le site réunit un catalogue, des fiches de jeux et un formulaire d’inscription de démonstration validé dans le navigateur avec des données fictives.',
-      contribuicao: [
-        'J’ai travaillé sur le front-end, notamment sur la typographie, les indicateurs de focus et la navigation au clavier. J’ai aussi contribué au formulaire de démonstration, avec la validation locale et les indications sur les données fictives.',
-        'Dans un projet expérimental séparé, j’ai participé au prototype d’un forum dans Node-RED Dashboard, avec liste et recherche de sujets. La galerie présente des écrans de la vitrine et du prototype.',
-      ],
-      textoAlternativo:
-        'Personnage Iara assis dans une forêt près de jaquettes de différents jeux',
+    "estelar": {
+      descricaoCurta: "Une expérience mobile de bien-être pour les astronautes en mission prolongée.",
+      descricaoCompleta: "Nous avons développé Estelar pour la Global Solution Space Connect de la FIAP en 2026. J’ai collaboré à la conception, à l’identité visuelle et au prototype Figma, et contribué au bilan émotionnel, au parcours en constellation et aux composants réutilisables.",
+      textoAlternativo: "Astronaute tenant un cœur lumineux à côté d’une constellation.",
       textosAlternativosModal: [
-        'Personnage Iara assis dans la forêt près de jaquettes de jeux brésiliens',
-        'Écrans d’Iara Games avec page d’accueil, forum et profil du personnage',
-        'Écrans d’Iara Games avec détails des jeux, catalogue et page d’achat',
+        "Astronaute à côté de la constellation du parcours émotionnel et des indicateurs de bien-être.",
+        "Écrans de soutien immédiat, de parcours émotionnel, d’événements et de suivi de mission.",
+        "Écrans du radar de soutien, du suivi de mission et du lien avec la Terre.",
       ],
-      tags: ['Front-end', 'UX/UI', 'JavaScript', 'Bootstrap', 'Node-RED'],
-      rotulosLinks: ['Site', 'Dépôt', 'Figma'],
+      rotulosLinks: ["Voir le pitch", "Voir le code"],
+    },
+    "sportsx": {
+      descricaoCurta: "Une plateforme Web pour découvrir des sports peu médiatisés.",
+      descricaoCompleta: "Nous avons créé SportsX pour l’Enterprise Challenge de la FIAP avec Concentrix et Google. Le prototype relie les disciplines aux lieux de pratique et présente le projet de communauté. J’ai contribué au JavaScript et à la documentation, notamment au carrousel circulaire de témoignages et à l’amélioration de la navigation et de la recherche. Le projet a obtenu la deuxième place au FIAP NEXT 2025.",
+      textoAlternativo: "Une personne pratique l’escalade à côté de cartes présentant d’autres sports.",
+      textosAlternativosModal: [
+        "Visuel SportsX avec escalade et cartes de disciplines.",
+        "Écrans de SportsX avec disciplines sportives, page d’accueil et profil de pratiquant",
+        "Écrans de SportsX avec détails d’une discipline, espace sponsors et formulaire de contact",
+      ],
+      rotulosLinks: ["Ouvrir la démo", "Voir le code"],
+    },
+    "emojis": {
+      descricaoCurta: "Un éditeur original d’expressions illustrées, présenté en galerie.",
+      descricaoCompleta: "J’ai dessiné un catalogue d’yeux et de bouches combinables et créé un éditeur avec aperçu immédiat, sélection par flèches et tirage aléatoire. La galerie montre comment chaque choix modifie la composition dans la version 1.3.0.",
+      textoAlternativo: "Logo Emojis! sur un motif de visages illustrés.",
+      textosAlternativosModal: [
+        "Éditeur Emojis! avec visage souriant, flèches pour les yeux et la bouche, et bouton aléatoire.",
+        "Base du visage, yeux, bouche et résultat de la superposition des trois couches.",
+        "Trois expressions composées d’yeux et de bouches différents dans la version 1.3.0.",
+      ],
+      rotulosLinks: [],
+    },
+    "reuse": {
+      descricaoCurta: "Une place de marché universitaire pour acheter, vendre, échanger et donner des objets.",
+      descricaoCompleta: "Nous avons développé une expérience Web et mobile pour prolonger la durée d’usage des objets. J’ai contribué à l’intégration, à la validation de la livraison et à la documentation du plan marketing. La vidéo et la galerie présentent la découverte, les filtres et les annonces avec des données fictives.",
+      textoAlternativo: "Logo ReUse, objets réutilisables et ordinateur présentant les annonces.",
+      textosAlternativosModal: [
+        "Logo ReUse, objets réutilisables et ordinateur présentant les annonces.",
+        "Catalogue sur un ordinateur et détails d’une annonce sur un téléphone.",
+        "Écran de conversations sur un ordinateur et détails d’une annonce sur une tablette.",
+      ],
+      rotulosLinks: ["Voir le pitch", "Voir le code"],
+    },
+    "iara-games": {
+      descricaoCurta: "Un catalogue de démonstration pour découvrir des jeux et des studios brésiliens.",
+      descricaoCompleta: "L’équipe a créé une vitrine avec catalogue, fiches de jeux et inscription simulée. J’ai contribué au front-end, notamment à la navigation au clavier, à la typographie et à l’inscription de démonstration. J’ai également collaboré à un prototype de forum distinct avec liste et recherche dans Node-RED Dashboard.",
+      textoAlternativo: "Personnage d’Iara à côté de jaquettes de jeux brésiliens.",
+      textosAlternativosModal: [
+        "Illustration d’Iara à côté de jaquettes de jeux.",
+        "Écrans d’Iara Games avec page d’accueil, forum et profil du personnage",
+        "Écrans d’Iara Games avec détails des jeux, catalogue et page d’achat",
+      ],
+      rotulosLinks: ["Ouvrir la démo", "Voir le code"],
     },
   },
   de: {
-    estelar: {
-      descricaoCurta:
-        'Mobile App für mentale Gesundheit und Wohlbefinden von Astronauten auf Langzeitmissionen.',
-      descricaoCompleta:
-        'Wir haben Estelar für die Global Solution Space Connect 2026 der FIAP entwickelt. Die mobile App schlägt eine Routine für das emotionale Wohlbefinden auf langen Raumfahrtmissionen vor. Astronauten erfassen Stimmung, Energie, Stress und Schlaf. Im Laufe der Mission bilden die Einträge ein Sternbild, das die Entwicklung ihres Wohlbefindens zeigt.',
-      contribuicao: [
-        'Ich wirkte an der Konzeption, der visuellen Identität und dem Figma-Prototyp mit. Mit React Native und TypeScript half ich, den emotionalen Check-in und den Verlauf als Sternbild weiterzuentwickeln und Komponenten sowie Rückmeldungen zu vereinheitlichen.',
-        'Das Team verband lokale Einträge, geführte Atemübungen und ein Unterstützungsradar mit dem Missionsablauf. Die Galerie zeigt, wie tägliche Einträge den Verlauf ergänzen und wie man auf Angebote zur unmittelbaren Unterstützung zugreift.',
-      ],
-      textoAlternativo:
-        'Astronaut mit leuchtendem Herzen neben Interfaces zur emotionalen Begleitung und einer farbigen Konstellation',
+    "flui": {
+      descricaoCurta: "Eine Ladekarte und ein Routenplaner für Elektroautos.",
+      descricaoCompleta: "Im Team entwickelten wir Flui, um Ladestationen zu erkunden, Anschlüsse und Ladeleistung zu vergleichen und Stopps zu planen. Ich arbeitete am Routenplaner, an der Logik von FluIA und an der Webintegration mit. Die Demo verwendet simulierte Stationen und Verfügbarkeiten.",
+      reconhecimento: "Zweiter Platz bei der EV Mobility Challenge auf der NEXT FIAP 2026",
+      textoAlternativo: "Flui-Logo, Fahrer, ladendes Elektroauto und Kartenansicht.",
       textosAlternativosModal: [
-        'Astronaut mit leuchtendem Herzen neben der Konstellation der emotionalen Reise und den Wohlbefindensindikatoren von Estelar',
-        'Estelar-Bildschirme für Soforthilfe, emotionale Reise, Ereignisprotokoll und Missionsbegleitung',
-        'Estelar-Bildschirme mit Unterstützungsradar, Missionsübersicht und Bereich zur Verbindung mit der Erde',
+        "Flui-Logo, Fahrer, ladendes Elektroauto und Kartenansicht.",
+        "Suche und Filter, Details einer Ladestation und Routenplaner.",
+        "Zwei FluIA-Bildschirme mit einer Ladeempfehlung und ihrer Erklärung.",
       ],
-      tags: ['React Native', 'Expo Router', 'TypeScript', 'UX/UI', 'Figma'],
-      rotulosLinks: ['Repository', 'Figma'],
+      rotulosLinks: ["Demo öffnen", "Quellcode ansehen"],
     },
-    sportsx: {
-      descricaoCurta:
-        'Responsive Webplattform, die weniger beachteten Sportarten mehr Sichtbarkeit gibt.',
-      descricaoCompleta:
-        'Wir entwickelten SportsX im Enterprise Challenge der FIAP mit Concentrix und Google, um wenig beachteten Sportarten mehr Sichtbarkeit zu geben. Auf der Website kann man Sportarten entdecken, Profile ansehen und mit Suche und Karte Orte zum Trainieren finden.',
-      contribuicao: [
-        'Ich arbeitete an JavaScript und der Dokumentation. Ich half beim Karussell für Erfahrungsberichte, das sich in beide Richtungen endlos durchblättern lässt, und strukturierte die technische Dokumentation für die gemeinsame Pflege.',
-        'Bei der Überarbeitung der Website trug ich auch zu Verbesserungen an Navigation und Suche bei. SportsX wurde für die NEXT FIAP 2025 ausgewählt und erreichte laut meinen Aufzeichnungen zur Teilnahme den zweiten Platz.',
-      ],
-      textoAlternativo:
-        'Kletternder Athlet neben Karten mit verschiedenen Sportarten',
+    "notare": {
+      descricaoCurta: "Ein MVP zur Organisation der schulischen Betreuung.",
+      descricaoCompleta: "Wir entwickelten Notare im Rahmen von Startup One an der FIAP, um Einträge, Prioritäten und Betreuungspläne zu bündeln. Ich wirkte am MVP mit, unter anderem an Vorschlagseinstellungen pro Profil. Die Browser-Demo verwendet fiktive Profile und Daten.",
+      textoAlternativo: "Notare-Logo, Schulmitarbeiterin und Laptop mit einer Betreuungsübersicht.",
       textosAlternativosModal: [
-        'Kletternder Athlet neben Karten zu Trailrunning, Drachenfliegen und Klettern',
-        'SportsX-Bildschirme mit Sportarten, Startseite und Profil eines Sportlers',
-        'SportsX-Bildschirme mit Sportdetails, Sponsorenbereich und Kontaktformular',
+        "Notare-Logo, Schulmitarbeiterin und Laptop mit einer Betreuungsübersicht.",
+        "Zwei Laptops mit einer Schülerliste und einem Betreuungsprofil.",
+        "Drei Laptops mit Ansichten zur schulischen Betreuung und Organisation.",
       ],
-      tags: ['UX/UI', 'HTML', 'CSS', 'JavaScript', 'Barrierefreiheit'],
-      rotulosLinks: ['Website', 'Repository', 'Figma'],
+      rotulosLinks: ["Demo öffnen", "Quellcode ansehen"],
     },
-    jardimental: {
-      descricaoCurta:
-        'UX/UI-Fallstudie zu einer App für die Begleitung von Gewohnheiten rund um mentale Gesundheit.',
-      descricaoCompleta:
-        'Ich entwickelte Jardimental als UX/UI-Fallstudie, um zu erkunden, wie ein Tagebuch Gewohnheiten für das eigene Wohlbefinden fördern kann. Im Prototyp halten Nutzer ihre Stimmung fest, sehen frühere Einträge ein und erhalten Blumen für einen virtuellen Garten, wenn sie Gewohnheiten umsetzen.',
-      contribuicao: [
-        'Ich konzipierte den Garten als visuelle Darstellung der Routine. In Figma strukturierte ich die App und entwarf Abläufe, die den täglichen Check-in, die Stimmungsübersicht und den Garten verbinden. So lässt sich die Entwicklung auf verschiedene Arten verfolgen.',
-        'Ich entwickelte die botanische Gestaltung und entwarf Prototypen für Entspannungsinhalte und den Community-Bereich. Die Fallstudie zeigt, wie diese Entscheidungen in der Oberfläche sichtbar werden und wie die Belohnung in den Alltag eingebunden ist.',
-      ],
-      textoAlternativo:
-        'App-Bildschirme mit Stimmungserfassung, blühendem virtuellem Garten und emotionalem Verlauf',
+    "jardimental": {
+      descricaoCurta: "Eine UX/UI-Fallstudie für ein Gewohnheitstagebuch mit virtuellem Garten.",
+      descricaoCompleta: "Mit Jardimental gestaltete ich einen Ansatz, um Stimmung und Wohlbefindensgewohnheiten zu erfassen. Der Prototyp verbindet Check-ins und Verlauf mit einem virtuellen Garten, der mit der täglichen Routine wächst.",
+      textoAlternativo: "Jardimental-Bildschirme mit virtuellem Garten und Stimmungsverlauf.",
       textosAlternativosModal: [
-        'Jardimental-Bildschirme mit Stimmungserfassung, virtuellem Garten und emotionalem Verlauf',
-        'Jardimental-Bildschirme mit emotionaler Entwicklung, täglichem Check-in und Stimmungsübersicht',
-        'Jardimental-Bildschirme mit Community, virtuellem Garten und Entspannungsinhalten',
+        "Jardimental-Bildschirme mit Stimmungsabfrage, virtuellem Garten und Verlauf.",
+        "Bildschirme für Stimmungsentwicklung, täglichen Check-in und Zusammenfassung.",
+        "Bildschirme für den virtuellen Garten, die Community und Entspannungsinhalte.",
       ],
-      tags: [
-        'UX Research',
-        'Figma',
-        'Prototyping',
-        'Informationsarchitektur',
-        'Gamification',
-      ],
-      rotulosLinks: ['Fallstudie', 'Figma'],
+      rotulosLinks: ["Fallstudie ansehen"],
     },
-    'iara-games': {
-      descricaoCurta:
-        'Akademisches Projekt mit Fokus auf interaktive Interfaces, Daten und Barrierefreiheit.',
-      descricaoCompleta:
-        'Unser Team entwickelte Iara Games als Hochschulprojekt, um brasilianische Spiele leichter auffindbar zu machen. Die Website bietet einen Katalog, Detailseiten und ein Anmeldeformular, das im Browser mit fiktiven Daten getestet werden kann.',
-      contribuicao: [
-        'Ich arbeitete am Frontend, insbesondere an Typografie, Fokusmarkierungen und Tastaturnavigation. Außerdem wirkte ich am Demo-Formular mit, das Eingaben lokal prüft und auf die Verwendung fiktiver Daten hinweist.',
-        'In einem separaten Experiment arbeitete ich an einem Forumsprototyp in Node-RED Dashboard mit Themenliste und Suche mit. Die Galerie zeigt Ansichten der Website und des Prototyps.',
-      ],
-      textoAlternativo:
-        'Figur Iara sitzt in einem Wald neben Covern verschiedener Spiele',
+    "estelar": {
+      descricaoCurta: "Eine mobile Anwendung für das Wohlbefinden von Astronautinnen und Astronauten auf Langzeitmissionen.",
+      descricaoCompleta: "Wir entwickelten Estelar für die Global Solution Space Connect der FIAP im Jahr 2026. Ich arbeitete am Konzept, am visuellen Erscheinungsbild und am Figma-Prototyp mit und trug zum emotionalen Check-in, zur Reise in Form eines Sternbilds und zu wiederverwendbaren UI-Komponenten bei.",
+      textoAlternativo: "Astronaut mit leuchtendem Herzen neben einem Sternbild.",
       textosAlternativosModal: [
-        'Figur Iara sitzt im Wald neben Covern brasilianischer Spiele',
-        'Iara-Games-Bildschirme mit Startseite, Forum und Profil der Figur',
-        'Iara-Games-Bildschirme mit Spieldetails, Katalog und Kaufseite',
+        "Astronaut neben dem Sternbild der emotionalen Reise und Wohlbefindensindikatoren.",
+        "Bildschirme für Soforthilfe, emotionale Reise, Ereignisse und Missionsstatus.",
+        "Bildschirme für Unterstützungsradar, Missionsstatus und Verbindung zur Erde.",
       ],
-      tags: ['Front-end', 'UX/UI', 'JavaScript', 'Bootstrap', 'Node-RED'],
-      rotulosLinks: ['Website', 'Repository', 'Figma'],
+      rotulosLinks: ["Pitch ansehen", "Quellcode ansehen"],
+    },
+    "sportsx": {
+      descricaoCurta: "Eine Webplattform zur Entdeckung weniger bekannter Sportarten.",
+      descricaoCompleta: "Wir entwickelten SportsX für die Enterprise Challenge der FIAP mit Concentrix und Google. Der Prototyp verbindet Sportarten mit passenden Orten und zeigt das Community-Konzept. Ich arbeitete an JavaScript und Dokumentation mit, darunter am Karussell für Erfahrungsberichte sowie an Navigation und Suche. Das Projekt belegte beim FIAP NEXT 2025 den zweiten Platz.",
+      textoAlternativo: "Eine kletternde Person neben Karten für verschiedene Sportarten.",
+      textosAlternativosModal: [
+        "SportsX-Visual mit Klettern und Karten verschiedener Sportarten.",
+        "SportsX-Bildschirme mit Sportarten, Startseite und Profil eines Sportlers",
+        "SportsX-Bildschirme mit Sportdetails, Sponsorenbereich und Kontaktformular",
+      ],
+      rotulosLinks: ["Demo öffnen", "Quellcode ansehen"],
+    },
+    "emojis": {
+      descricaoCurta: "Ein eigener Editor für illustrierte Gesichtsausdrücke, als Galerie vorgestellt.",
+      descricaoCompleta: "Ich zeichnete kombinierbare Augen und Münder und entwickelte einen Editor mit sofortiger Vorschau, Pfeiltasten und Zufallsauswahl. Die Galerie zeigt, wie jede Auswahl die Komposition in Version 1.3.0 verändert.",
+      textoAlternativo: "Emojis!-Logo auf einem Muster aus illustrierten Gesichtern.",
+      textosAlternativosModal: [
+        "Emojis!-Editor mit lächelndem Gesicht, Pfeilen für Augen und Mund und Zufallstaste.",
+        "Gesichtsgrundlage, Augen, Mund und das Ergebnis aus allen drei Ebenen.",
+        "Drei Gesichtsausdrücke aus verschiedenen Augen- und Mundformen der Version 1.3.0.",
+      ],
+      rotulosLinks: [],
+    },
+    "reuse": {
+      descricaoCurta: "Ein akademischer Marktplatz zum Kaufen, Verkaufen, Tauschen und Verschenken.",
+      descricaoCompleta: "Im Team entwickelten wir eine Web- und Mobilanwendung, um Gegenstände länger im Umlauf zu halten. Ich arbeitete an der Integration, der Validierung und der Dokumentation des Marketingplans mit. Video und Galerie zeigen Katalog, Filter und Anzeigendetails anhand fiktiver Daten.",
+      textoAlternativo: "ReUse-Logo, wiederverwendbare Gegenstände und Laptop mit einer Anzeigenübersicht.",
+      textosAlternativosModal: [
+        "ReUse-Logo, wiederverwendbare Gegenstände und Laptop mit einer Anzeigenübersicht.",
+        "Artikelübersicht auf einem Laptop und Anzeigendetails auf einem Smartphone.",
+        "Gesprächsansicht auf einem Laptop und Anzeigendetails auf einem Tablet.",
+      ],
+      rotulosLinks: ["Pitch ansehen", "Quellcode ansehen"],
+    },
+    "iara-games": {
+      descricaoCurta: "Ein Demokatalog zur Entdeckung brasilianischer Spiele und Studios.",
+      descricaoCompleta: "Unser Team entwickelte eine Übersicht mit Katalog, Spieldetails und simulierter Registrierung. Ich arbeitete am Frontend mit und konzentrierte mich auf Tastaturnavigation, Typografie und die Demo-Registrierung. Außerdem wirkte ich an einem separaten Forumsprototyp mit Themenliste und Suche in Node-RED Dashboard mit.",
+      textoAlternativo: "Iara-Figur neben Covern brasilianischer Spiele.",
+      textosAlternativosModal: [
+        "Illustration von Iara neben Spielcovern.",
+        "Iara-Games-Bildschirme mit Startseite, Forum und Profil der Figur",
+        "Iara-Games-Bildschirme mit Spieldetails, Katalog und Kaufseite",
+      ],
+      rotulosLinks: ["Demo öffnen", "Quellcode ansehen"],
     },
   },
 };
@@ -840,14 +876,16 @@ export function traduzirProjeto(projeto: Projeto, idioma: Idioma): Projeto {
     ...projeto,
     descricaoCurta: traducao.descricaoCurta,
     descricaoCompleta: traducao.descricaoCompleta,
-    contribuicao: traducao.contribuicao,
+    reconhecimento: projeto.reconhecimento && {
+      ...projeto.reconhecimento,
+      rotulo: traducao.reconhecimento ?? projeto.reconhecimento.rotulo,
+    },
     textoAlternativo: traducao.textoAlternativo,
     imagensModal: projeto.imagensModal?.map((imagem, indice) => ({
       ...imagem,
       textoAlternativo:
         traducao.textosAlternativosModal[indice] ?? imagem.textoAlternativo,
     })),
-    tags: traducao.tags,
     links: projeto.links.map((link, indice) => ({
       ...link,
       rotulo: traducao.rotulosLinks[indice] ?? link.rotulo,
