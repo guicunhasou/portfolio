@@ -1,8 +1,6 @@
-import capaFlui from '../assets/imagens/capa-flui.png';
 import flui1 from '../assets/imagens/modais/flui-galeria-1.webp';
 import flui2 from '../assets/imagens/modais/flui-galeria-2.webp';
 import flui3 from '../assets/imagens/modais/flui-galeria-3.webp';
-import capaNotare from '../assets/imagens/capa-notare.png';
 import notare1 from '../assets/imagens/modais/notare-galeria-1.webp';
 import notare2 from '../assets/imagens/modais/notare-galeria-2.webp';
 import notare3 from '../assets/imagens/modais/notare-galeria-3.webp';
@@ -22,7 +20,6 @@ import capaEmojis from '../assets/imagens/capa-emojis.png';
 import emojis1 from '../assets/imagens/modais/emojis-galeria-1.jpg';
 import emojis2 from '../assets/imagens/modais/emojis-galeria-2.png';
 import emojis3 from '../assets/imagens/modais/emojis-galeria-3.png';
-import capaReuse from '../assets/imagens/capa-reuse.png';
 import reuse1 from '../assets/imagens/modais/reuse-galeria-1.webp';
 import reuse2 from '../assets/imagens/modais/reuse-galeria-2.webp';
 import reuse3 from '../assets/imagens/modais/reuse-galeria-3.webp';
@@ -50,12 +47,12 @@ export const projetos: Projeto[] = [
       url: "https://www.fiap.com.br/2026/11/03/vencedores-next-2026-anunciados-no-palco-principal-lista-completa/",
     },
     colaboradores: [colaboradores.isa, colaboradores.kauane, colaboradores.mirna],
-    imagem: capaFlui,
-    textoAlternativo: "Marca do Flui acima do mapa de recarga e do planejador de viagem.",
+    imagem: flui1,
+    textoAlternativo: "Marca Flui, motorista, carro elétrico em recarga e tela do mapa.",
     imagensModal: [
-      { src: flui1, textoAlternativo: "Mapa do Flui com marcadores de estações de recarga simuladas." },
-      { src: flui2, textoAlternativo: "Planejador de viagem com origem, destino e paradas para recarga." },
-      { src: flui3, textoAlternativo: "FluIA apresentando uma recomendação de recarga demonstrativa." },
+      { src: flui1, textoAlternativo: "Marca Flui, motorista, carro elétrico em recarga e tela do mapa." },
+      { src: flui2, textoAlternativo: "Busca e filtros, detalhes de uma estação e planejador de viagens." },
+      { src: flui3, textoAlternativo: "Duas telas da FluIA com recomendação de recarga e sua explicação." },
     ],
     tags: ["React Native", "Expo", "TypeScript", "Google Maps", "Leaflet", "AsyncStorage"],
     links: [
@@ -77,12 +74,12 @@ export const projetos: Projeto[] = [
     descricaoCurta: "MVP de acompanhamento e organização de ações escolares.",
     descricaoCompleta: "Desenvolvemos o Notare na Startup One da FIAP para reunir registros, prioridades e planos de acompanhamento escolar. Contribuí para o MVP, incluindo as preferências de sugestões por perfil. A demonstração funciona no navegador com perfis e dados fictícios.",
     colaboradores: [colaboradores.isa, colaboradores.kauane, colaboradores.mirna],
-    imagem: capaNotare,
-    textoAlternativo: "Marca Notare acima de um painel escolar demonstrativo.",
+    imagem: notare1,
+    textoAlternativo: "Marca Notare, profissional em ambiente escolar e notebook com painel de acompanhamento.",
     imagensModal: [
-      { src: notare1, textoAlternativo: "Painel demonstrativo do Notare com calendário, prioridades e indicadores." },
-      { src: notare2, textoAlternativo: "Ficha de estudante fictícia com sinais de atenção e histórico." },
-      { src: notare3, textoAlternativo: "Lista de registros de acompanhamento de uma estudante fictícia." },
+      { src: notare1, textoAlternativo: "Marca Notare, profissional em ambiente escolar e notebook com painel de acompanhamento." },
+      { src: notare2, textoAlternativo: "Dois notebooks com lista de estudantes e ficha de acompanhamento." },
+      { src: notare3, textoAlternativo: "Três notebooks com telas de acompanhamento e organização escolar." },
     ],
     tags: ["HTML", "CSS", "JavaScript", "localStorage"],
     links: [
@@ -194,12 +191,12 @@ export const projetos: Projeto[] = [
     descricaoCurta: "Marketplace acadêmico para compra, venda, troca e doação entre pessoas.",
     descricaoCompleta: "Desenvolvemos em equipe uma experiência Web e mobile para prolongar a vida útil de objetos. Contribuí para a integração e validação da entrega e para a documentação do plano de marketing. O vídeo e a galeria mostram descoberta de itens, filtros e detalhes de anúncios com dados fictícios.",
     colaboradores: [colaboradores.isa, colaboradores.kauane, colaboradores.mirna],
-    imagem: capaReuse,
-    textoAlternativo: "Marca ReUse acima da vitrine Web com anúncios de exemplo.",
+    imagem: reuse1,
+    textoAlternativo: "Marca ReUse, objetos reutilizáveis e notebook com vitrine de anúncios.",
     imagensModal: [
-      { src: reuse1, textoAlternativo: "Vitrine Web do ReUse com objetos de exemplo para venda, troca ou doação." },
-      { src: reuse2, textoAlternativo: "Ficha de um projetor na vitrine demonstrativa do ReUse." },
-      { src: reuse3, textoAlternativo: "Ficha demonstrativa de um par de tênis na versão mobile." },
+      { src: reuse1, textoAlternativo: "Marca ReUse, objetos reutilizáveis e notebook com vitrine de anúncios." },
+      { src: reuse2, textoAlternativo: "Vitrine de itens no notebook e detalhes de um anúncio no celular." },
+      { src: reuse3, textoAlternativo: "Tela de conversas no notebook e detalhes de anúncio em um tablet." },
     ],
     tags: ["Next.js", "React Native", "Expo", "Supabase", "Prisma"],
     links: [
