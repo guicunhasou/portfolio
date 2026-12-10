@@ -50,6 +50,14 @@
   cursor: pointer;
 }
 
+@media (max-width: 680px) {
+  .dados-rodape > span,
+  .dados-rodape .link-discreto {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .dados-rodape:hover {
     color: var(--texto-rodape-hover);

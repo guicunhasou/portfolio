@@ -1,9 +1,15 @@
 import flui1 from '../assets/imagens/modais/flui-galeria-1.webp';
+import flui1Media from '../assets/imagens/modais/flui-galeria-1-900.webp';
 import flui2 from '../assets/imagens/modais/flui-galeria-2.webp';
+import flui2Media from '../assets/imagens/modais/flui-galeria-2-900.webp';
 import flui3 from '../assets/imagens/modais/flui-galeria-3.webp';
+import flui3Media from '../assets/imagens/modais/flui-galeria-3-900.webp';
 import notare1 from '../assets/imagens/modais/notare-galeria-1.webp';
+import notare1Media from '../assets/imagens/modais/notare-galeria-1-900.webp';
 import notare2 from '../assets/imagens/modais/notare-galeria-2.webp';
+import notare2Media from '../assets/imagens/modais/notare-galeria-2-900.webp';
 import notare3 from '../assets/imagens/modais/notare-galeria-3.webp';
+import notare3Media from '../assets/imagens/modais/notare-galeria-3-900.webp';
 import capaJardimental from '../assets/imagens/capa-jardimental.webp';
 import jardimental1 from '../assets/imagens/modais/jardimental-1.webp';
 import jardimental2 from '../assets/imagens/modais/jardimental-2.webp';
@@ -21,8 +27,11 @@ import emojis1 from '../assets/imagens/modais/emojis-galeria-1.jpg';
 import emojis2 from '../assets/imagens/modais/emojis-galeria-2.png';
 import emojis3 from '../assets/imagens/modais/emojis-galeria-3.png';
 import reuse1 from '../assets/imagens/modais/reuse-galeria-1.webp';
+import reuse1Media from '../assets/imagens/modais/reuse-galeria-1-900.webp';
 import reuse2 from '../assets/imagens/modais/reuse-galeria-2.webp';
+import reuse2Media from '../assets/imagens/modais/reuse-galeria-2-900.webp';
 import reuse3 from '../assets/imagens/modais/reuse-galeria-3.webp';
+import reuse3Media from '../assets/imagens/modais/reuse-galeria-3-900.webp';
 import capaIaragames from '../assets/imagens/capa-iara.webp';
 import iaragames1 from '../assets/imagens/modais/iara-1.webp';
 import iaragames2 from '../assets/imagens/modais/iara-2.webp';
@@ -36,6 +45,14 @@ const colaboradores = {
   matheus: { nome: "Matheus Dias Gomes Silva" },
 } satisfies Record<string, ColaboradorProjeto>;
 
+function fontesGaleria(original: string, media: string) {
+  return `${media} 900w, ${original} 1774w`;
+}
+
+const fontesCapaFlui = fontesGaleria(flui1, flui1Media);
+const fontesCapaNotare = fontesGaleria(notare1, notare1Media);
+const fontesCapaReuse = fontesGaleria(reuse1, reuse1Media);
+
 export const projetos: Projeto[] = [
   {
     id: "flui",
@@ -48,11 +65,12 @@ export const projetos: Projeto[] = [
     },
     colaboradores: [colaboradores.isa, colaboradores.kauane, colaboradores.mirna],
     imagem: flui1,
+    imagemSrcSet: fontesCapaFlui,
     textoAlternativo: "Marca Flui, motorista, carro elétrico em recarga e tela do mapa.",
     imagensModal: [
-      { src: flui1, textoAlternativo: "Marca Flui, motorista, carro elétrico em recarga e tela do mapa." },
-      { src: flui2, textoAlternativo: "Busca e filtros, detalhes de uma estação e planejador de viagens." },
-      { src: flui3, textoAlternativo: "Duas telas da FluIA com recomendação de recarga e sua explicação." },
+      { src: flui1, srcSet: fontesCapaFlui, textoAlternativo: "Marca Flui, motorista, carro elétrico em recarga e tela do mapa." },
+      { src: flui2, srcSet: fontesGaleria(flui2, flui2Media), textoAlternativo: "Busca e filtros, detalhes de uma estação e planejador de viagens." },
+      { src: flui3, srcSet: fontesGaleria(flui3, flui3Media), textoAlternativo: "Duas telas da FluIA com recomendação de recarga e sua explicação." },
     ],
     tags: ["React Native", "Expo", "TypeScript", "Google Maps", "Leaflet", "AsyncStorage"],
     links: [
@@ -75,11 +93,12 @@ export const projetos: Projeto[] = [
     descricaoCompleta: "Desenvolvemos o Notare na Startup One da FIAP para reunir registros, prioridades e planos de acompanhamento escolar. Contribuí para o MVP, incluindo as preferências de sugestões por perfil. A demonstração funciona no navegador com perfis e dados fictícios.",
     colaboradores: [colaboradores.isa, colaboradores.kauane, colaboradores.mirna],
     imagem: notare1,
+    imagemSrcSet: fontesCapaNotare,
     textoAlternativo: "Marca Notare, profissional em ambiente escolar e notebook com painel de acompanhamento.",
     imagensModal: [
-      { src: notare1, textoAlternativo: "Marca Notare, profissional em ambiente escolar e notebook com painel de acompanhamento." },
-      { src: notare2, textoAlternativo: "Dois notebooks com lista de estudantes e ficha de acompanhamento." },
-      { src: notare3, textoAlternativo: "Três notebooks com telas de acompanhamento e organização escolar." },
+      { src: notare1, srcSet: fontesCapaNotare, textoAlternativo: "Marca Notare, profissional em ambiente escolar e notebook com painel de acompanhamento." },
+      { src: notare2, srcSet: fontesGaleria(notare2, notare2Media), textoAlternativo: "Dois notebooks com lista de estudantes e ficha de acompanhamento." },
+      { src: notare3, srcSet: fontesGaleria(notare3, notare3Media), textoAlternativo: "Três notebooks com telas de acompanhamento e organização escolar." },
     ],
     tags: ["HTML", "CSS", "JavaScript", "localStorage"],
     links: [
@@ -192,11 +211,12 @@ export const projetos: Projeto[] = [
     descricaoCompleta: "Desenvolvemos em equipe uma experiência Web e mobile para prolongar a vida útil de objetos. Contribuí para a integração e validação da entrega e para a documentação do plano de marketing. O vídeo e a galeria mostram descoberta de itens, filtros e detalhes de anúncios com dados fictícios.",
     colaboradores: [colaboradores.isa, colaboradores.kauane, colaboradores.mirna],
     imagem: reuse1,
+    imagemSrcSet: fontesCapaReuse,
     textoAlternativo: "Marca ReUse, objetos reutilizáveis e notebook com vitrine de anúncios.",
     imagensModal: [
-      { src: reuse1, textoAlternativo: "Marca ReUse, objetos reutilizáveis e notebook com vitrine de anúncios." },
-      { src: reuse2, textoAlternativo: "Vitrine de itens no notebook e detalhes de um anúncio no celular." },
-      { src: reuse3, textoAlternativo: "Tela de conversas no notebook e detalhes de anúncio em um tablet." },
+      { src: reuse1, srcSet: fontesCapaReuse, textoAlternativo: "Marca ReUse, objetos reutilizáveis e notebook com vitrine de anúncios." },
+      { src: reuse2, srcSet: fontesGaleria(reuse2, reuse2Media), textoAlternativo: "Vitrine de itens no notebook e detalhes de um anúncio no celular." },
+      { src: reuse3, srcSet: fontesGaleria(reuse3, reuse3Media), textoAlternativo: "Tela de conversas no notebook e detalhes de anúncio em um tablet." },
     ],
     tags: ["Next.js", "React Native", "Expo", "Supabase", "Prisma"],
     links: [

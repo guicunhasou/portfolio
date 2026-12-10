@@ -30,6 +30,10 @@ function CardProjeto({
         {projeto.imagem ? (
           <img
             src={projeto.imagem}
+            srcSet={projeto.imagemSrcSet}
+            sizes={projeto.imagemSrcSet
+              ? '(min-width: 1025px) 400px, (min-width: 681px) 46vw, 92vw'
+              : undefined}
             alt={projeto.textoAlternativo}
             loading="lazy"
             decoding="async"
