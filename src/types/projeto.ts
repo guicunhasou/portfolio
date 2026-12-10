@@ -6,6 +6,7 @@ export type ColaboradorProjeto = {
 export type ImagemModalProjeto = {
   src: string;
   srcMobile?: string;
+  srcSet?: string;
   textoAlternativo: string;
 };
 
@@ -24,6 +25,7 @@ export type Projeto = {
   colaboradores?: ColaboradorProjeto[];
   reconhecimento?: { rotulo: string; url: string };
   imagem?: string;
+  imagemSrcSet?: string;
   textoAlternativo: string;
   imagensModal?: ImagemModalProjeto[];
   tags: string[];
