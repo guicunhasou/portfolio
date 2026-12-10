@@ -439,6 +439,10 @@ function ModalProjeto({
                         )}
                         <img
                           src={imagem.src}
+                          srcSet={imagem.srcSet}
+                          sizes={imagem.srcSet
+                            ? '(min-width: 1025px) min(84vw, 56rem), (min-width: 768px) min(84vw, 35rem), 92vw'
+                            : undefined}
                           alt={imagemAtiva ? imagem.textoAlternativo : ''}
                           decoding="async"
                         />
