@@ -111,8 +111,11 @@
 }
 
 .foto-perfil {
-  --escala-zoom-imagem: 1.15;
+  --escala-enquadramento: 1.03;
+  --escala-zoom-imagem: calc(1.15 / var(--escala-enquadramento));
+  --expansao-foto: calc((var(--escala-enquadramento) - 1) * 100%);
 
+  position: relative;
   width: min(25vw, 650px);
   aspect-ratio: 1 / 1;
   overflow: hidden;
@@ -123,11 +126,12 @@
 
 .foto-perfil img {
   display: block;
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset-block-start: calc(var(--expansao-foto) / -2);
+  inset-inline-start: calc(var(--expansao-foto) / -2);
+  width: calc(100% + var(--expansao-foto));
+  height: calc(100% + var(--expansao-foto));
   object-fit: cover;
-  transform: scale(1.03);
-  transform: scale(1.03);
   object-position: center 40%;
 }
 

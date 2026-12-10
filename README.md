@@ -135,7 +135,9 @@ Os destinos de repositórios, páginas e protótipos estão definidos nos dados 
 
 O [workflow](.github/workflows/portfolio.yml) executa `npm ci`, TypeScript e build em pushes para `main` e `testes`, em pull requests destinados a `main` e por acionamento manual. A preparação e a publicação no GitHub Pages estão condicionadas à referência `main` e a eventos que não sejam pull requests.
 
-A versão 2.26.0 inclui Flui, Notare e ReUse com as novas galerias. Para os três projetos, a primeira imagem da galeria também é utilizada como capa, sem duplicação. A estrutura de modais e a curadoria dos quatro projetos anteriores são preservadas.
+A versão 2.26.5 adapta a altura dos painéis no desktop de acordo com o espaço disponível. A lista interna continua rolável e revela o começo dos projetos adicionais. Quando a altura é insuficiente ou o texto está ampliado, a página pode rolar.
+
+Flui, Notare e ReUse usam variantes WebP de 900 × 450 e 1774 × 887 nas galerias. A primeira imagem também fornece as fontes da capa. A foto de perfil usa variantes de 480 e 800 px e mantém o arquivo de 1254 px para telas que exigem mais detalhe. Os componentes declaram `srcset` e `sizes` para o navegador escolher o arquivo.
 
 ## Limitações conhecidas
 
