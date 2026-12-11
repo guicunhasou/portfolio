@@ -149,6 +149,12 @@ O SportsX compartilha a origem do portfólio na navegação. Os scripts revisado
 - Cada prefixo tem sua própria CSP. Ambos encaminham GET e HEAD, removem cabeçalhos de sessão do tráfego intermediado e usam a mesma política de cache e indexação do SportsX. Revise as regras de caminhos e fornecedores de recursos se a publicação de origem mudar.
 - Para reverter um projeto, remova seu redirecionamento e suas rotas no `vercel.json` e restaure o link original do respectivo modal, se ele já tiver sido atualizado.
 
+### ReUse
+
+`/reuse/` encaminha a exportação estática do [ReUse Lab](https://github.com/guicunhasou/reuse-lab/tree/testes/reuse-portfolio/apps/web/portfolio-demo), publicada no projeto separado `reuse-portfolio-demo`. Cada atualização usa o build `npm run build:portfolio-demo --workspace=@reuse/web` e publica apenas `apps/web/portfolio-demo/dist` nesse projeto. A demonstração usa dados fictícios e o proxy encaminha GET e HEAD sem cookies ou credenciais.
+
+Para remover a integração, reverta as regras de `/reuse` e o link do modal no mesmo commit.
+
 ### Inclusão de outro projeto
 
 1. Reserve um prefixo próprio, conferindo páginas, arquivos estáticos, regras da Vercel e futuros caminhos do portfólio. Use uma publicação HTTPS acessível. O repositório de origem pode ser privado.
