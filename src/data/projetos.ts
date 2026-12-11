@@ -179,7 +179,11 @@ export const projetos: Projeto[] = [
     links: [
       {
         rotulo: "Abrir demonstração",
-        url: "https://fiap-webdesign.github.io/enterprise-challenge-sportsx/",
+        url:
+          import.meta.env.VITE_VERCEL_ENV === "preview" ||
+          import.meta.env.VITE_VERCEL_ENV === "production"
+            ? "/sportsx/"
+            : "https://fiap-webdesign.github.io/enterprise-challenge-sportsx/",
         tipo: 'site',
       },
       {
