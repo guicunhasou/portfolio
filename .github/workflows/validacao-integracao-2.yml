@@ -1,0 +1,16 @@
+name: Verificar prévia e origens da integração
+on:
+  push:
+    branches: [testes/validacao-integracao-2]
+permissions:
+  contents: read
+jobs:
+  navegador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+      - run: npm install --no-save --ignore-scripts playwright-core
+      - run: node scripts/verificar-integracao-2.mjs
