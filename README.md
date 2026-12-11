@@ -155,6 +155,12 @@ O SportsX compartilha a origem do portfólio na navegação. Os scripts revisado
 
 Para remover a integração, reverta as regras de `/reuse` e o link do modal no mesmo commit.
 
+### Flui
+
+`/flui/` encaminha a exportação web do Expo Router publicada em `https://flui-next.vercel.app/flui/`. A exportação usa o Google Maps configurado no projeto de origem. O prefixo inclui seus recursos e um service worker com escopo em `/flui/`. A CSP dessa rota permite os recursos do mapa e o script de hidratação do Expo. Se o Expo mudar esse script, confira o hash na próxima validação.
+
+Para reverter a integração, retire o link do modal e as regras de `/flui`. A publicação do Flui na raiz usa o build separado do mesmo projeto.
+
 ### Inclusão de outro projeto
 
 1. Reserve um prefixo próprio, conferindo páginas, arquivos estáticos, regras da Vercel e futuros caminhos do portfólio. Use uma publicação HTTPS acessível. O repositório de origem pode ser privado.

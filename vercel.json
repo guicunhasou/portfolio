@@ -30,6 +30,11 @@
       "source": "/reuse/:section(produto|perfil)/:slug([a-z0-9-]+)",
       "destination": "/reuse/:section/:slug/",
       "permanent": false
+    },
+    {
+      "source": "/flui",
+      "destination": "/flui/",
+      "permanent": false
     }
   ],
   "routes": [
@@ -244,6 +249,59 @@
     },
     {
       "src": "^/reuse/.*$",
+      "status": 405,
+      "headers": {
+        "Allow": "GET, HEAD"
+      }
+    },
+    {
+      "src": "^/flui/(.*)$",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "dest": "https://flui-next.vercel.app/flui/$1",
+      "headers": {
+        "Content-Security-Policy": "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self' 'sha256-67fhrP0+BkBqmgGGXTtgiVO/9EQs3QruYNU/7fnRkI8=' 'wasm-unsafe-eval' https://maps.googleapis.com https://maps.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://maps.googleapis.com https://maps.gstatic.com https://maps.google.com https://www.google.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' data: blob: https://maps.googleapis.com https://maps.gstatic.com https://maps.google.com https://www.google.com; worker-src 'self' blob:; manifest-src 'self'; media-src 'self' blob:",
+        "Permissions-Policy": "camera=(), payment=(), geolocation=(self), microphone=(self)",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "X-Content-Type-Options": "nosniff",
+        "X-Robots-Tag": "noindex",
+        "x-vercel-enable-rewrite-caching": "0"
+      },
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "delete",
+          "target": {
+            "key": "authorization"
+          }
+        },
+        {
+          "type": "request.headers",
+          "op": "delete",
+          "target": {
+            "key": "cookie"
+          }
+        },
+        {
+          "type": "response.headers",
+          "op": "delete",
+          "target": {
+            "key": "set-cookie"
+          }
+        },
+        {
+          "type": "response.headers",
+          "op": "delete",
+          "target": {
+            "key": "service-worker-allowed"
+          }
+        }
+      ]
+    },
+    {
+      "src": "^/flui/.*$",
       "status": 405,
       "headers": {
         "Allow": "GET, HEAD"
