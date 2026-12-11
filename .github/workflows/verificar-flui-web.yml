@@ -1,0 +1,30 @@
+name: Verificar o Flui em subdiretório
+on:
+  push:
+    branches: [testes/validacao-integracao-2]
+    paths:
+      - '.github/workflows/verificar-flui-web.yml'
+      - 'scripts/verificar-flui-web.mjs'
+permissions:
+  contents: read
+jobs:
+  navegador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          repository: guicunhasou/flui
+          ref: f3433ba31364b066e9f2a21ab32a03e983ad3413
+          path: flui-fonte
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --prefix flui-fonte
+      - run: npm run export:web:vercel --prefix flui-fonte
+      - run: npm install --no-save --ignore-scripts playwright-core
+      - run: node scripts/verificar-flui-web.mjs flui-fonte/dist
