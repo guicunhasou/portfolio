@@ -53,6 +53,10 @@ const fontesCapaFlui = fontesGaleria(flui1, flui1Media);
 const fontesCapaNotare = fontesGaleria(notare1, notare1Media);
 const fontesCapaReuse = fontesGaleria(reuse1, reuse1Media);
 
+const publicadoNaVercel =
+  import.meta.env.VITE_VERCEL_ENV === "preview" ||
+  import.meta.env.VITE_VERCEL_ENV === "production";
+
 export const projetos: Projeto[] = [
   {
     id: "flui",
@@ -104,7 +108,7 @@ export const projetos: Projeto[] = [
     links: [
       {
         rotulo: "Abrir demonstração",
-        url: "https://notare-startup.vercel.app/",
+        url: publicadoNaVercel ? "/notare/" : "https://notare-startup.vercel.app/",
         tipo: 'site',
       },
       {
@@ -179,11 +183,7 @@ export const projetos: Projeto[] = [
     links: [
       {
         rotulo: "Abrir demonstração",
-        url:
-          import.meta.env.VITE_VERCEL_ENV === "preview" ||
-          import.meta.env.VITE_VERCEL_ENV === "production"
-            ? "/sportsx/"
-            : "https://fiap-webdesign.github.io/enterprise-challenge-sportsx/",
+        url: publicadoNaVercel ? "/sportsx/" : "https://fiap-webdesign.github.io/enterprise-challenge-sportsx/",
         tipo: 'site',
       },
       {
@@ -253,7 +253,7 @@ export const projetos: Projeto[] = [
     links: [
       {
         rotulo: "Abrir demonstração",
-        url: "https://guicunhasou.github.io/iara-games/index.html",
+        url: publicadoNaVercel ? "/iaragames/" : "https://guicunhasou.github.io/iara-games/index.html",
         tipo: 'site',
       },
       {
