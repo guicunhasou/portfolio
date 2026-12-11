@@ -142,6 +142,13 @@ A regra remove `Cookie` e `Authorization` antes de consultar o GitHub Pages, e r
 
 O SportsX compartilha a origem do portfólio na navegação. Os scripts revisados do SportsX não usam cookies, `localStorage`, `sessionStorage` ou service workers. O portfólio guarda preferências locais. Atualizações futuras do site compartilhado podem adicionar scripts com acesso a esse armazenamento. Revise mudanças de dependências, permissões e formulários junto com a equipe antes de manter a publicação intermediada. O Leaflet, as fontes e as imagens do mapa continuam dependentes dos seus provedores externos.
 
+### Notare e Iara Games
+
+- `/notare/` consulta `https://notare-startup.vercel.app/`. A demonstração guarda os dados e as preferências em chaves próprias `notare-*` no navegador. O armazenamento é da origem visitada e começa com a base fictícia nessa origem.
+- `/iaragames/` consulta a publicação estática do GitHub Pages. A rota inclui o catálogo, as páginas de jogos, o formulário de simulação e seus recursos estáticos. O cadastro experimental em React e o fluxo Node-RED ficam fora dessa rota.
+- Cada prefixo tem sua própria CSP. Ambos encaminham GET e HEAD, removem cabeçalhos de sessão do tráfego intermediado e usam a mesma política de cache e indexação do SportsX. Revise as regras de caminhos e fornecedores de recursos se a publicação de origem mudar.
+- Para reverter um projeto, remova seu redirecionamento e suas rotas no `vercel.json` e restaure o link original do respectivo modal, se ele já tiver sido atualizado.
+
 ### Inclusão de outro projeto
 
 1. Reserve um prefixo próprio, conferindo páginas, arquivos estáticos, regras da Vercel e futuros caminhos do portfólio. Use uma publicação HTTPS acessível. O repositório de origem pode ser privado.
