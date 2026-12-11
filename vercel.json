@@ -14,7 +14,7 @@
         "GET",
         "HEAD"
       ],
-      "dest": "https://fiap-webdesign.github.io/enterprise-challenge-sportsx/$1",
+      "dest": "https://sportsx-unavailable.invalid/enterprise-challenge-sportsx/$1",
       "headers": {
         "Content-Security-Policy": "default-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; frame-ancestors 'none'; script-src 'self' https://unpkg.com/leaflet@1.9.4/dist/leaflet.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://unpkg.com/leaflet@1.9.4/dist/leaflet.css; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://unpkg.com/leaflet@1.9.4/dist/images/ https://tile.openstreetmap.org https://*.tile.openstreetmap.org; worker-src 'none'",
         "Permissions-Policy": "camera=(), geolocation=(), microphone=(), payment=()",
