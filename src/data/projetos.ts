@@ -80,7 +80,7 @@ export const projetos: Projeto[] = [
     links: [
       {
         rotulo: "Abrir demonstração",
-        url: "https://flui-next.vercel.app/",
+        url: publicadoNaVercel ? "/flui/" : "https://flui-next.vercel.app/",
         tipo: 'site',
       },
       {
