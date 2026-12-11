@@ -126,7 +126,36 @@ Esses recursos descrevem a implementação existente e não representam uma decl
 
 Os trabalhos em equipe apresentam créditos e contribuições individuais. Jardimental é um estudo de caso de UX/UI com foco em prototipação. Emojis! permanece cadastrado no código, mas não é exibido nesta versão. ReUse tem demonstração em vídeo.
 
-Os destinos de repositórios, páginas e protótipos estão definidos nos dados dos projetos. O portfólio encaminha para esses materiais externos e não executa suas aplicações. A disponibilidade e as permissões de acesso de demonstrações, Figma e demais serviços podem variar.
+Os destinos de repositórios, páginas e protótipos estão definidos nos dados dos projetos. A disponibilidade e as permissões de acesso de demonstrações, Figma e demais serviços podem variar.
+
+## Projetos publicados sob o domínio do portfólio
+
+### SportsX
+
+Na Vercel, a ação “Abrir demonstração” do modal usa `/sportsx/`. A execução local e o espelho no GitHub Pages continuam usando a [publicação original do SportsX](https://fiap-webdesign.github.io/enterprise-challenge-sportsx/). O build detecta os ambientes de prévia e produção por `VITE_VERCEL_ENV`, a variável de sistema que a Vercel disponibiliza para o Vite.
+
+O [vercel.json](vercel.json) redireciona somente `/sportsx` para `/sportsx/` com status 307. A barra final faz o navegador resolver `css/style.css`, `index.html` e outros caminhos relativos dentro de `/sportsx/`. A regra de proxy encaminha os métodos GET e HEAD, preservando o caminho restante e os parâmetros, para `https://fiap-webdesign.github.io/enterprise-challenge-sportsx/`. Os fragmentos são tratados pelo navegador. Outros métodos sob `/sportsx/` recebem 405. Páginas inexistentes e falhas da origem têm respostas próprias, e a raiz do portfólio tem roteamento independente.
+
+A Vercel faz a consulta à publicação externa durante o acesso. O piloto desativa o cache adicional de rewrites na CDN da Vercel. O cache da hospedagem original e o do navegador ainda podem adiar a propagação de uma atualização. As respostas intermediadas recebem `X-Robots-Tag: noindex` para preservar a publicação original como fonte indexável.
+
+A regra remove `Cookie` e `Authorization` antes de consultar o GitHub Pages, e remove `Set-Cookie` e `Service-Worker-Allowed` da resposta externa. A CSP limita scripts à própria origem e ao arquivo versionado do Leaflet usado pelo SportsX, com SRI no HTML original. Estilos, fontes e imagens só incluem os provedores usados pelo site. A política bloqueia conexões iniciadas por script, submissões de formulários, frames e workers. A política de permissões bloqueia câmera, microfone, geolocalização e pagamento.
+
+O SportsX compartilha a origem do portfólio na navegação. Os scripts revisados do SportsX não usam cookies, `localStorage`, `sessionStorage` ou service workers. O portfólio guarda preferências locais. Atualizações futuras do site compartilhado podem adicionar scripts com acesso a esse armazenamento. Revise mudanças de dependências, permissões e formulários junto com a equipe antes de manter a publicação intermediada. O Leaflet, as fontes e as imagens do mapa continuam dependentes dos seus provedores externos.
+
+### Inclusão de outro projeto
+
+1. Reserve um prefixo próprio, conferindo páginas, arquivos estáticos, regras da Vercel e futuros caminhos do portfólio. Use uma publicação HTTPS acessível. O repositório de origem pode ser privado.
+2. Confirme que a publicação suporta o prefixo. Caminhos relativos devem resolver sob o prefixo. Recursos com URL absoluta para a raiz, redirecionamentos de origem, callbacks e roteadores SPA exigem análise própria. Valide a página inicial e acessos diretos a subpáginas.
+3. Revise quem pode publicar na origem, os scripts, cookies, armazenamento, service workers e integrações. Para autenticação, dados pessoais ou código que precise de isolamento, avalie um subdomínio com origem própria e cookies restritos ao host.
+4. Em uma branch de testes, defina o redirecionamento da raiz sem barra, o rewrite de origem fixa e os cabeçalhos específicos do projeto. Preserve as regras existentes. Confira as respostas de erro e a política de indexação antes de preparar o link no modal.
+5. Na prévia protegida, teste navegação, acesso direto, recarga, parâmetros, fragmentos, arquivos, console, teclado e telas estreitas. Compare o carregamento com a origem, observe `Cache-Control`, `Age` e `x-vercel-cache`, e estime o tráfego adicional pelo volume de respostas e requisições que passam pela Vercel.
+6. Com aprovação, publique e confira os domínios com e sem `www`. A configuração atual redireciona `www.guicunha.com.br` para `guicunha.com.br` com 308, preservando o caminho. Manter `www` na barra do navegador exige uma decisão sobre o redirecionamento de domínio na Vercel.
+
+### Reversão
+
+Para retirar o piloto do código, reverta juntos o link do modal e as regras de `/sportsx` no `vercel.json`. A publicação original permanece disponível. Se a mudança já estiver em produção e precisar de reversão imediata, use **Instant Rollback** para o deploy de produção anterior, disponível no plano Hobby, e depois reverta os commits no Git para manter os próximos deploys coerentes.
+
+Referências oficiais da Vercel: [rewrites externos](https://vercel.com/docs/routing/rewrites), [regras e transformações](https://vercel.com/docs/project-configuration/vercel-json#routes), [variáveis do Vite](https://vercel.com/docs/frameworks/frontend/vite#environment-variables), [consumo da CDN](https://vercel.com/docs/manage-cdn-usage) e [rollback](https://vercel.com/docs/instant-rollback).
 
 ## Branches e validação contínua
 
