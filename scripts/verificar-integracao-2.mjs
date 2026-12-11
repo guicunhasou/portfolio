@@ -4,7 +4,7 @@ import { chromium } from 'playwright-core';
 
 const production = 'https://guicunha.com.br';
 const browser = await chromium.launch({ channel: 'chrome' });
-const context = await browser.newContext({ viewport: { width: 1440, height: 960 }, reducedMotion: 'reduce' });
+const context = await browser.newContext({ locale: 'pt-BR', viewport: { width: 1440, height: 960 }, reducedMotion: 'reduce' });
 
 async function open(page, url) {
   const response = await page.goto(url, { waitUntil: 'load', timeout: 18000 });
