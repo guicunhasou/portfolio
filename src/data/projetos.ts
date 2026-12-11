@@ -225,6 +225,11 @@ export const projetos: Projeto[] = [
     tags: ["Next.js", "React Native", "Expo", "Supabase", "Prisma"],
     links: [
       {
+        rotulo: "Abrir demonstração",
+        url: publicadoNaVercel ? "/reuse/" : "https://reuse-portfolio-demo.vercel.app/reuse/",
+        tipo: 'site',
+      },
+      {
         rotulo: "Assistir ao pitch",
         url: "https://www.youtube.com/watch?v=6i3HlwCB0co",
         tipo: 'outro',

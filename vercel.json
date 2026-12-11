@@ -15,6 +15,21 @@
       "source": "/iaragames",
       "destination": "/iaragames/",
       "permanent": false
+    },
+    {
+      "source": "/reuse",
+      "destination": "/reuse/",
+      "permanent": false
+    },
+    {
+      "source": "/reuse/:page(vitrine|sobre|login|perfil)",
+      "destination": "/reuse/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/reuse/:section(produto|perfil)/:slug([a-z0-9-]+)",
+      "destination": "/reuse/:section/:slug/",
+      "permanent": false
     }
   ],
   "routes": [
@@ -180,6 +195,55 @@
     },
     {
       "src": "^/iaragames/.*$",
+      "status": 405,
+      "headers": {
+        "Allow": "GET, HEAD"
+      }
+    },
+    {
+      "src": "^/reuse/(.*)$",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "dest": "https://reuse-portfolio-demo.vercel.app/reuse/$1",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow",
+        "x-vercel-enable-rewrite-caching": "0"
+      },
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "delete",
+          "target": {
+            "key": "authorization"
+          }
+        },
+        {
+          "type": "request.headers",
+          "op": "delete",
+          "target": {
+            "key": "cookie"
+          }
+        },
+        {
+          "type": "response.headers",
+          "op": "delete",
+          "target": {
+            "key": "set-cookie"
+          }
+        },
+        {
+          "type": "response.headers",
+          "op": "delete",
+          "target": {
+            "key": "service-worker-allowed"
+          }
+        }
+      ]
+    },
+    {
+      "src": "^/reuse/.*$",
       "status": 405,
       "headers": {
         "Allow": "GET, HEAD"
