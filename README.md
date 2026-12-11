@@ -153,7 +153,7 @@ O SportsX compartilha a origem do portfólio na navegação. Os scripts revisado
 
 ### Reversão
 
-Para retirar o piloto do código, reverta juntos o link do modal e as regras de `/sportsx` no `vercel.json`. A publicação original permanece disponível. Se a mudança já estiver em produção e precisar de reversão imediata, use **Instant Rollback** para o deploy de produção anterior, disponível no plano Hobby, e depois reverta os commits no Git para manter os próximos deploys coerentes.
+Para retirar o piloto do código, reverta juntos o link do modal e as regras de `/sportsx` no `vercel.json`. A publicação original permanece disponível. Se a mudança já estiver em produção e precisar de reversão imediata, use **Instant Rollback** para o deploy de produção anterior, disponível no plano Hobby, e depois reverta os commits no Git. O rollback desativa a atribuição automática dos domínios de produção. Quando o deploy do código revertido estiver pronto, promova esse deploy a produção para retomar o fluxo normal.
 
 Referências oficiais da Vercel: [rewrites externos](https://vercel.com/docs/routing/rewrites), [regras e transformações](https://vercel.com/docs/project-configuration/vercel-json#routes), [variáveis do Vite](https://vercel.com/docs/frameworks/frontend/vite#environment-variables), [consumo da CDN](https://vercel.com/docs/manage-cdn-usage) e [rollback](https://vercel.com/docs/instant-rollback).
 
