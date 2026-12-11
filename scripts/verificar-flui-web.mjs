@@ -52,7 +52,7 @@ async function verify(base, viewport) {
     await page.getByRole('textbox', { name: 'Buscar no mapa' }).waitFor({ timeout: 30000 });
     assert.equal(new URL(page.url()).pathname, base + '/map');
     await page.getByRole('button', { name: 'Abrir busca e filtros' }).click();
-    await page.waitForURL(host + base + '/search', { timeout: 15000 });
+    await page.waitForURL(url => url.origin === host && url.pathname === base + '/search', { timeout: 15000 });
     assert.equal((await page.reload()).status(), 200);
     assert.equal((await page.goto(host + base + '/map?origem=teste')).status(), 200);
     await page.getByRole('textbox', { name: 'Buscar no mapa' }).waitFor({ timeout: 30000 });
