@@ -35,6 +35,16 @@
       "source": "/flui",
       "destination": "/flui/",
       "permanent": false
+    },
+    {
+      "source": "/estelar",
+      "destination": "/estelar/",
+      "permanent": false
+    },
+    {
+      "source": "/jardimental",
+      "destination": "/jardimental/",
+      "permanent": false
     }
   ],
   "routes": [
@@ -302,6 +312,128 @@
     },
     {
       "src": "^/flui/.*$",
+      "status": 405,
+      "headers": {
+        "Allow": "GET, HEAD"
+      }
+    },
+    {
+      "src": "^/estelar/((?:index\\.html|style\\.css|(?:app|ionicons|model)\\.mjs|assets/(?:favicon\\.png|fonts/[A-Za-z0-9-]+\\.(?:woff|txt)|images/(?:onboarding/)?[a-z0-9_-]+\\.webp))?)$",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "dest": "https://guicunha-estelar.vercel.app/$1",
+      "headers": {
+        "Content-Security-Policy": "default-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; worker-src 'none'",
+        "Permissions-Policy": "camera=(), geolocation=(), microphone=(), payment=()",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "X-Content-Type-Options": "nosniff",
+        "X-Robots-Tag": "noindex",
+        "x-vercel-enable-rewrite-caching": "0"
+      },
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "delete",
+          "target": {
+            "key": "authorization"
+          }
+        },
+        {
+          "type": "request.headers",
+          "op": "delete",
+          "target": {
+            "key": "cookie"
+          }
+        },
+        {
+          "type": "response.headers",
+          "op": "delete",
+          "target": {
+            "key": "set-cookie"
+          }
+        },
+        {
+          "type": "response.headers",
+          "op": "delete",
+          "target": {
+            "key": "service-worker-allowed"
+          }
+        }
+      ]
+    },
+    {
+      "src": "^/estelar/.*$",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "status": 404
+    },
+    {
+      "src": "^/estelar/.*$",
+      "status": 405,
+      "headers": {
+        "Allow": "GET, HEAD"
+      }
+    },
+    {
+      "src": "^/jardimental/((?:(?:index|app)\\.html|(?:app|preview)\\.css|(?:demo|original|tip)\\.mjs|assets/(?:Cabin-variable\\.woff|[A-Za-z0-9-]+\\.txt|emoji/[a-f0-9-]+\\.svg|img/[a-z0-9-]+\\.webp))?)$",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "dest": "https://guicunha-jardimental.vercel.app/$1",
+      "headers": {
+        "Content-Security-Policy": "default-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; frame-ancestors 'self'; frame-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; worker-src 'none'",
+        "Permissions-Policy": "camera=(), geolocation=(), microphone=(), payment=()",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "X-Content-Type-Options": "nosniff",
+        "X-Robots-Tag": "noindex",
+        "x-vercel-enable-rewrite-caching": "0"
+      },
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "delete",
+          "target": {
+            "key": "authorization"
+          }
+        },
+        {
+          "type": "request.headers",
+          "op": "delete",
+          "target": {
+            "key": "cookie"
+          }
+        },
+        {
+          "type": "response.headers",
+          "op": "delete",
+          "target": {
+            "key": "set-cookie"
+          }
+        },
+        {
+          "type": "response.headers",
+          "op": "delete",
+          "target": {
+            "key": "service-worker-allowed"
+          }
+        }
+      ]
+    },
+    {
+      "src": "^/jardimental/.*$",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "status": 404
+    },
+    {
+      "src": "^/jardimental/.*$",
       "status": 405,
       "headers": {
         "Allow": "GET, HEAD"

@@ -133,6 +133,11 @@ export const projetos: Projeto[] = [
     tags: ["Figma", "Adobe Photoshop"],
     links: [
       {
+        rotulo: "Abrir demonstração",
+        url: publicadoNaVercel ? "/jardimental/" : "https://guicunha-jardimental.vercel.app/",
+        tipo: 'site',
+      },
+      {
         rotulo: "Ver estudo de caso",
         url: "https://www.behance.net/gallery/186602883/Jardimental-Estudo-de-Caso-UXUI",
         tipo: 'behance',
@@ -154,6 +159,11 @@ export const projetos: Projeto[] = [
     ],
     tags: ["Figma", "React Native", "Expo Router", "TypeScript", "NativeWind", "Lottie", "AsyncStorage"],
     links: [
+      {
+        rotulo: "Abrir demonstração",
+        url: publicadoNaVercel ? "/estelar/" : "https://guicunha-estelar.vercel.app/",
+        tipo: 'site',
+      },
       {
         rotulo: "Assistir ao pitch",
         url: "https://www.youtube.com/watch?v=V8ryc3rPgbU",
