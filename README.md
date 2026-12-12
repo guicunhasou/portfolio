@@ -161,6 +161,12 @@ Para remover a integração, reverta as regras de `/reuse` e o link do modal no 
 
 Para reverter a integração, retire o link do modal e as regras de `/flui`. A publicação do Flui na raiz usa o build separado do mesmo projeto.
 
+### Estelar e Jardimental
+
+`/estelar/` e `/jardimental/` encaminham os sites estáticos para os projetos Vercel `guicunha-estelar` e `guicunha-jardimental`. Cada projeto publica o próprio `dist/`. As rotas internas usam fragmentos. O mockup do Jardimental carrega `app.html` na mesma origem.
+
+Ao alterar a lista de arquivos publicados, confira os padrões de caminhos no `vercel.json`. Para remover uma integração, retire as regras do prefixo, o link do modal e o rótulo correspondente em cada idioma.
+
 ### Inclusão de outro projeto
 
 1. Reserve um prefixo próprio, conferindo páginas, arquivos estáticos, regras da Vercel e futuros caminhos do portfólio. Use uma publicação HTTPS acessível. O repositório de origem pode ser privado.

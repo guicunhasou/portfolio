@@ -528,7 +528,7 @@ const traducoesProjetos: Record<IdiomaTraduzido, Record<string, TraducaoProjeto>
         "Screens for mood trends, daily check-in, and mood summary.",
         "Screens for the virtual garden, community, and relaxation content.",
       ],
-      rotulosLinks: ["View case study"],
+      rotulosLinks: ["Open demo", "View case study"],
     },
     "estelar": {
       descricaoCurta: "A mobile well-being experience for astronauts on long missions.",
@@ -539,7 +539,7 @@ const traducoesProjetos: Record<IdiomaTraduzido, Record<string, TraducaoProjeto>
         "Screens for immediate care, emotional journey, events, and mission status.",
         "Screens for support radar, mission status, and connection with Earth.",
       ],
-      rotulosLinks: ["Watch the pitch", "View source"],
+      rotulosLinks: ["Open demo", "Watch the pitch", "View source"],
     },
     "sportsx": {
       descricaoCurta: "A Web platform for discovering lesser-known sports.",
@@ -619,7 +619,7 @@ const traducoesProjetos: Record<IdiomaTraduzido, Record<string, TraducaoProjeto>
         "Pantallas de evolución, registro diario y resumen del estado de ánimo.",
         "Pantallas de jardín virtual, comunidad y contenido de relajación.",
       ],
-      rotulosLinks: ["Ver estudio de caso"],
+      rotulosLinks: ["Abrir demostración", "Ver estudio de caso"],
     },
     "estelar": {
       descricaoCurta: "Experiencia móvil de bienestar para astronautas en misiones prolongadas.",
@@ -630,7 +630,7 @@ const traducoesProjetos: Record<IdiomaTraduzido, Record<string, TraducaoProjeto>
         "Pantallas de cuidado inmediato, recorrido emocional, eventos y estado de la misión.",
         "Pantallas del radar de apoyo, estado de la misión y conexión con la Tierra.",
       ],
-      rotulosLinks: ["Ver el pitch", "Ver código"],
+      rotulosLinks: ["Abrir demostración", "Ver el pitch", "Ver código"],
     },
     "sportsx": {
       descricaoCurta: "Plataforma web para descubrir deportes poco difundidos.",
@@ -710,7 +710,7 @@ const traducoesProjetos: Record<IdiomaTraduzido, Record<string, TraducaoProjeto>
         "Écrans d’évolution, de bilan quotidien et de synthèse de l’humeur.",
         "Écrans du jardin virtuel, de la communauté et des contenus de relaxation.",
       ],
-      rotulosLinks: ["Voir l’étude de cas"],
+      rotulosLinks: ["Ouvrir la démo", "Voir l’étude de cas"],
     },
     "estelar": {
       descricaoCurta: "Une expérience mobile de bien-être pour les astronautes en mission prolongée.",
@@ -721,7 +721,7 @@ const traducoesProjetos: Record<IdiomaTraduzido, Record<string, TraducaoProjeto>
         "Écrans de soutien immédiat, de parcours émotionnel, d’événements et de suivi de mission.",
         "Écrans du radar de soutien, du suivi de mission et du lien avec la Terre.",
       ],
-      rotulosLinks: ["Voir le pitch", "Voir le code"],
+      rotulosLinks: ["Ouvrir la démo", "Voir le pitch", "Voir le code"],
     },
     "sportsx": {
       descricaoCurta: "Une plateforme Web pour découvrir des sports peu médiatisés.",
@@ -801,7 +801,7 @@ const traducoesProjetos: Record<IdiomaTraduzido, Record<string, TraducaoProjeto>
         "Bildschirme für Stimmungsentwicklung, täglichen Check-in und Zusammenfassung.",
         "Bildschirme für den virtuellen Garten, die Community und Entspannungsinhalte.",
       ],
-      rotulosLinks: ["Fallstudie ansehen"],
+      rotulosLinks: ["Demo öffnen", "Fallstudie ansehen"],
     },
     "estelar": {
       descricaoCurta: "Eine mobile Anwendung für das Wohlbefinden von Astronautinnen und Astronauten auf Langzeitmissionen.",
@@ -812,7 +812,7 @@ const traducoesProjetos: Record<IdiomaTraduzido, Record<string, TraducaoProjeto>
         "Bildschirme für Soforthilfe, emotionale Reise, Ereignisse und Missionsstatus.",
         "Bildschirme für Unterstützungsradar, Missionsstatus und Verbindung zur Erde.",
       ],
-      rotulosLinks: ["Pitch ansehen", "Quellcode ansehen"],
+      rotulosLinks: ["Demo öffnen", "Pitch ansehen", "Quellcode ansehen"],
     },
     "sportsx": {
       descricaoCurta: "Eine Webplattform zur Entdeckung weniger bekannter Sportarten.",
