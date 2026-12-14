@@ -61,7 +61,7 @@ function ModalProjeto({ projeto, aoFechar, aoDefinirDestinoControles }: Propried
   const tratarFalha = useCallback(() => {
     if (document.activeElement === expandirRef.current ||
         document.activeElement === dialogoRef.current?.querySelector('iframe')) {
-      interativaRef.current?.focus();
+      fecharRef.current?.focus({ preventScroll: true });
     }
     setFalhou(true);
     setExpandida(false);

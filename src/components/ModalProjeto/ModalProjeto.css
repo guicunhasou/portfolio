@@ -27,7 +27,7 @@ body.modal-aberto {
 
 .modal-projeto[open] {
   display: grid;
-  grid-template-rows: var(--altura-controle-recolhido) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
 }
 
 .modal-projeto::backdrop {
