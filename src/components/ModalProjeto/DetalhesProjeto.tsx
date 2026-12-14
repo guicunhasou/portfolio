@@ -1,17 +1,52 @@
+import { estudosProjetos, titulosEstudo, topicosEstudo } from '../../data/estudosProjetos';
 import { useIdioma } from '../../idiomas/IdiomaContexto';
 import type { Projeto } from '../../types/projeto';
 import IconeAcao from '../IconeAcao/IconeAcao';
 
 function DetalhesProjeto({ projeto }: { projeto: Projeto }) {
-  const { traducao } = useIdioma();
+  const { idioma, traducao } = useIdioma();
+  const estudo = estudosProjetos[projeto.id]?.[idioma];
+  const titulos = titulosEstudo[idioma];
   const colaboradores = projeto.colaboradores ?? [];
   const links = projeto.links.filter((link) => link.tipo !== 'site');
   const novaAba = ` (${traducao.geral.abreNovaAba})`;
 
   return (
     <div className="detalhes-projeto-modal">
+      {estudo ? (
+        <div className="estudo-projeto">
+          {topicosEstudo.map((topico) => (
+            <section className="topico-estudo" data-topico={topico} key={topico}>
+              <h3>{titulos[topico]}</h3>
+              <p>{estudo[topico]}</p>
+              {topico === 'resultado' && projeto.reconhecimento && (
+                <a
+                  className="link-discreto reconhecimento-estudo"
+                  href={projeto.reconhecimento.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {projeto.reconhecimento.rotulo}
+                  <span className="somente-leitor">{novaAba}</span>
+                </a>
+              )}
+            </section>
+          ))}
+        </div>
+      ) : (
+        <>
+          <p>{projeto.descricaoCompleta}</p>
+          {projeto.contribuicao?.map((paragrafo) => <p key={paragrafo}>{paragrafo}</p>)}
+          {projeto.reconhecimento && (
+            <a className="link-discreto" href={projeto.reconhecimento.url} target="_blank" rel="noopener noreferrer">
+              {projeto.reconhecimento.rotulo}
+              <span className="somente-leitor">{novaAba}</span>
+            </a>
+          )}
+        </>
+      )}
       {colaboradores.length > 0 && (
-        <p>
+        <p className="creditos-estudo">
           {traducao.projetos.colaboracaoCom}{' '}
           {colaboradores.map((colaborador, indice) => (
             <span key={colaborador.nome}>
@@ -32,16 +67,6 @@ function DetalhesProjeto({ projeto }: { projeto: Projeto }) {
             </span>
           ))}
           {'.'}
-        </p>
-      )}
-      <p>{projeto.descricaoCompleta}</p>
-      {projeto.contribuicao?.map((paragrafo) => <p key={paragrafo}>{paragrafo}</p>)}
-      {projeto.reconhecimento && (
-        <p>
-          <a className="link-discreto" href={projeto.reconhecimento.url} target="_blank" rel="noopener noreferrer">
-            {projeto.reconhecimento.rotulo}
-            <span className="somente-leitor">{novaAba}</span>
-          </a>
         </p>
       )}
       {projeto.tags.length > 0 && (

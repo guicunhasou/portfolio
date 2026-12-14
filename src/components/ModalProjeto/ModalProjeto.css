@@ -1,5 +1,7 @@
+html:has(body.modal-aberto),
 body.modal-aberto {
   overflow: hidden;
+  overscroll-behavior: none;
 }
 
 .modal-aberto :is(.painel-perfil, .secao-projetos, .rodape) {
@@ -11,10 +13,10 @@ body.modal-aberto {
   --recuo-modal: clamp(0.65rem, 1.35vw, 1.25rem);
 
   position: fixed;
-  inset: 0;
+  inset: var(--topo-visual-modal, 0) 0 auto;
   inline-size: 100%;
   max-inline-size: none;
-  block-size: 100dvh;
+  block-size: min(100dvh, var(--altura-visual-modal, 100dvh));
   max-block-size: none;
   margin: 0;
   padding: env(safe-area-inset-top) env(safe-area-inset-right)
@@ -56,7 +58,7 @@ body.modal-aberto {
   grid-template-rows: auto minmax(0, 1fr);
   min-block-size: 0;
   inline-size: min(94rem, 100% - 2 * var(--margem-modal));
-  margin-block: var(--margem-modal);
+
   overflow: hidden;
   border: 1px solid var(--borda-modal);
   border-radius: clamp(1rem, 2.4vw, 2rem);
@@ -77,12 +79,14 @@ body.modal-aberto {
 
 .cabecalho-modal {
   display: grid;
-  gap: 0.3rem;
-  padding: 0.4rem var(--recuo-modal);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "titulo vistas acoes";
+  align-items: center;
+  gap: 0.15rem 0.7rem;
+  padding: 0.2rem var(--recuo-modal);
   border-block-end: 1px solid var(--borda-suave);
 }
 
-.linha-modal,
 .acoes-modal,
 .vistas-modal,
 .controles-galeria,
@@ -92,11 +96,8 @@ body.modal-aberto {
   gap: 0.35rem;
 }
 
-.linha-modal {
-  justify-content: space-between;
-}
-
-.linha-modal h2 {
+.cabecalho-modal h2 {
+  grid-area: titulo;
   min-inline-size: 0;
   font-size: clamp(1.22rem, 2.3vw, 2rem);
   line-height: 1.08;
@@ -104,15 +105,13 @@ body.modal-aberto {
 }
 
 .acoes-modal {
+  grid-area: acoes;
   flex-wrap: wrap;
   justify-content: flex-end;
 }
 
-.controles-modal {
-  flex-wrap: wrap;
-}
-
 .vistas-modal {
+  grid-area: vistas;
   flex-wrap: wrap;
 }
 
@@ -165,21 +164,32 @@ body.modal-aberto {
   min-block-size: 0;
 }
 
+.area-modal {
+  overflow: clip;
+}
+
 .painel-experiencia,
 .palco-experiencia {
-  block-size: 100%;
+  position: absolute;
+  inset: 0;
+  overflow: clip;
 }
 
 .palco-experiencia {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
   background: var(--fundo-tag-modal);
 }
 
 .iframe-projeto {
-  display: block;
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 0;
+  margin-inline: auto;
   inline-size: 100%;
   block-size: 100%;
+  max-block-size: 100%;
   border: 0;
   background: #fff;
 }
@@ -198,7 +208,6 @@ body.modal-aberto {
 
 .carregamento-experiencia {
   position: absolute;
-  align-self: center;
   margin: 1rem;
   font-weight: 600;
   text-align: center;
@@ -238,16 +247,66 @@ body.modal-aberto {
 .detalhes-projeto-modal {
   display: grid;
   gap: 1rem;
-  max-inline-size: 66ch;
+  max-inline-size: 49rem;
   margin-inline: auto;
-  padding-block: 0.5rem;
+  padding-block: clamp(0.55rem, 3vw, 1.7rem) 1.3rem;
   font-weight: 500;
-  line-height: 1.65;
+  font-size: 1rem;
+  line-height: 1.6;
   overflow-wrap: anywhere;
+}
+
+.estudo-projeto {
+  display: grid;
+  gap: 0 clamp(1.15rem, 3vw, 2.6rem);
+}
+
+.topico-estudo {
+  min-inline-size: 0;
+  padding-block: 1.1rem;
+  border-block-start: 1px solid var(--borda-suave);
+}
+
+.topico-estudo h3 {
+  margin-block-end: 0.35em;
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.topico-estudo[data-topico="contexto"] {
+  grid-column: 1 / -1;
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+.topico-estudo[data-topico="contexto"] p {
+  max-inline-size: 55ch;
+  font-size: clamp(1.13rem, 1rem + 0.75vw, 1.44rem);
+  font-weight: 650;
+  line-height: 1.48;
+}
+
+.creditos-estudo {
+  border-block-start: 1px solid var(--borda-suave);
+  padding-block-start: 1rem;
+  font-size: 0.9rem;
+}
+
+.reconhecimento-estudo {
+  display: inline-block;
+  margin-block-start: 0.5rem;
+  font-weight: 700;
 }
 
 .detalhes-projeto-modal .link-discreto {
   text-decoration-line: underline;
+}
+
+@media (min-width: 54rem) {
+  .estudo-projeto {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .tags-modal,
@@ -338,9 +397,15 @@ body.modal-aberto {
   }
 }
 
-@media (max-height: 28rem) {
-  .conteudo-modal {
-    overflow: auto;
-    grid-template-rows: auto minmax(14rem, 1fr);
+@media (max-width: 36rem) {
+  .cabecalho-modal {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "titulo acoes"
+      "vistas vistas";
+  }
+
+  .modal-projeto[data-expandida="true"] .cabecalho-modal {
+    grid-template-areas: "titulo acoes";
   }
 }

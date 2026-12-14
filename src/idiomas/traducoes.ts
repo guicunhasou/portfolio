@@ -71,6 +71,7 @@ type TraducaoInterface = {
       recolher: string;
       tituloIframe: string;
       carregando: string;
+      carregandoSobre: string;
       indisponivel: string;
       somenteExterno: string;
       tentarNovamente: string;
@@ -168,6 +169,7 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
         recolher: 'Reduzir experiência',
         tituloIframe: 'Experiência interativa de {projeto}',
         carregando: 'Carregando experiência…',
+        carregandoSobre: 'Carregando detalhes do projeto…',
         indisponivel: 'A experiência não carregou. Veja a galeria ou abra o projeto em nova aba.',
         somenteExterno: 'A experiência interativa está disponível em nova aba.',
         tentarNovamente: 'Tentar novamente',
@@ -263,6 +265,7 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
         recolher: 'Restore experience size',
         tituloIframe: 'Interactive experience for {projeto}',
         carregando: 'Loading experience…',
+        carregandoSobre: 'Loading project details…',
         indisponivel: 'The experience could not load. View the gallery or open the project in a new tab.',
         somenteExterno: 'The interactive experience is available in a new tab.',
         tentarNovamente: 'Retry',
@@ -358,6 +361,7 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
         recolher: 'Restaurar tamaño',
         tituloIframe: 'Experiencia interactiva de {projeto}',
         carregando: 'Cargando experiencia…',
+        carregandoSobre: 'Cargando los detalles del proyecto…',
         indisponivel: 'La experiencia no se pudo cargar. Consulta la galería o abre el proyecto en una pestaña nueva.',
         somenteExterno: 'La experiencia interactiva está disponible en una pestaña nueva.',
         tentarNovamente: 'Volver a intentar',
@@ -453,6 +457,7 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
         recolher: 'Rétablir la taille',
         tituloIframe: 'Expérience interactive de {projeto}',
         carregando: 'Chargement de l’expérience…',
+        carregandoSobre: 'Chargement des détails du projet…',
         indisponivel: 'L’expérience n’a pas pu se charger. Consultez la galerie ou ouvrez le projet dans un nouvel onglet.',
         somenteExterno: 'L’expérience interactive est disponible dans un nouvel onglet.',
         tentarNovamente: 'Réessayer',
@@ -548,6 +553,7 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
         recolher: 'Größe wiederherstellen',
         tituloIframe: 'Interaktives Erlebnis für {projeto}',
         carregando: 'Erlebnis wird geladen…',
+        carregandoSobre: 'Projektdetails werden geladen…',
         indisponivel: 'Das Erlebnis konnte nicht geladen werden. Öffne die Galerie oder das Projekt in einem neuen Tab.',
         somenteExterno: 'Das interaktive Erlebnis ist in einem neuen Tab verfügbar.',
         tentarNovamente: 'Erneut versuchen',
