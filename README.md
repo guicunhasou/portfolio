@@ -193,6 +193,16 @@ A versão 2.26.5 adapta a altura dos painéis no desktop de acordo com o espaço
 
 Flui, Notare e ReUse usam variantes WebP de 900 × 450 e 1774 × 887 nas galerias. A primeira imagem também fornece as fontes da capa. A foto de perfil usa variantes de 480 e 800 px e mantém o arquivo de 1254 px para telas que exigem mais detalhe. Os componentes declaram `srcset` e `sizes` para o navegador escolher o arquivo.
 
+## Experiências nos modais
+
+Na versão 2.27, o modal abre a aplicação em um iframe quando há uma origem incorporável. Galeria e Sobre dão acesso às imagens e aos detalhes do projeto. Abrir projeto leva ao endereço público em `guicunha.com.br`.
+
+As origens ficam em [experiencias.ts](src/data/experiencias.ts) e na diretiva `frame-src` em [index.html](index.html). O iframe usa sandbox sem liberação de popups, envio nativo de formulários ou navegação da janela principal. Só o Flui recebe permissão de geolocalização, sujeita à decisão do visitante e ao suporte do navegador. As aplicações mantêm a própria origem e podem usar armazenamento particionado pelo navegador. As políticas das rotas públicas continuam em `vercel.json`.
+
+O Notare abre em nova aba porque a rota pública e a origem usam `frame-ancestors 'none'` e `X-Frame-Options: DENY`. A galeria também está disponível nos demais projetos se houver erro de rede, tempo limite ou incompatibilidade. Navegadores enviam o evento de carga do iframe mesmo quando bloqueiam a página. A consulta HTTP detecta falhas de acesso na entrada, e o visitante pode trocar para a galeria se a aplicação ou uma página interna falhar.
+
+Escape fecha o diálogo quando o foco está no portfólio. Aplicações de outra origem podem consumir essa tecla. O controle de fechamento que aparece após o iframe na ordem de Tab permite sair com o teclado, e o botão no cabeçalho atende mouse e toque. Expandir aumenta a área do modal e mantém a mesma instância do iframe.
+
 ## Limitações conhecidas
 
 - A página depende de JavaScript para renderizar o conteúdo principal; não há renderização no servidor nem pré-renderização configurada.

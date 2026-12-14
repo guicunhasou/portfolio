@@ -1,7 +1,7 @@
 import type { LinkSocial } from '../../types/linkSocial';
 import type { LinkProjeto } from '../../types/projeto';
 
-type TipoIconeAcao = LinkSocial['tipo'] | LinkProjeto['tipo'] | 'fechar';
+type TipoIconeAcao = LinkSocial['tipo'] | LinkProjeto['tipo'] | 'fechar' | 'expandir' | 'recolher';
 
 type PropriedadesIconeAcao = {
   tipo: TipoIconeAcao;
@@ -80,6 +80,22 @@ function IconeAcao({ tipo }: PropriedadesIconeAcao) {
           <circle cx="15" cy="11" r="3" opacity=".9" />
           <path d="M9 14h3v3a3 3 0 1 1-3-3Z" opacity=".8" />
         </svg>
+      </span>
+    );
+  }
+
+  if (tipo === 'expandir' || tipo === 'recolher') {
+    return (
+      <span className="icone-acao" aria-hidden="true">
+        {tipo === 'expandir' ? (
+          <svg viewBox="0 0 24 24" fill="none" focusable="false">
+            <path d="M9 4H4v5m11-5h5v5m0 6v5h-5M4 15v5h5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        ) : (
+          <svg viewBox="0 0 24 24" fill="none" focusable="false">
+            <path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        )}
       </span>
     );
   }
