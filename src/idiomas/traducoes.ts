@@ -51,7 +51,6 @@ type TraducaoInterface = {
     verDetalhes: string;
     fechar: string;
     colaboracaoCom: string;
-    colaboracaoCurta: string;
     conjuncaoColaboradores: string;
     linkedinDe: string;
     imagensProjeto: string;
@@ -62,6 +61,20 @@ type TraducaoInterface = {
     previaAtualizacao: string;
     tecnologiasCompetencias: string;
     linksProjeto: string;
+    experiencia: {
+      interativa: string;
+      galeria: string;
+      sobre: string;
+      abrir: string;
+      abrirCurto: string;
+      expandir: string;
+      recolher: string;
+      tituloIframe: string;
+      carregando: string;
+      indisponivel: string;
+      somenteExterno: string;
+      tentarNovamente: string;
+    };
   };
   rodape: {
     feitoEm: string;
@@ -135,7 +148,6 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       verDetalhes: 'Ver detalhes de',
       fechar: 'Fechar',
       colaboracaoCom: 'em colaboração com',
-      colaboracaoCurta: 'Colaboração:',
       conjuncaoColaboradores: ' e ',
       linkedinDe: 'LinkedIn de',
       imagensProjeto: 'Imagens do projeto',
@@ -146,6 +158,20 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       previaAtualizacao: 'Prévia visual em atualização',
       tecnologiasCompetencias: 'Tecnologias e competências',
       linksProjeto: 'Links do projeto',
+      experiencia: {
+        interativa: 'Experiência',
+        galeria: 'Galeria',
+        sobre: 'Sobre',
+        abrir: 'Abrir projeto em nova aba',
+        abrirCurto: 'Abrir projeto',
+        expandir: 'Expandir experiência',
+        recolher: 'Reduzir experiência',
+        tituloIframe: 'Experiência interativa de {projeto}',
+        carregando: 'Carregando experiência…',
+        indisponivel: 'A experiência não carregou. Veja a galeria ou abra o projeto em nova aba.',
+        somenteExterno: 'A experiência interativa está disponível em nova aba.',
+        tentarNovamente: 'Tentar novamente',
+      },
     },
     rodape: {
       feitoEm: 'Feito em Pernambuco',
@@ -217,7 +243,6 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       verDetalhes: 'View details for',
       fechar: 'Close',
       colaboracaoCom: 'in collaboration with',
-      colaboracaoCurta: 'Collaboration:',
       conjuncaoColaboradores: ' and ',
       linkedinDe: 'LinkedIn profile of',
       imagensProjeto: 'Images from project',
@@ -228,6 +253,20 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       previaAtualizacao: 'Visual preview being updated',
       tecnologiasCompetencias: 'Technologies and skills',
       linksProjeto: 'Project links',
+      experiencia: {
+        interativa: 'Experience',
+        galeria: 'Gallery',
+        sobre: 'About',
+        abrir: 'Open project in a new tab',
+        abrirCurto: 'Open project',
+        expandir: 'Expand experience',
+        recolher: 'Restore experience size',
+        tituloIframe: 'Interactive experience for {projeto}',
+        carregando: 'Loading experience…',
+        indisponivel: 'The experience could not load. View the gallery or open the project in a new tab.',
+        somenteExterno: 'The interactive experience is available in a new tab.',
+        tentarNovamente: 'Retry',
+      },
     },
     rodape: {
       feitoEm: 'Made in Pernambuco',
@@ -299,7 +338,6 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       verDetalhes: 'Ver detalles de',
       fechar: 'Cerrar',
       colaboracaoCom: 'en colaboración con',
-      colaboracaoCurta: 'Colaboración:',
       conjuncaoColaboradores: ' y ',
       linkedinDe: 'LinkedIn de',
       imagensProjeto: 'Imágenes del proyecto',
@@ -310,6 +348,20 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       previaAtualizacao: 'Vista previa visual en actualización',
       tecnologiasCompetencias: 'Tecnologías y competencias',
       linksProjeto: 'Enlaces del proyecto',
+      experiencia: {
+        interativa: 'Experiencia',
+        galeria: 'Galería',
+        sobre: 'Acerca de',
+        abrir: 'Abrir proyecto en una pestaña nueva',
+        abrirCurto: 'Abrir proyecto',
+        expandir: 'Ampliar experiencia',
+        recolher: 'Restaurar tamaño',
+        tituloIframe: 'Experiencia interactiva de {projeto}',
+        carregando: 'Cargando experiencia…',
+        indisponivel: 'La experiencia no se pudo cargar. Consulta la galería o abre el proyecto en una pestaña nueva.',
+        somenteExterno: 'La experiencia interactiva está disponible en una pestaña nueva.',
+        tentarNovamente: 'Volver a intentar',
+      },
     },
     rodape: {
       feitoEm: 'Hecho en Pernambuco',
@@ -381,7 +433,6 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       verDetalhes: 'Voir les détails de',
       fechar: 'Fermer',
       colaboracaoCom: 'en collaboration avec',
-      colaboracaoCurta: 'Collaboration\u00a0:',
       conjuncaoColaboradores: ' et ',
       linkedinDe: 'Profil LinkedIn de',
       imagensProjeto: 'Images du projet',
@@ -392,6 +443,20 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       previaAtualizacao: 'Aperçu visuel en cours de mise à jour',
       tecnologiasCompetencias: 'Technologies et compétences',
       linksProjeto: 'Liens du projet',
+      experiencia: {
+        interativa: 'Expérience',
+        galeria: 'Galerie',
+        sobre: 'À propos',
+        abrir: 'Ouvrir le projet dans un nouvel onglet',
+        abrirCurto: 'Ouvrir le projet',
+        expandir: 'Agrandir l’expérience',
+        recolher: 'Rétablir la taille',
+        tituloIframe: 'Expérience interactive de {projeto}',
+        carregando: 'Chargement de l’expérience…',
+        indisponivel: 'L’expérience n’a pas pu se charger. Consultez la galerie ou ouvrez le projet dans un nouvel onglet.',
+        somenteExterno: 'L’expérience interactive est disponible dans un nouvel onglet.',
+        tentarNovamente: 'Réessayer',
+      },
     },
     rodape: {
       feitoEm: 'Créé au Pernambuco',
@@ -463,7 +528,6 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       verDetalhes: 'Details anzeigen für',
       fechar: 'Schließen',
       colaboracaoCom: 'in Zusammenarbeit mit',
-      colaboracaoCurta: 'Mitwirkung:',
       conjuncaoColaboradores: ' und ',
       linkedinDe: 'LinkedIn-Profil von',
       imagensProjeto: 'Bilder des Projekts',
@@ -474,6 +538,20 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       previaAtualizacao: 'Visuelle Vorschau wird aktualisiert',
       tecnologiasCompetencias: 'Technologien und Kompetenzen',
       linksProjeto: 'Projektlinks',
+      experiencia: {
+        interativa: 'Erlebnis',
+        galeria: 'Galerie',
+        sobre: 'Über das Projekt',
+        abrir: 'Projekt in einem neuen Tab öffnen',
+        abrirCurto: 'Projekt öffnen',
+        expandir: 'Erlebnis vergrößern',
+        recolher: 'Größe wiederherstellen',
+        tituloIframe: 'Interaktives Erlebnis für {projeto}',
+        carregando: 'Erlebnis wird geladen…',
+        indisponivel: 'Das Erlebnis konnte nicht geladen werden. Öffne die Galerie oder das Projekt in einem neuen Tab.',
+        somenteExterno: 'Das interaktive Erlebnis ist in einem neuen Tab verfügbar.',
+        tentarNovamente: 'Erneut versuchen',
+      },
     },
     rodape: {
       feitoEm: 'Entstanden in Pernambuco',
