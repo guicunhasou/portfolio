@@ -4,8 +4,11 @@ body.modal-aberto {
   overscroll-behavior: none;
 }
 
+.modal-aberto :is(.painel-perfil, .secao-projetos, .rodape) {
+  opacity: 0;
+}
+
 .modal-projeto {
-  --margem-modal: clamp(0.65rem, 1.8vw, 1.4rem);
   --recuo-modal: clamp(0.8rem, 2.4vw, 1.65rem);
 
   position: fixed;
@@ -30,7 +33,6 @@ body.modal-aberto {
 
 .modal-projeto::backdrop {
   background: var(--fundo-anteparo-modal);
-  backdrop-filter: blur(5px);
 }
 
 .destino-controles-modal {
@@ -54,22 +56,13 @@ body.modal-aberto {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   min-block-size: 0;
-  inline-size: min(49rem, 100% - 2 * var(--margem-modal));
-  block-size: min(43rem, 100% - 2 * var(--margem-modal));
+  inline-size: 80%;
+  block-size: 90%;
   overflow: hidden;
   border: 1px solid var(--borda-modal);
   border-radius: clamp(1rem, 2.4vw, 2rem);
   background: var(--fundo-modal-solido);
   box-shadow: var(--sombra-modal);
-}
-
-.modal-projeto[data-demonstrando="true"] .conteudo-modal {
-  inline-size: min(61rem, 100% - 2 * var(--margem-modal));
-  block-size: min(46rem, 100% - 2 * var(--margem-modal));
-}
-
-.modal-projeto[data-demonstrando="true"]:has([data-dispositivo="iphone"]) .conteudo-modal {
-  inline-size: min(49rem, 100% - 2 * var(--margem-modal));
 }
 
 .cabecalho-modal {
