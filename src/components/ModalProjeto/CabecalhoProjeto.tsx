@@ -21,7 +21,7 @@ function CabecalhoProjeto({
   botaoDemonstracao, botaoFechar, aoAlternarDemonstracao, aoFechar,
 }: PropriedadesCabecalho) {
   const { traducao } = useIdioma();
-  const { experiencia, projetoEmGrupo, linkedinDe, acoesProjeto, fechar } = traducao.projetos;
+  const { experiencia, projetoEmGrupo, conjuncaoColaboradores, linkedinDe, acoesProjeto, fechar } = traducao.projetos;
   const colaboradores = projeto.colaboradores ?? [];
   const links = projeto.links.filter(({ tipo }) => tipo !== 'site' && tipo !== 'video');
   const novaAba = ` (${traducao.geral.abreNovaAba})`;
@@ -72,7 +72,7 @@ function CabecalhoProjeto({
           {projetoEmGrupo}{' '}
           {colaboradores.map((colaborador, indice) => (
             <span key={colaborador.nome}>
-              {indice > 0 && ', '}
+              {indice > 0 && (indice === colaboradores.length - 1 ? conjuncaoColaboradores : ', ')}
               {colaborador.url ? (
                 <a
                   className="link-discreto"
