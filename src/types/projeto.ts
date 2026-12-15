@@ -13,7 +13,7 @@ export type ImagemModalProjeto = {
 export type LinkProjeto = {
   rotulo: string;
   url?: string;
-  tipo: 'site' | 'repositorio' | 'figma' | 'medium' | 'behance' | 'outro';
+  tipo: 'site' | 'repositorio' | 'figma' | 'medium' | 'behance' | 'video' | 'outro';
 };
 
 export type Projeto = {

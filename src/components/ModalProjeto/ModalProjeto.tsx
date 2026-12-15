@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useLayoutEffect, useRef, useState, type Ke
 import experiencias from '../../data/experiencias';
 import { useIdioma } from '../../idiomas/IdiomaContexto';
 import type { Projeto } from '../../types/projeto';
-import IconeAcao from '../IconeAcao/IconeAcao';
+import CabecalhoProjeto from './CabecalhoProjeto';
 import ExperienciaIncorporada from './ExperienciaIncorporada';
 import GaleriaProjeto from './GaleriaProjeto';
 
@@ -12,26 +12,26 @@ type PropriedadesModalProjeto = {
   aoDefinirDestinoControles: (elemento: HTMLElement | null) => void;
 };
 
-type Vista = 'conteudo' | 'sobre';
+type EstadoDemonstracao = 'inicial' | 'aberta' | 'recolhida';
 
 const DetalhesProjeto = lazy(() => import('./DetalhesProjeto'));
 
 function ModalProjeto({ projeto, aoFechar, aoDefinirDestinoControles }: PropriedadesModalProjeto) {
   const { traducao } = useIdioma();
   const rotulos = traducao.projetos.experiencia;
-  const { caminhoPublico, incorporacao } = experiencias[projeto.id] ?? {};
-  const urlPublica = caminhoPublico
-    ? `https://guicunha.com.br${caminhoPublico}`
+  const experiencia = experiencias[projeto.id];
+  const incorporacao = experiencia?.incorporacao;
+  const urlPublica = experiencia
+    ? `https://guicunha.com.br${experiencia.caminhoPublico}`
     : projeto.links.find(({ tipo }) => tipo === 'site')?.url;
   const dialogoRef = useRef<HTMLDialogElement>(null);
   const fecharRef = useRef<HTMLButtonElement>(null);
-  const vistaPrincipalRef = useRef<HTMLButtonElement>(null);
-  const expandirRef = useRef<HTMLButtonElement>(null);
-  const [vista, setVista] = useState<Vista>('conteudo');
+  const demonstracaoRef = useRef<HTMLButtonElement>(null);
+  const [demonstracao, setDemonstracao] = useState<EstadoDemonstracao>('inicial');
   const [falhou, setFalhou] = useState(false);
-  const [expandida, setExpandida] = useState(false);
-  const experienciaDisponivel = Boolean(incorporacao) && !falhou;
-  const tituloVistaPrincipal = experienciaDisponivel ? rotulos.interativa : rotulos.galeria;
+  const demonstrando = demonstracao === 'aberta';
+  const imagemPrevia = experiencia?.imagemPrevia;
+  const temPrevia = Boolean(incorporacao || imagemPrevia || projeto.imagensModal?.length);
   const areaId = `area-${projeto.id}`;
   const tituloId = `titulo-modal-${projeto.id}`;
 
@@ -70,24 +70,21 @@ function ModalProjeto({ projeto, aoFechar, aoDefinirDestinoControles }: Propried
     aoFechar();
   };
 
-  const mostrarVista = (destino: Vista) => {
-    setVista(destino);
-    if (destino === 'sobre') {
-      setExpandida(false);
-    }
+  const alternarDemonstracao = () => {
+    setDemonstracao(demonstrando ? 'recolhida' : 'aberta');
+    demonstracaoRef.current?.focus({ preventScroll: true });
   };
 
   const tratarFalha = useCallback(() => {
-    if (document.activeElement === expandirRef.current ||
-        document.activeElement === dialogoRef.current?.querySelector('iframe')) {
-      fecharRef.current?.focus({ preventScroll: true });
+    const iframe = dialogoRef.current?.querySelector('iframe');
+    if (iframe && document.activeElement === iframe) {
+      demonstracaoRef.current?.focus({ preventScroll: true });
     }
     setFalhou(true);
-    setExpandida(false);
   }, []);
 
   const tentarNovamente = () => {
-    vistaPrincipalRef.current?.focus({ preventScroll: true });
+    demonstracaoRef.current?.focus({ preventScroll: true });
     setFalhou(false);
   };
 
@@ -120,7 +117,7 @@ function ModalProjeto({ projeto, aoFechar, aoDefinirDestinoControles }: Propried
       className="modal-projeto"
       ref={dialogoRef}
       aria-labelledby={tituloId}
-      data-expandida={expandida}
+      data-demonstrando={demonstrando}
       onCancel={(evento) => {
         evento.preventDefault();
         fechar();
@@ -133,73 +130,49 @@ function ModalProjeto({ projeto, aoFechar, aoDefinirDestinoControles }: Propried
       onKeyDown={conterFoco}
     >
       <div className="conteudo-modal">
-        <header className="cabecalho-modal">
-          <h2 id={tituloId}>{projeto.nome}</h2>
-          <div className="acoes-modal">
-            {vista === 'conteudo' && experienciaDisponivel && (
-              <button
-                className="botao-acao acao-modal"
-                type="button"
-                aria-label={expandida ? rotulos.recolher : rotulos.expandir}
-                aria-controls={areaId}
-                ref={expandirRef}
-                onClick={() => setExpandida(!expandida)}
-              >
-                <IconeAcao tipo={expandida ? 'recolher' : 'expandir'} />
-              </button>
-            )}
-            {urlPublica && (
-              <a
-                className="botao-acao acao-modal abrir-projeto"
-                href={urlPublica}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={rotulos.abrir}
-              >
-                <IconeAcao tipo="outro" />
-                <span>{rotulos.abrirCurto}</span>
-              </a>
-            )}
-            <button className="botao-acao acao-modal botao-fechar" type="button" aria-label={traducao.projetos.fechar} ref={fecharRef} onClick={fechar}>
-              <IconeAcao tipo="fechar" />
-            </button>
-          </div>
-          <div className="vistas-modal" role="group" aria-label={traducao.projetos.conteudoProjeto} hidden={expandida}>
-            <button
-              className="botao-acao acao-modal"
-              ref={vistaPrincipalRef}
-              type="button"
-              aria-pressed={vista === 'conteudo'}
-              aria-controls={areaId}
-              onClick={() => mostrarVista('conteudo')}
-            >
-              {tituloVistaPrincipal}
-            </button>
-            <button
-              className="botao-acao acao-modal"
-              type="button"
-              aria-pressed={vista === 'sobre'}
-              aria-controls={areaId}
-              onClick={() => mostrarVista('sobre')}
-            >
-              {rotulos.sobre}
-            </button>
-          </div>
-        </header>
+        <CabecalhoProjeto
+          projeto={projeto}
+          tituloId={tituloId}
+          areaId={areaId}
+          urlPublica={urlPublica}
+          rotuloDemonstracao={temPrevia ? (incorporacao ? rotulos.experimentar : rotulos.verPrevia) : undefined}
+          demonstrando={demonstrando}
+          botaoDemonstracao={demonstracaoRef}
+          botaoFechar={fecharRef}
+          aoAlternarDemonstracao={alternarDemonstracao}
+          aoFechar={fechar}
+        />
 
         <div className="area-modal" id={areaId}>
-          {incorporacao && !falhou && (
-            <div className="painel-experiencia" hidden={vista !== 'conteudo'}>
-              <ExperienciaIncorporada incorporacao={incorporacao} nome={projeto.nome} aoFalhar={tratarFalha} />
-              <button type="button" className="botao-acao acao-modal saida-experiencia" onClick={fechar}>
-                {traducao.projetos.fechar}
-              </button>
-            </div>
-          )}
+          <section className="painel-texto-modal" aria-label={traducao.projetos.conteudoProjeto} tabIndex={0} hidden={demonstrando}>
+            <Suspense fallback={<p role="status">{rotulos.carregandoSobre}</p>}>
+              <DetalhesProjeto projeto={projeto} />
+            </Suspense>
+          </section>
 
-          {vista === 'conteudo' && !experienciaDisponivel && (
-            <section className="painel-texto-modal painel-galeria" aria-label={rotulos.galeria} tabIndex={0}>
-              {!incorporacao && <p className="aviso-experiencia">{rotulos.somenteExterno}</p>}
+          {demonstracao !== 'inicial' && (
+            <section className="painel-experiencia" aria-label={rotulos.verPrevia} hidden={!demonstrando}>
+              <div className="palco-experiencia">
+                <div className="moldura-dispositivo" data-dispositivo={experiencia?.dispositivo ?? 'macbook'}>
+                  <div className="tela-dispositivo">
+                    {incorporacao && !falhou
+                      ? <ExperienciaIncorporada incorporacao={incorporacao} nome={projeto.nome} aoFalhar={tratarFalha} />
+                      : imagemPrevia ? (
+                        <img
+                          className="captura-dispositivo"
+                          src={imagemPrevia}
+                          alt={rotulos.capturaProjeto.replace('{projeto}', projeto.nome)}
+                          decoding="async"
+                        />
+                      ) : <GaleriaProjeto projeto={projeto} />}
+                  </div>
+                </div>
+                {incorporacao && !falhou && (
+                  <button type="button" className="botao-acao acao-modal saida-experiencia" onClick={alternarDemonstracao}>
+                    {rotulos.voltar}
+                  </button>
+                )}
+              </div>
               {falhou && (
                 <div className="aviso-experiencia">
                   <p role="status">{rotulos.indisponivel}</p>
@@ -208,20 +181,12 @@ function ModalProjeto({ projeto, aoFechar, aoDefinirDestinoControles }: Propried
                   </button>
                 </div>
               )}
-              <GaleriaProjeto projeto={projeto} />
-            </section>
-          )}
-
-          {vista === 'sobre' && (
-            <section className="painel-texto-modal" aria-label={rotulos.sobre} tabIndex={0}>
-              <Suspense fallback={<p role="status">{rotulos.carregandoSobre}</p>}>
-                <DetalhesProjeto projeto={projeto} />
-              </Suspense>
+              {!incorporacao && urlPublica && <p className="aviso-experiencia">{rotulos.somenteExterno.replace('{projeto}', projeto.nome)}</p>}
             </section>
           )}
         </div>
       </div>
-      <div className="destino-controles-modal" hidden={expandida} ref={aoDefinirDestinoControles} />
+      <div className="destino-controles-modal" ref={aoDefinirDestinoControles} />
     </dialog>
   );
 }
