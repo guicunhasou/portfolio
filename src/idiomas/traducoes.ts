@@ -50,8 +50,8 @@ type TraducaoInterface = {
     verMenosProjetos: string;
     verDetalhes: string;
     fechar: string;
-    colaboracaoCom: string;
-    conjuncaoColaboradores: string;
+    projetoEmGrupo: string;
+    desenvolvimentoAutoral: string;
     linkedinDe: string;
     imagensProjeto: string;
     conteudoProjeto: string;
@@ -60,16 +60,16 @@ type TraducaoInterface = {
     posicaoImagem: string;
     previaAtualizacao: string;
     tecnologiasCompetencias: string;
-    linksProjeto: string;
+    acoesProjeto: string;
     experiencia: {
-      interativa: string;
-      galeria: string;
-      sobre: string;
+      experimentar: string;
+      verPrevia: string;
+      voltar: string;
+      reconhecimento: string;
       abrir: string;
       abrirCurto: string;
-      expandir: string;
-      recolher: string;
       tituloIframe: string;
+      capturaProjeto: string;
       carregando: string;
       carregandoSobre: string;
       indisponivel: string;
@@ -148,8 +148,8 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       verMenosProjetos: 'Ver menos projetos',
       verDetalhes: 'Ver detalhes de',
       fechar: 'Fechar',
-      colaboracaoCom: 'em colaboração com',
-      conjuncaoColaboradores: ' e ',
+      projetoEmGrupo: 'Projeto em grupo com:',
+      desenvolvimentoAutoral: 'O que foi desenvolvido?',
       linkedinDe: 'LinkedIn de',
       imagensProjeto: 'Imagens do projeto',
       conteudoProjeto: 'Conteúdo do projeto',
@@ -158,20 +158,20 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       posicaoImagem: 'Imagem {atual} de {total}',
       previaAtualizacao: 'Prévia visual em atualização',
       tecnologiasCompetencias: 'Tecnologias e competências',
-      linksProjeto: 'Links do projeto',
+      acoesProjeto: 'Ações do projeto',
       experiencia: {
-        interativa: 'Experiência',
-        galeria: 'Galeria',
-        sobre: 'Sobre',
+        experimentar: 'Experimentar',
+        verPrevia: 'Ver prévia',
+        voltar: 'Voltar ao projeto',
+        reconhecimento: 'Reconhecimento',
         abrir: 'Abrir projeto em nova aba',
         abrirCurto: 'Abrir projeto',
-        expandir: 'Expandir experiência',
-        recolher: 'Reduzir experiência',
         tituloIframe: 'Experiência interativa de {projeto}',
+        capturaProjeto: 'Visão geral do painel demonstrativo do {projeto}',
         carregando: 'Carregando experiência…',
         carregandoSobre: 'Carregando detalhes do projeto…',
-        indisponivel: 'A experiência não carregou. Veja a galeria ou abra o projeto em nova aba.',
-        somenteExterno: 'A experiência interativa está disponível em nova aba.',
+        indisponivel: 'A experiência não carregou. Estas imagens mostram a demonstração.',
+        somenteExterno: 'A demonstração interativa do {projeto} abre em nova aba.',
         tentarNovamente: 'Tentar novamente',
       },
     },
@@ -244,8 +244,8 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       verMenosProjetos: 'Show fewer projects',
       verDetalhes: 'View details for',
       fechar: 'Close',
-      colaboracaoCom: 'in collaboration with',
-      conjuncaoColaboradores: ' and ',
+      projetoEmGrupo: 'Group project with:',
+      desenvolvimentoAutoral: 'What was developed?',
       linkedinDe: 'LinkedIn profile of',
       imagensProjeto: 'Images from project',
       conteudoProjeto: 'Project content',
@@ -254,20 +254,20 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       posicaoImagem: 'Image {atual} of {total}',
       previaAtualizacao: 'Visual preview being updated',
       tecnologiasCompetencias: 'Technologies and skills',
-      linksProjeto: 'Project links',
+      acoesProjeto: 'Project actions',
       experiencia: {
-        interativa: 'Experience',
-        galeria: 'Gallery',
-        sobre: 'About',
+        experimentar: 'Try it',
+        verPrevia: 'View preview',
+        voltar: 'Back to project',
+        reconhecimento: 'Recognition',
         abrir: 'Open project in a new tab',
         abrirCurto: 'Open project',
-        expandir: 'Expand experience',
-        recolher: 'Restore experience size',
         tituloIframe: 'Interactive experience for {projeto}',
+        capturaProjeto: 'Overview of the {projeto} demo dashboard',
         carregando: 'Loading experience…',
         carregandoSobre: 'Loading project details…',
-        indisponivel: 'The experience could not load. View the gallery or open the project in a new tab.',
-        somenteExterno: 'The interactive experience is available in a new tab.',
+        indisponivel: 'The experience couldn’t load. These images show the demo.',
+        somenteExterno: '{projeto}’s interactive demo opens in a new tab.',
         tentarNovamente: 'Retry',
       },
     },
@@ -340,8 +340,8 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       verMenosProjetos: 'Ver menos proyectos',
       verDetalhes: 'Ver detalles de',
       fechar: 'Cerrar',
-      colaboracaoCom: 'en colaboración con',
-      conjuncaoColaboradores: ' y ',
+      projetoEmGrupo: 'Proyecto en equipo con:',
+      desenvolvimentoAutoral: '¿Qué se desarrolló?',
       linkedinDe: 'LinkedIn de',
       imagensProjeto: 'Imágenes del proyecto',
       conteudoProjeto: 'Contenido del proyecto',
@@ -350,20 +350,20 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       posicaoImagem: 'Imagen {atual} de {total}',
       previaAtualizacao: 'Vista previa visual en actualización',
       tecnologiasCompetencias: 'Tecnologías y competencias',
-      linksProjeto: 'Enlaces del proyecto',
+      acoesProjeto: 'Acciones del proyecto',
       experiencia: {
-        interativa: 'Experiencia',
-        galeria: 'Galería',
-        sobre: 'Acerca de',
+        experimentar: 'Probar',
+        verPrevia: 'Ver vista previa',
+        voltar: 'Volver al proyecto',
+        reconhecimento: 'Reconocimiento',
         abrir: 'Abrir proyecto en una pestaña nueva',
         abrirCurto: 'Abrir proyecto',
-        expandir: 'Ampliar experiencia',
-        recolher: 'Restaurar tamaño',
         tituloIframe: 'Experiencia interactiva de {projeto}',
+        capturaProjeto: 'Vista general del panel de demostración de {projeto}',
         carregando: 'Cargando experiencia…',
         carregandoSobre: 'Cargando los detalles del proyecto…',
-        indisponivel: 'La experiencia no se pudo cargar. Consulta la galería o abre el proyecto en una pestaña nueva.',
-        somenteExterno: 'La experiencia interactiva está disponible en una pestaña nueva.',
+        indisponivel: 'No se pudo cargar la experiencia. Estas imágenes muestran la demo.',
+        somenteExterno: 'La demo interactiva de {projeto} se abre en una pestaña nueva.',
         tentarNovamente: 'Volver a intentar',
       },
     },
@@ -436,8 +436,8 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       verMenosProjetos: 'Voir moins de projets',
       verDetalhes: 'Voir les détails de',
       fechar: 'Fermer',
-      colaboracaoCom: 'en collaboration avec',
-      conjuncaoColaboradores: ' et ',
+      projetoEmGrupo: 'Projet en équipe avec :',
+      desenvolvimentoAutoral: 'Qu’est-ce qui a été développé ?',
       linkedinDe: 'Profil LinkedIn de',
       imagensProjeto: 'Images du projet',
       conteudoProjeto: 'Contenu du projet',
@@ -446,20 +446,20 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       posicaoImagem: 'Image {atual} sur {total}',
       previaAtualizacao: 'Aperçu visuel en cours de mise à jour',
       tecnologiasCompetencias: 'Technologies et compétences',
-      linksProjeto: 'Liens du projet',
+      acoesProjeto: 'Actions du projet',
       experiencia: {
-        interativa: 'Expérience',
-        galeria: 'Galerie',
-        sobre: 'À propos',
+        experimentar: 'Essayer',
+        verPrevia: 'Voir l’aperçu',
+        voltar: 'Retour au projet',
+        reconhecimento: 'Distinction',
         abrir: 'Ouvrir le projet dans un nouvel onglet',
         abrirCurto: 'Ouvrir le projet',
-        expandir: 'Agrandir l’expérience',
-        recolher: 'Rétablir la taille',
         tituloIframe: 'Expérience interactive de {projeto}',
+        capturaProjeto: 'Aperçu du tableau de bord de démonstration de {projeto}',
         carregando: 'Chargement de l’expérience…',
         carregandoSobre: 'Chargement des détails du projet…',
-        indisponivel: 'L’expérience n’a pas pu se charger. Consultez la galerie ou ouvrez le projet dans un nouvel onglet.',
-        somenteExterno: 'L’expérience interactive est disponible dans un nouvel onglet.',
+        indisponivel: 'L’expérience n’a pas pu se charger. Ces images présentent la démo.',
+        somenteExterno: 'La démo interactive de {projeto} s’ouvre dans un nouvel onglet.',
         tentarNovamente: 'Réessayer',
       },
     },
@@ -532,8 +532,8 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       verMenosProjetos: 'Weniger Projekte anzeigen',
       verDetalhes: 'Details anzeigen für',
       fechar: 'Schließen',
-      colaboracaoCom: 'in Zusammenarbeit mit',
-      conjuncaoColaboradores: ' und ',
+      projetoEmGrupo: 'Gruppenprojekt mit:',
+      desenvolvimentoAutoral: 'Was wurde entwickelt?',
       linkedinDe: 'LinkedIn-Profil von',
       imagensProjeto: 'Bilder des Projekts',
       conteudoProjeto: 'Projektinhalte',
@@ -542,20 +542,20 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       posicaoImagem: 'Bild {atual} von {total}',
       previaAtualizacao: 'Visuelle Vorschau wird aktualisiert',
       tecnologiasCompetencias: 'Technologien und Kompetenzen',
-      linksProjeto: 'Projektlinks',
+      acoesProjeto: 'Projektaktionen',
       experiencia: {
-        interativa: 'Erlebnis',
-        galeria: 'Galerie',
-        sobre: 'Über das Projekt',
+        experimentar: 'Ausprobieren',
+        verPrevia: 'Vorschau ansehen',
+        voltar: 'Zurück zum Projekt',
+        reconhecimento: 'Auszeichnung',
         abrir: 'Projekt in einem neuen Tab öffnen',
         abrirCurto: 'Projekt öffnen',
-        expandir: 'Erlebnis vergrößern',
-        recolher: 'Größe wiederherstellen',
         tituloIframe: 'Interaktives Erlebnis für {projeto}',
+        capturaProjeto: 'Übersicht des Demo-Dashboards von {projeto}',
         carregando: 'Erlebnis wird geladen…',
         carregandoSobre: 'Projektdetails werden geladen…',
-        indisponivel: 'Das Erlebnis konnte nicht geladen werden. Öffne die Galerie oder das Projekt in einem neuen Tab.',
-        somenteExterno: 'Das interaktive Erlebnis ist in einem neuen Tab verfügbar.',
+        indisponivel: 'Das Erlebnis konnte nicht geladen werden. Diese Bilder zeigen die Demo.',
+        somenteExterno: 'Die interaktive {projeto}-Demo öffnet sich in einem neuen Tab.',
         tentarNovamente: 'Erneut versuchen',
       },
     },

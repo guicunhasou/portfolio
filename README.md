@@ -195,13 +195,13 @@ Flui, Notare e ReUse usam variantes WebP de 900 × 450 e 1774 × 887 nas galeria
 
 ## Experiências nos modais
 
-Na versão 2.27, o modal abre a aplicação em um iframe quando há uma origem incorporável. A aba Sobre reúne contexto, problema, solução, contribuição pessoal e resultado. A aba Galeria aparece quando a incorporação é indisponível ou falha. Abrir projeto leva ao endereço público em `guicunha.com.br`.
+Na versão 2.27.2, os modais abrem no estudo de caso. O cabeçalho reúne os links do projeto e o botão que inicia a demonstração. Abrir projeto leva ao endereço público em `guicunha.com.br`. A demonstração carrega sob demanda e aparece em uma moldura de iPhone (Flui, Estelar e Jardimental) ou MacBook (ReUse, Notare, SportsX e Iara Games).
 
 As origens ficam em [experiencias.ts](src/data/experiencias.ts) e na diretiva `frame-src` em [index.html](index.html). O iframe usa sandbox sem liberação de popups, envio nativo de formulários ou navegação da janela principal. Só o Flui recebe permissão de geolocalização, sujeita à decisão do visitante e ao suporte do navegador. As aplicações mantêm a própria origem e podem usar armazenamento particionado pelo navegador. As políticas das rotas públicas continuam em `vercel.json`.
 
-O Notare abre em nova aba porque a rota pública e a origem usam `frame-ancestors 'none'` e `X-Frame-Options: DENY`. Nos demais projetos a Galeria substitui a Experiência em caso de erro HTTP, tempo limite ou erro de carregamento do iframe. Navegadores enviam o evento de carga do iframe mesmo quando bloqueiam a página. A consulta HTTP detecta falhas de acesso na entrada. O link externo continua disponível se o aplicativo não responder após a carga.
+A prévia do Notare mostra uma captura da visão geral demonstrativa no MacBook. A versão interativa abre em nova aba porque a rota pública e a origem usam `frame-ancestors 'none'` e `X-Frame-Options: DENY`. Nos demais projetos as imagens substituem o iframe em caso de erro HTTP, tempo limite ou erro de carregamento. Navegadores enviam o evento de carga do iframe mesmo quando bloqueiam a página. A consulta HTTP detecta falhas de acesso na entrada. O link externo continua disponível se o aplicativo não responder após a carga.
 
-Escape fecha o diálogo quando o foco está no portfólio. Aplicações de outra origem podem consumir essa tecla. O controle de fechamento que aparece após o iframe na ordem de Tab permite sair com o teclado, e o botão no cabeçalho atende mouse e toque. O tamanho do diálogo acompanha a área visível. As linhas de grid descontam os controles e o cabeçalho, e o iframe ocupa o espaço restante sem rolagem do diálogo. Expandir aumenta a área útil e mantém a mesma instância do iframe. Páginas longas dos aplicativos mantêm sua própria rolagem.
+Escape fecha o diálogo quando o foco está no portfólio. Aplicações de outra origem podem consumir essa tecla. O controle Voltar ao projeto também fica disponível na ordem de Tab após o iframe. O painel mantém margens em relação à área visível, e o estudo de caso usa rolagem própria. Voltar ao estudo preserva a instância do iframe enquanto o modal está aberto. Páginas longas dos aplicativos mantêm sua própria rolagem.
 
 ## Limitações conhecidas
 

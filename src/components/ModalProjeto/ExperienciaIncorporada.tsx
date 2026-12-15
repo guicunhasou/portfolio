@@ -47,7 +47,7 @@ function ExperienciaIncorporada({ incorporacao, nome, aoFalhar }: PropriedadesEx
   }, [aoFalhar, carregou]);
 
   return (
-    <div className="palco-experiencia" data-formato={incorporacao.formato}>
+    <>
       <div className="carregamento-experiencia" role="status">
         {carregou ? '' : experiencia.carregando}
       </div>
@@ -62,7 +62,7 @@ function ExperienciaIncorporada({ incorporacao, nome, aoFalhar }: PropriedadesEx
         onLoad={() => setCarregou(true)}
         onError={aoFalhar}
       />
-    </div>
+    </>
   );
 }
 

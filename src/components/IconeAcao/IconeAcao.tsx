@@ -1,7 +1,7 @@
 import type { LinkSocial } from '../../types/linkSocial';
 import type { LinkProjeto } from '../../types/projeto';
 
-type TipoIconeAcao = LinkSocial['tipo'] | LinkProjeto['tipo'] | 'fechar' | 'expandir' | 'recolher';
+type TipoIconeAcao = LinkSocial['tipo'] | LinkProjeto['tipo'] | 'fechar' | 'reconhecimento';
 
 type PropriedadesIconeAcao = {
   tipo: TipoIconeAcao;
@@ -84,18 +84,19 @@ function IconeAcao({ tipo }: PropriedadesIconeAcao) {
     );
   }
 
-  if (tipo === 'expandir' || tipo === 'recolher') {
+  if (tipo === 'video' || tipo === 'reconhecimento') {
     return (
       <span className="icone-acao" aria-hidden="true">
-        {tipo === 'expandir' ? (
-          <svg viewBox="0 0 24 24" fill="none" focusable="false">
-            <path d="M9 4H4v5m11-5h5v5m0 6v5h-5M4 15v5h5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        ) : (
-          <svg viewBox="0 0 24 24" fill="none" focusable="false">
-            <path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        )}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round" focusable="false">
+          {tipo === 'video' ? (
+            <>
+              <rect x="3" y="5" width="18" height="14" rx="3" />
+              <path d="m10 9 5 3-5 3V9Z" />
+            </>
+          ) : (
+            <path d="M8 4h8v6a4 4 0 0 1-8 0V4Zm0 2H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 2v5m-4 1h8" />
+          )}
+        </svg>
       </span>
     );
   }

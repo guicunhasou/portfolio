@@ -4,13 +4,9 @@ body.modal-aberto {
   overscroll-behavior: none;
 }
 
-.modal-aberto :is(.painel-perfil, .secao-projetos, .rodape) {
-  opacity: 0;
-}
-
 .modal-projeto {
-  --margem-modal: clamp(0.75rem, 1.6vw, 1.5rem);
-  --recuo-modal: clamp(0.65rem, 1.35vw, 1.25rem);
+  --margem-modal: clamp(0.65rem, 1.8vw, 1.4rem);
+  --recuo-modal: clamp(0.8rem, 2.4vw, 1.65rem);
 
   position: fixed;
   inset: var(--topo-visual-modal, 0) 0 auto;
@@ -34,6 +30,7 @@ body.modal-aberto {
 
 .modal-projeto::backdrop {
   background: var(--fundo-anteparo-modal);
+  backdrop-filter: blur(5px);
 }
 
 .destino-controles-modal {
@@ -48,17 +45,17 @@ body.modal-aberto {
 }
 
 .destino-controles-modal .controle-aberto .painel-controle {
-  max-block-size: 50dvh;
+  max-block-size: 36dvh;
 }
 
 .conteudo-modal {
   grid-row: 2;
-  justify-self: center;
+  place-self: center;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   min-block-size: 0;
-  inline-size: min(94rem, 100% - 2 * var(--margem-modal));
-
+  inline-size: min(49rem, 100% - 2 * var(--margem-modal));
+  block-size: min(43rem, 100% - 2 * var(--margem-modal));
   overflow: hidden;
   border: 1px solid var(--borda-modal);
   border-radius: clamp(1rem, 2.4vw, 2rem);
@@ -66,29 +63,24 @@ body.modal-aberto {
   box-shadow: var(--sombra-modal);
 }
 
-.modal-projeto[data-expandida="true"] {
-  grid-template-rows: 0 minmax(0, 1fr);
+.modal-projeto[data-demonstrando="true"] .conteudo-modal {
+  inline-size: min(61rem, 100% - 2 * var(--margem-modal));
+  block-size: min(46rem, 100% - 2 * var(--margem-modal));
 }
 
-.modal-projeto[data-expandida="true"] .conteudo-modal {
-  inline-size: 100%;
-  margin: 0;
-  border: 0;
-  border-radius: 0;
+.modal-projeto[data-demonstrando="true"]:has([data-dispositivo="iphone"]) .conteudo-modal {
+  inline-size: min(49rem, 100% - 2 * var(--margem-modal));
 }
 
 .cabecalho-modal {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  grid-template-areas: "titulo vistas acoes";
-  align-items: center;
-  gap: 0.15rem 0.7rem;
-  padding: 0.2rem var(--recuo-modal);
+  gap: 0.28rem;
+  padding: 0.55rem var(--recuo-modal) 0.65rem;
   border-block-end: 1px solid var(--borda-suave);
 }
 
+.titulo-e-fechar,
 .acoes-modal,
-.vistas-modal,
 .controles-galeria,
 .aviso-experiencia {
   display: flex;
@@ -96,23 +88,34 @@ body.modal-aberto {
   gap: 0.35rem;
 }
 
-.cabecalho-modal h2 {
-  grid-area: titulo;
+.titulo-e-fechar {
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.titulo-e-fechar h2 {
   min-inline-size: 0;
-  font-size: clamp(1.22rem, 2.3vw, 2rem);
+  font-size: clamp(1.42rem, 3vw, 2.18rem);
   line-height: 1.08;
   overflow-wrap: anywhere;
 }
 
 .acoes-modal {
-  grid-area: acoes;
   flex-wrap: wrap;
-  justify-content: flex-end;
+  gap: 0.28rem 0.38rem;
 }
 
-.vistas-modal {
-  grid-area: vistas;
-  flex-wrap: wrap;
+.creditos-estudo {
+  margin-block-start: 0.38rem;
+  font-size: 0.83rem;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.creditos-estudo a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .modal-projeto [hidden] {
@@ -120,14 +123,13 @@ body.modal-aberto {
 }
 
 .acao-modal,
-.links-modal .botao-acao,
 .botao-galeria {
   justify-content: center;
   gap: 0.35rem;
   min-inline-size: 44px;
-  padding: 0.46rem 0.67rem;
+  padding: 0.42rem 0.65rem;
   color: var(--texto-principal);
-  font-size: 0.83rem;
+  font-size: 0.82rem;
   line-height: 1.2;
   white-space: normal;
   overflow-wrap: anywhere;
@@ -137,17 +139,16 @@ body.modal-aberto {
   background: transparent;
 }
 
-.acao-modal[aria-pressed="true"],
+.acao-demonstracao,
 .botao-fechar,
-.abrir-projeto,
-.links-modal .botao-acao,
 .botao-galeria {
   background: var(--fundo-acao-modal);
   border-color: var(--borda-acao-modal);
 }
 
-.acao-modal[aria-pressed="true"] {
-  box-shadow: inset 0 -0.16rem var(--borda-acao-modal);
+.acao-demonstracao {
+  padding-inline: 0.9rem;
+  font-weight: 750;
 }
 
 @media (hover: hover) {
@@ -156,50 +157,140 @@ body.modal-aberto {
   }
 }
 
-.area-modal,
-.painel-experiencia,
-.palco-experiencia {
+.area-modal {
   position: relative;
   min-inline-size: 0;
   min-block-size: 0;
-}
-
-.area-modal {
   overflow: clip;
 }
 
-.painel-experiencia,
-.palco-experiencia {
+.painel-texto-modal {
+  block-size: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 1rem var(--recuo-modal);
+  scroll-padding: 1rem;
+}
+
+.painel-texto-modal:focus-visible,
+.iframe-projeto:focus-visible {
+  outline: 3px solid var(--foco-claro);
+  outline-offset: -3px;
+}
+
+.painel-experiencia {
   position: absolute;
   inset: 0;
-  overflow: clip;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  overflow: hidden;
+  background: var(--fundo-tag-modal);
 }
 
 .palco-experiencia {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-block-size: 0;
+  padding: clamp(0.65rem, 2vw, 1.15rem) clamp(0.6rem, 4vw, 2.1rem);
+  container-type: size;
+}
+
+.moldura-dispositivo {
+  position: relative;
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-block-size: 0;
+  min-inline-size: 0;
+  border: 1px solid #676875;
+  background: #15151c;
+  box-shadow: 0 7px 20px #11101946;
+}
+
+.moldura-dispositivo[data-dispositivo="iphone"] {
+  inline-size: min(100%, 24.5rem, max(19.5rem, 64cqh));
+  block-size: 100%;
+  padding: 0.76rem 0.32rem 0.32rem;
+  border-radius: 1.6rem;
+}
+
+.moldura-dispositivo[data-dispositivo="iphone"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.21rem;
+  inset-inline-start: 50%;
+  inline-size: 2.65rem;
+  block-size: 0.3rem;
+  translate: -50%;
+  border-radius: 100vw;
+  background: #040408;
+}
+
+.moldura-dispositivo[data-dispositivo="macbook"] {
+  inline-size: min(96%, 154cqh);
+  block-size: auto;
+  max-block-size: calc(100% - 0.64rem);
+  aspect-ratio: 16 / 10;
+  margin-block-end: 0.64rem;
+  padding: 0.65rem 0.36rem 0.38rem;
+  border-radius: 0.8rem 0.8rem 0.22rem 0.22rem;
+}
+
+.moldura-dispositivo[data-dispositivo="macbook"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.23rem;
+  inset-inline-start: 50%;
+  inline-size: 0.22rem;
+  block-size: 0.22rem;
+  border-radius: 50%;
+  background: #434757;
+}
+
+.moldura-dispositivo[data-dispositivo="macbook"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: -2%;
+  inset-block-start: 100%;
+  block-size: 0.64rem;
+  border-radius: 0 0 50% 50% / 0 0 95% 95%;
+  background:
+    linear-gradient(90deg, transparent 44%, #777986 44% 56%, transparent 56%) top / 100% 37% no-repeat,
+    linear-gradient(#d5d6df, #989aa8 52%, #656776);
+  box-shadow: 0 3px 8px #11101940;
+  pointer-events: none;
+}
+
+.tela-dispositivo {
+  position: relative;
+  display: grid;
   place-items: center;
-  background: var(--fundo-tag-modal);
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: clip;
+  border-radius: 0.3rem;
+  background: var(--fundo-modal-solido);
+}
+
+[data-dispositivo="iphone"] .tela-dispositivo {
+  border-radius: 1.05rem;
+}
+
+.captura-dispositivo {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  object-fit: contain;
 }
 
 .iframe-projeto {
   position: absolute;
-  inset-block: 0;
-  inset-inline: 0;
-  margin-inline: auto;
+  inset: 0;
   inline-size: 100%;
   block-size: 100%;
-  max-block-size: 100%;
   border: 0;
   background: #fff;
-}
-
-.palco-experiencia[data-formato="retrato"] .iframe-projeto {
-  max-inline-size: 32rem;
-}
-
-.modal-projeto[data-expandida="true"] .palco-experiencia[data-formato="retrato"] .iframe-projeto {
-  max-inline-size: 42rem;
 }
 
 .iframe-projeto[data-carregando="true"] {
@@ -208,7 +299,7 @@ body.modal-aberto {
 
 .carregamento-experiencia {
   position: absolute;
-  margin: 1rem;
+  margin: 0.75rem;
   font-weight: 600;
   text-align: center;
   pointer-events: none;
@@ -230,18 +321,45 @@ body.modal-aberto {
   background: var(--fundo-modal-solido);
 }
 
-.painel-texto-modal {
-  block-size: 100%;
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: 1rem var(--recuo-modal);
-  scroll-padding: 1rem;
+@media (max-width: 42.5rem) {
+  .modal-projeto[data-demonstrando="true"] .rotulo-link-projeto {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .moldura-dispositivo[data-dispositivo="macbook"] {
+    inline-size: 96%;
+    block-size: min(100% - 0.64rem, 24rem, 96cqw);
+    aspect-ratio: auto;
+  }
+
+  .moldura-dispositivo[data-dispositivo="macbook"]:has(.captura-dispositivo) {
+    block-size: auto;
+    aspect-ratio: 16 / 10;
+  }
 }
 
-.painel-texto-modal:focus-visible,
-.iframe-projeto:focus-visible {
-  outline: 3px solid var(--foco-claro);
-  outline-offset: -3px;
+@media (max-width: 25rem) {
+  .cabecalho-modal {
+    padding-block: 0.38rem 0.55rem;
+  }
+
+  .acoes-modal .acao-modal {
+    padding-inline: 0.45rem;
+  }
+}
+
+@media (max-height: 32rem) {
+  .cabecalho-modal {
+    max-block-size: 48dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
 }
 
 .detalhes-projeto-modal {
@@ -274,33 +392,11 @@ body.modal-aberto {
   line-height: 1.3;
 }
 
-.topico-estudo[data-topico="contexto"] {
-  grid-column: 1 / -1;
-  padding-block-start: 0;
-  border-block-start: 0;
-}
-
-.topico-estudo[data-topico="contexto"] p {
+.contexto-estudo {
   max-inline-size: 55ch;
   font-size: clamp(1.13rem, 1rem + 0.75vw, 1.44rem);
   font-weight: 650;
   line-height: 1.48;
-}
-
-.creditos-estudo {
-  border-block-start: 1px solid var(--borda-suave);
-  padding-block-start: 1rem;
-  font-size: 0.9rem;
-}
-
-.reconhecimento-estudo {
-  display: inline-block;
-  margin-block-start: 0.5rem;
-  font-weight: 700;
-}
-
-.detalhes-projeto-modal .link-discreto {
-  text-decoration-line: underline;
 }
 
 @media (min-width: 54rem) {
@@ -309,8 +405,7 @@ body.modal-aberto {
   }
 }
 
-.tags-modal,
-.links-modal {
+.tags-modal {
   display: flex;
   flex-wrap: wrap;
   gap: 0.55rem;
@@ -326,20 +421,13 @@ body.modal-aberto {
   font-size: 0.82rem;
 }
 
-.painel-galeria {
-  display: grid;
-  align-content: safe center;
-  justify-items: center;
-  gap: 0.75rem;
-}
-
 .aviso-experiencia {
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 0.55rem;
-  max-inline-size: 60ch;
+  flex-wrap: wrap;
+  padding: 0 0.5rem 0.5rem;
+  color: var(--texto-principal);
   text-align: center;
-  font-size: 0.9rem;
+  font-size: 0.82rem;
   font-weight: 600;
 }
 
@@ -349,63 +437,36 @@ body.modal-aberto {
 
 .galeria-modal {
   display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
   justify-items: center;
-  gap: 0.6rem;
-  inline-size: min(100%, 68rem);
+  gap: 0.3rem;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0.35rem;
 }
 
 .imagem-modal {
+  min-block-size: 0;
+  min-inline-size: 0;
   inline-size: 100%;
   display: grid;
-  justify-items: center;
+  place-items: center;
 }
 
 .imagem-modal img {
   display: block;
-  max-inline-size: 100%;
-  max-block-size: min(55dvh, 36rem);
-  inline-size: auto;
-  block-size: auto;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
   object-fit: contain;
-  border-radius: 0.6rem;
 }
 
 .controles-galeria {
-  gap: 0.65rem;
-  font-size: 0.84rem;
+  gap: 0.55rem;
+  font-size: 0.8rem;
 }
 
 .botao-galeria svg {
   inline-size: 1.15rem;
   block-size: 1.15rem;
-}
-
-@media (max-width: 42.5rem) {
-  .modal-projeto {
-    --margem-modal: 0px;
-  }
-
-  .conteudo-modal {
-    border-radius: 0;
-    border-inline: 0;
-  }
-}
-
-@media (max-width: 25rem) {
-  .abrir-projeto span:not(.icone-acao) {
-    display: none;
-  }
-}
-
-@media (max-width: 36rem) {
-  .cabecalho-modal {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      "titulo acoes"
-      "vistas vistas";
-  }
-
-  .modal-projeto[data-expandida="true"] .cabecalho-modal {
-    grid-template-areas: "titulo acoes";
-  }
 }

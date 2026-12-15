@@ -167,7 +167,7 @@ export const projetos: Projeto[] = [
       {
         rotulo: "Assistir ao pitch",
         url: "https://www.youtube.com/watch?v=V8ryc3rPgbU",
-        tipo: 'outro',
+        tipo: 'video',
       },
       {
         rotulo: "Ver código",
@@ -242,7 +242,7 @@ export const projetos: Projeto[] = [
       {
         rotulo: "Assistir ao pitch",
         url: "https://www.youtube.com/watch?v=6i3HlwCB0co",
-        tipo: 'outro',
+        tipo: 'video',
       },
       {
         rotulo: "Ver código",
