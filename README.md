@@ -195,7 +195,7 @@ Flui, Notare e ReUse usam variantes WebP de 900 × 450 e 1774 × 887 nas galeria
 
 ## Experiências nos modais
 
-Na versão 2.27.3, os modais abrem no estudo de caso com os elementos da página principal ocultos. O cabeçalho reúne os links de acesso ao projeto, código ou estudo de caso e o botão que inicia a demonstração. Abrir projeto leva ao endereço público em `guicunha.com.br`. A demonstração carrega sob demanda e aparece em uma moldura de iPhone (Flui, Estelar e Jardimental) ou MacBook (ReUse, Notare, SportsX e Iara Games).
+Na versão 2.27.4, os modais abrem no estudo de caso com os elementos da página principal ocultos. O painel translúcido deixa o fundo aparecer nos temas padrão, e os tópicos são apresentados um abaixo do outro. O cabeçalho reúne os links de acesso ao projeto, código ou estudo de caso e o botão que inicia a demonstração. Abrir projeto leva ao endereço público em `guicunha.com.br`. A demonstração carrega sob demanda e aparece em uma moldura de iPhone (Flui, Estelar e Jardimental) ou MacBook (ReUse, Notare, SportsX e Iara Games).
 
 As origens ficam em [experiencias.ts](src/data/experiencias.ts) e na diretiva `frame-src` em [index.html](index.html). O iframe usa sandbox sem liberação de popups, envio nativo de formulários ou navegação da janela principal. Só o Flui recebe permissão de geolocalização, sujeita à decisão do visitante e ao suporte do navegador. As aplicações mantêm a própria origem e podem usar armazenamento particionado pelo navegador. As políticas das rotas públicas continuam em `vercel.json`.
 

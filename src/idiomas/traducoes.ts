@@ -51,6 +51,7 @@ type TraducaoInterface = {
     verDetalhes: string;
     fechar: string;
     projetoEmGrupo: string;
+    conjuncaoColaboradores: string;
     desenvolvimentoAutoral: string;
     linkedinDe: string;
     imagensProjeto: string;
@@ -148,6 +149,7 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       verDetalhes: 'Ver detalhes de',
       fechar: 'Fechar',
       projetoEmGrupo: 'Projeto em grupo com:',
+      conjuncaoColaboradores: ' e ',
       desenvolvimentoAutoral: 'O que foi desenvolvido?',
       linkedinDe: 'LinkedIn de',
       imagensProjeto: 'Imagens do projeto',
@@ -243,6 +245,7 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       verDetalhes: 'View details for',
       fechar: 'Close',
       projetoEmGrupo: 'Group project with:',
+      conjuncaoColaboradores: ' and ',
       desenvolvimentoAutoral: 'What was developed?',
       linkedinDe: 'LinkedIn profile of',
       imagensProjeto: 'Images from project',
@@ -338,6 +341,7 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       verDetalhes: 'Ver detalles de',
       fechar: 'Cerrar',
       projetoEmGrupo: 'Proyecto en equipo con:',
+      conjuncaoColaboradores: ' y ',
       desenvolvimentoAutoral: '¿Qué se desarrolló?',
       linkedinDe: 'LinkedIn de',
       imagensProjeto: 'Imágenes del proyecto',
@@ -433,6 +437,7 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       verDetalhes: 'Voir les détails de',
       fechar: 'Fermer',
       projetoEmGrupo: 'Projet en équipe avec :',
+      conjuncaoColaboradores: ' et ',
       desenvolvimentoAutoral: 'Qu’est-ce qui a été développé ?',
       linkedinDe: 'Profil LinkedIn de',
       imagensProjeto: 'Images du projet',
@@ -528,6 +533,7 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       verDetalhes: 'Details anzeigen für',
       fechar: 'Schließen',
       projetoEmGrupo: 'Gruppenprojekt mit:',
+      conjuncaoColaboradores: ' und ',
       desenvolvimentoAutoral: 'Was wurde entwickelt?',
       linkedinDe: 'LinkedIn-Profil von',
       imagensProjeto: 'Bilder des Projekts',
