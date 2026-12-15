@@ -2,6 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/formatura",
+      "destination": "/formatura/",
+      "permanent": false
+    },
+    {
       "source": "/sportsx",
       "destination": "/sportsx/",
       "permanent": false
@@ -48,6 +53,125 @@
     }
   ],
   "routes": [
+    {
+      "src": "^/formatura/api/convite/?$",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "dest": "https://formatura-self.vercel.app/formatura/api/convite",
+      "headers": {
+        "Cache-Control": "private, no-store, max-age=0",
+        "CDN-Cache-Control": "no-store",
+        "Vercel-CDN-Cache-Control": "no-store",
+        "Referrer-Policy": "no-referrer",
+        "X-Content-Type-Options": "nosniff",
+        "X-Robots-Tag": "noindex, nofollow, noarchive",
+        "x-vercel-enable-rewrite-caching": "0"
+      },
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "delete",
+          "target": {
+            "key": "authorization"
+          }
+        },
+        {
+          "type": "request.headers",
+          "op": "delete",
+          "target": {
+            "key": "cookie"
+          }
+        },
+        {
+          "type": "response.headers",
+          "op": "delete",
+          "target": {
+            "key": "set-cookie"
+          }
+        },
+        {
+          "type": "response.headers",
+          "op": "delete",
+          "target": {
+            "key": "service-worker-allowed"
+          }
+        }
+      ]
+    },
+    {
+      "src": "^/formatura/((?:[^/]+/?)?)$",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "dest": "https://formatura-self.vercel.app/formatura/$1",
+      "headers": {
+        "Cache-Control": "private, no-store, max-age=0",
+        "CDN-Cache-Control": "no-store",
+        "Vercel-CDN-Cache-Control": "no-store",
+        "Referrer-Policy": "no-referrer",
+        "X-Content-Type-Options": "nosniff",
+        "X-Robots-Tag": "noindex, nofollow, noarchive",
+        "x-vercel-enable-rewrite-caching": "0"
+      },
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "delete",
+          "target": {
+            "key": "authorization"
+          }
+        },
+        {
+          "type": "request.headers",
+          "op": "delete",
+          "target": {
+            "key": "cookie"
+          }
+        },
+        {
+          "type": "response.headers",
+          "op": "delete",
+          "target": {
+            "key": "set-cookie"
+          }
+        },
+        {
+          "type": "response.headers",
+          "op": "delete",
+          "target": {
+            "key": "service-worker-allowed"
+          }
+        }
+      ]
+    },
+    {
+      "src": "^/formatura/.*$",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "status": 404,
+      "headers": {
+        "Cache-Control": "private, no-store, max-age=0",
+        "CDN-Cache-Control": "no-store",
+        "Vercel-CDN-Cache-Control": "no-store",
+        "Referrer-Policy": "no-referrer",
+        "X-Content-Type-Options": "nosniff",
+        "X-Robots-Tag": "noindex, nofollow, noarchive",
+        "x-vercel-enable-rewrite-caching": "0"
+      }
+    },
+    {
+      "src": "^/formatura/.*$",
+      "status": 405,
+      "headers": {
+        "Allow": "GET, HEAD, POST",
+        "X-Robots-Tag": "noindex, nofollow, noarchive"
+      }
+    },
     {
       "src": "^/sportsx/(.*)$",
       "methods": [
