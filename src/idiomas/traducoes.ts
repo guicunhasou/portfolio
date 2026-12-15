@@ -65,7 +65,6 @@ type TraducaoInterface = {
       experimentar: string;
       verPrevia: string;
       voltar: string;
-      reconhecimento: string;
       abrir: string;
       abrirCurto: string;
       tituloIframe: string;
@@ -163,7 +162,6 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
         experimentar: 'Experimentar',
         verPrevia: 'Ver prévia',
         voltar: 'Voltar ao projeto',
-        reconhecimento: 'Reconhecimento',
         abrir: 'Abrir projeto em nova aba',
         abrirCurto: 'Abrir projeto',
         tituloIframe: 'Experiência interativa de {projeto}',
@@ -259,7 +257,6 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
         experimentar: 'Try it',
         verPrevia: 'View preview',
         voltar: 'Back to project',
-        reconhecimento: 'Recognition',
         abrir: 'Open project in a new tab',
         abrirCurto: 'Open project',
         tituloIframe: 'Interactive experience for {projeto}',
@@ -355,7 +352,6 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
         experimentar: 'Probar',
         verPrevia: 'Ver vista previa',
         voltar: 'Volver al proyecto',
-        reconhecimento: 'Reconocimiento',
         abrir: 'Abrir proyecto en una pestaña nueva',
         abrirCurto: 'Abrir proyecto',
         tituloIframe: 'Experiencia interactiva de {projeto}',
@@ -451,7 +447,6 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
         experimentar: 'Essayer',
         verPrevia: 'Voir l’aperçu',
         voltar: 'Retour au projet',
-        reconhecimento: 'Distinction',
         abrir: 'Ouvrir le projet dans un nouvel onglet',
         abrirCurto: 'Ouvrir le projet',
         tituloIframe: 'Expérience interactive de {projeto}',
@@ -547,7 +542,6 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
         experimentar: 'Ausprobieren',
         verPrevia: 'Vorschau ansehen',
         voltar: 'Zurück zum Projekt',
-        reconhecimento: 'Auszeichnung',
         abrir: 'Projekt in einem neuen Tab öffnen',
         abrirCurto: 'Projekt öffnen',
         tituloIframe: 'Interaktives Erlebnis für {projeto}',

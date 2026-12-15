@@ -23,9 +23,8 @@ function CabecalhoProjeto({
   const { traducao } = useIdioma();
   const { experiencia, projetoEmGrupo, linkedinDe, acoesProjeto, fechar } = traducao.projetos;
   const colaboradores = projeto.colaboradores ?? [];
-  const links = projeto.links.filter((link) => link.tipo !== 'site');
+  const links = projeto.links.filter(({ tipo }) => tipo !== 'site' && tipo !== 'video');
   const novaAba = ` (${traducao.geral.abreNovaAba})`;
-  const premiacao = projeto.reconhecimento;
 
   return (
     <header className="cabecalho-modal">
@@ -67,19 +66,6 @@ function CabecalhoProjeto({
             <span className="somente-leitor">{novaAba}</span>
           </a>
         ))}
-        {premiacao && (
-          <a
-            className="botao-acao acao-modal"
-            href={premiacao.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${experiencia.reconhecimento} · ${premiacao.rotulo}${novaAba}`}
-            title={premiacao.rotulo}
-          >
-            <IconeAcao tipo="reconhecimento" />
-            <span className="rotulo-link-projeto">{experiencia.reconhecimento}</span>
-          </a>
-        )}
       </div>
       {colaboradores.length > 0 && !demonstrando && (
         <p className="creditos-estudo">
