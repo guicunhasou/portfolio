@@ -42,7 +42,6 @@ const colaboradores = {
   isa: { nome: "Isa Alves", url: "https://www.linkedin.com/in/isalvesb/" },
   kauane: { nome: "Kauane Cavalcante", url: "https://www.linkedin.com/in/kauanecavalcante" },
   mirna: { nome: "Mirna Marinho", url: "https://www.linkedin.com/in/amimarinho/" },
-  matheus: { nome: "Matheus Dias Gomes Silva" },
 } satisfies Record<string, ColaboradorProjeto>;
 
 function fontesGaleria(original: string, media: string) {
@@ -167,7 +166,7 @@ export const projetos: Projeto[] = [
       {
         rotulo: "Assistir ao pitch",
         url: "https://www.youtube.com/watch?v=V8ryc3rPgbU",
-        tipo: 'outro',
+        tipo: 'video',
       },
       {
         rotulo: "Ver código",
@@ -181,7 +180,7 @@ export const projetos: Projeto[] = [
     nome: "SportsX",
     descricaoCurta: "Plataforma web para descobrir esportes pouco divulgados.",
     descricaoCompleta: "Criamos o SportsX em equipe no Enterprise Challenge da FIAP com Concentrix e Google. O protótipo conecta modalidades a locais de prática e apresenta a proposta de comunidade. Contribuí com JavaScript e documentação, incluindo o carrossel circular de depoimentos e melhorias na navegação e na busca. O projeto conquistou o 2º lugar no FIAP NEXT 2025.",
-    colaboradores: [colaboradores.isa, colaboradores.kauane, colaboradores.matheus, colaboradores.mirna],
+    colaboradores: [colaboradores.isa, colaboradores.kauane, colaboradores.mirna],
     imagem: capaSportsx,
     textoAlternativo: "Atleta praticando escalada ao lado de cards de modalidades esportivas.",
     imagensModal: [
@@ -242,7 +241,7 @@ export const projetos: Projeto[] = [
       {
         rotulo: "Assistir ao pitch",
         url: "https://www.youtube.com/watch?v=6i3HlwCB0co",
-        tipo: 'outro',
+        tipo: 'video',
       },
       {
         rotulo: "Ver código",
@@ -256,7 +255,7 @@ export const projetos: Projeto[] = [
     nome: "Iara Games",
     descricaoCurta: "Catálogo demonstrativo para descobrir jogos e estúdios brasileiros.",
     descricaoCompleta: "A equipe criou uma vitrine com catálogo, fichas de jogos e cadastro simulado. Trabalhei no front-end com foco em navegação por teclado, tipografia e cadastro demonstrativo. Também colaborei em um protótipo separado de fórum com listagem e busca em Node-RED Dashboard.",
-    colaboradores: [colaboradores.isa, colaboradores.kauane, colaboradores.matheus],
+    colaboradores: [colaboradores.isa, colaboradores.kauane],
     imagem: capaIaragames,
     textoAlternativo: "Personagem Iara ao lado de capas de jogos brasileiros.",
     imagensModal: [
