@@ -1,0 +1,303 @@
+.detalhes-projeto-modal[data-estudo-editorial] {
+  container: estudo-editorial / inline-size;
+  max-inline-size: 63rem;
+  gap: clamp(1rem, 2.7vw, 2rem);
+}
+
+[data-estudo-editorial="flui"] {
+  --titulo-editorial: #4b236a;
+}
+
+[data-estudo-editorial="notare"] {
+  --titulo-editorial: #173e46;
+}
+
+[data-estudo-editorial="jardimental"] {
+  --titulo-editorial: #354f30;
+  --acento-editorial: #bd6476;
+}
+
+[data-estudo-editorial="estelar"] {
+  --titulo-editorial: #343161;
+}
+
+[data-estudo-editorial="sportsx"] {
+  --titulo-editorial: #3a2753;
+  --acento-editorial: #d94e1a;
+}
+
+[data-estudo-editorial="reuse"] {
+  --titulo-editorial: #573927;
+}
+
+[data-estudo-editorial="iara-games"] {
+  --titulo-editorial: #1b4c40;
+}
+
+:root[data-tema="escuro"] [data-estudo-editorial="flui"] {
+  --titulo-editorial: #e4d2fa;
+}
+
+:root[data-tema="escuro"] [data-estudo-editorial="notare"] {
+  --titulo-editorial: #c0eceb;
+}
+
+:root[data-tema="escuro"] [data-estudo-editorial="jardimental"] {
+  --titulo-editorial: #d3e3b5;
+  --acento-editorial: #eb9bab;
+}
+
+:root[data-tema="escuro"] [data-estudo-editorial="estelar"] {
+  --titulo-editorial: #d5d8ff;
+}
+
+:root[data-tema="escuro"] [data-estudo-editorial="sportsx"] {
+  --titulo-editorial: #e3d3fa;
+  --acento-editorial: #ff925f;
+}
+
+:root[data-tema="escuro"] [data-estudo-editorial="reuse"] {
+  --titulo-editorial: #ffe1bb;
+}
+
+:root[data-tema="escuro"] [data-estudo-editorial="iara-games"] {
+  --titulo-editorial: #baeed8;
+}
+
+:root[data-contraste-reforcado="true"] [data-estudo-editorial] {
+  --titulo-editorial: var(--texto-principal);
+  --acento-editorial: var(--texto-destaque);
+}
+
+.estudo-editorial {
+  display: grid;
+  gap: clamp(1.45rem, 4.4cqi, 2.6rem);
+}
+
+.abertura-editorial {
+  max-inline-size: 28ch;
+  color: var(--titulo-editorial);
+  font-size: clamp(1.35rem, 1.02rem + 2.3cqi, 2.52rem);
+  font-weight: 680;
+  letter-spacing: -0.045em;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+.abertura-editorial::after {
+  content: "";
+  display: block;
+  inline-size: 3.25rem;
+  block-size: 2px;
+  margin-block-start: 0.85rem;
+  background: var(--acento-editorial);
+}
+
+.abertura-ilustrada {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.abertura-ilustrada .abertura-editorial {
+  max-inline-size: 42ch;
+  font-size: clamp(1.2rem, 1.05rem + 1.5cqi, 1.95rem);
+  line-height: 1.28;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.abertura-ilustrada .abertura-editorial::after {
+  content: none;
+}
+
+.topico-editorial {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  font-weight: 500;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+.topico-editorial h3 {
+  margin-block-end: 0.44em;
+  color: var(--titulo-editorial);
+  font-size: clamp(1.18rem, 1.03rem + 1.25cqi, 1.8rem);
+  font-weight: 730;
+  letter-spacing: -0.038em;
+  line-height: 1.17;
+  text-wrap: balance;
+}
+
+.abertura-ilustrada ~ .topico-editorial p {
+  text-wrap: pretty;
+}
+
+[data-estudo-editorial="sportsx"] :is(.abertura-editorial, .topico-editorial h3) {
+  font-style: oblique 8deg;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+.ilustracao-editorial {
+  order: 1;
+  display: block;
+  align-self: flex-end;
+  inline-size: min(var(--largura-arte-mobile, 66%), 12.5rem);
+  block-size: auto;
+  margin-block-start: 0.95rem;
+}
+
+.ilustracao-editorial[data-lado="esquerda"] {
+  align-self: flex-start;
+}
+
+.topico-editorial[data-topico="objetivo"],
+.topico-editorial[data-topico="contribuicao"] {
+  --largura-arte-mobile: 52%;
+}
+
+.topico-editorial[data-topico="resultado"] {
+  --largura-arte-mobile: 73%;
+}
+
+[data-estudo-editorial="sportsx"] .topico-editorial[data-topico="solucao"] {
+  --largura-arte: 31%;
+  --limite-arte: 10.75rem;
+  --largura-arte-mobile: 54%;
+}
+
+@container estudo-editorial (min-width: 40rem) {
+  .estudo-editorial {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2.5cqi, 1.7rem);
+    row-gap: clamp(1.5rem, 3cqi, 2.25rem);
+  }
+
+  .abertura-editorial,
+  .abertura-ilustrada {
+    grid-column: 1 / -1;
+  }
+
+  .abertura-ilustrada {
+    --largura-arte: 28%;
+    --limite-arte: 16rem;
+  }
+
+  [data-estudo-editorial="estelar"] .abertura-ilustrada {
+    --limite-arte: 12rem;
+  }
+
+  [data-estudo-editorial="notare"] .abertura-ilustrada .abertura-editorial {
+    max-inline-size: 49ch;
+  }
+
+  [data-estudo-editorial="reuse"] .abertura-ilustrada .abertura-editorial {
+    max-inline-size: 38ch;
+  }
+
+  .topico-editorial[data-topico="problema"] {
+    --largura-arte: 53%;
+    --limite-arte: 15rem;
+    grid-column: 1 / 8;
+  }
+
+  .topico-editorial[data-topico="objetivo"] {
+    --largura-arte: 35%;
+    --limite-arte: 8rem;
+    grid-column: 8 / -1;
+    margin-block-start: 1.2rem;
+  }
+
+  .topico-editorial[data-topico="solucao"] {
+    --largura-arte: 35%;
+    --limite-arte: 14.5rem;
+    grid-column: 2 / 12;
+  }
+
+  .topico-editorial[data-topico="contribuicao"] {
+    --largura-arte: 43%;
+    --limite-arte: 11rem;
+    grid-column: 1 / 7;
+  }
+
+  .topico-editorial[data-topico="resultado"] {
+    --largura-arte: 49%;
+    --limite-arte: 13rem;
+    grid-column: 7 / -1;
+    margin-block-start: 0.9rem;
+  }
+
+  .abertura-ilustrada ~ .topico-editorial[data-topico="problema"] {
+    --largura-arte: 45%;
+    --limite-arte: 12rem;
+    grid-column: 1 / 6;
+  }
+
+  .abertura-ilustrada ~ .topico-editorial[data-topico="solucao"] {
+    --largura-arte: 44%;
+    --limite-arte: 13rem;
+    grid-column: 6 / -1;
+    margin-block-start: 1rem;
+  }
+
+  :is([data-estudo-editorial="flui"], [data-estudo-editorial="estelar"]) .topico-editorial[data-topico="problema"] {
+    grid-column: 1 / 7;
+  }
+
+  :is([data-estudo-editorial="flui"], [data-estudo-editorial="estelar"]) .topico-editorial[data-topico="solucao"] {
+    grid-column: 7 / -1;
+  }
+
+  [data-estudo-editorial="reuse"] .topico-editorial[data-topico="problema"] {
+    --limite-arte: 14rem;
+    grid-column: 1 / 8;
+  }
+
+  [data-estudo-editorial="reuse"] .topico-editorial[data-topico="solucao"] {
+    grid-column: 8 / -1;
+  }
+
+  [data-estudo-editorial="reuse"] .topico-editorial[data-topico="resultado"] {
+    --limite-arte: 9rem;
+  }
+
+  :is([data-estudo-editorial="flui"], [data-estudo-editorial="iara-games"]) .topico-editorial[data-topico="contribuicao"] {
+    grid-column: 1 / 8;
+  }
+
+  :is([data-estudo-editorial="flui"], [data-estudo-editorial="iara-games"]) .topico-editorial[data-topico="resultado"] {
+    grid-column: 8 / -1;
+  }
+
+  [data-estudo-editorial="flui"] .topico-editorial[data-topico="resultado"] {
+    --largura-arte: 42%;
+    --limite-arte: 10rem;
+  }
+
+  @supports (shape-outside: margin-box) {
+    .topico-editorial,
+    .abertura-ilustrada {
+      display: flow-root;
+    }
+
+    .ilustracao-editorial {
+      float: right;
+      inline-size: min(var(--largura-arte), var(--limite-arte));
+      margin: 0.18rem 0 0.15rem 0.85rem;
+      shape-outside: margin-box;
+      shape-image-threshold: 0.28;
+      shape-margin: 0.76rem;
+    }
+
+    .ilustracao-editorial[data-lado="esquerda"] {
+      float: left;
+      margin-inline: 0 0.85rem;
+    }
+
+    .ilustracao-editorial[data-carregada="true"] {
+      shape-outside: var(--silhueta-editorial);
+    }
+  }
+}

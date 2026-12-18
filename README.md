@@ -193,6 +193,16 @@ A versão 2.26.5 adapta a altura dos painéis no desktop de acordo com o espaço
 
 Flui, Notare e ReUse usam variantes WebP de 900 × 450 e 1774 × 887 nas galerias. A primeira imagem também fornece as fontes da capa. A foto de perfil usa variantes de 480 e 800 px e mantém o arquivo de 1254 px para telas que exigem mais detalhe. Os componentes declaram `srcset` e `sizes` para o navegador escolher o arquivo.
 
+## Experiências nos modais
+
+Na versão 2.27.4, os modais abrem no estudo de caso com os elementos da página principal ocultos. O painel translúcido deixa o fundo aparecer nos temas padrão, e os tópicos são apresentados um abaixo do outro. O cabeçalho reúne os links de acesso ao projeto, código ou estudo de caso e o botão que inicia a demonstração. Abrir projeto leva ao endereço público em `guicunha.com.br`. A demonstração carrega sob demanda e aparece em uma moldura de iPhone (Flui, Estelar e Jardimental) ou MacBook (ReUse, Notare, SportsX e Iara Games).
+
+As origens ficam em [experiencias.ts](src/data/experiencias.ts) e na diretiva `frame-src` em [index.html](index.html). O iframe usa sandbox sem liberação de popups, envio nativo de formulários ou navegação da janela principal. Só o Flui recebe permissão de geolocalização, sujeita à decisão do visitante e ao suporte do navegador. As aplicações mantêm a própria origem e podem usar armazenamento particionado pelo navegador. As políticas das rotas públicas continuam em `vercel.json`.
+
+A prévia do Notare mostra uma captura da visão geral demonstrativa no MacBook. A versão interativa abre em nova aba porque a rota pública e a origem usam `frame-ancestors 'none'` e `X-Frame-Options: DENY`. Nos demais projetos as imagens substituem o iframe em caso de erro HTTP, tempo limite ou erro de carregamento. Navegadores enviam o evento de carga do iframe mesmo quando bloqueiam a página. A consulta HTTP detecta falhas de acesso na entrada. O link externo continua disponível se o aplicativo não responder após a carga.
+
+Escape fecha o diálogo quando o foco está no portfólio. Aplicações de outra origem podem consumir essa tecla. O controle Voltar ao projeto também fica disponível na ordem de Tab após o iframe. O painel ocupa 80% da largura disponível e 90% da altura que sobra após reservar o espaço dos controles suspensos. O estudo de caso usa rolagem própria. Voltar ao estudo preserva a instância do iframe enquanto o modal está aberto. Páginas longas dos aplicativos mantêm sua própria rolagem.
+
 ## Limitações conhecidas
 
 - A página depende de JavaScript para renderizar o conteúdo principal; não há renderização no servidor nem pré-renderização configurada.

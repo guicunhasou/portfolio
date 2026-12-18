@@ -50,9 +50,9 @@ type TraducaoInterface = {
     verMenosProjetos: string;
     verDetalhes: string;
     fechar: string;
-    colaboracaoCom: string;
-    colaboracaoCurta: string;
+    projetoEmGrupo: string;
     conjuncaoColaboradores: string;
+    desenvolvimentoAutoral: string;
     linkedinDe: string;
     imagensProjeto: string;
     conteudoProjeto: string;
@@ -61,7 +61,21 @@ type TraducaoInterface = {
     posicaoImagem: string;
     previaAtualizacao: string;
     tecnologiasCompetencias: string;
-    linksProjeto: string;
+    acoesProjeto: string;
+    experiencia: {
+      experimentar: string;
+      verPrevia: string;
+      voltar: string;
+      abrir: string;
+      abrirCurto: string;
+      tituloIframe: string;
+      capturaProjeto: string;
+      carregando: string;
+      carregandoSobre: string;
+      indisponivel: string;
+      somenteExterno: string;
+      tentarNovamente: string;
+    };
   };
   rodape: {
     feitoEm: string;
@@ -134,9 +148,9 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       verMenosProjetos: 'Ver menos projetos',
       verDetalhes: 'Ver detalhes de',
       fechar: 'Fechar',
-      colaboracaoCom: 'em colaboração com',
-      colaboracaoCurta: 'Colaboração:',
+      projetoEmGrupo: 'Projeto em grupo com:',
       conjuncaoColaboradores: ' e ',
+      desenvolvimentoAutoral: 'O que foi desenvolvido?',
       linkedinDe: 'LinkedIn de',
       imagensProjeto: 'Imagens do projeto',
       conteudoProjeto: 'Conteúdo do projeto',
@@ -145,7 +159,21 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       posicaoImagem: 'Imagem {atual} de {total}',
       previaAtualizacao: 'Prévia visual em atualização',
       tecnologiasCompetencias: 'Tecnologias e competências',
-      linksProjeto: 'Links do projeto',
+      acoesProjeto: 'Ações do projeto',
+      experiencia: {
+        experimentar: 'Experimentar',
+        verPrevia: 'Ver prévia',
+        voltar: 'Voltar ao projeto',
+        abrir: 'Abrir projeto em nova aba',
+        abrirCurto: 'Abrir projeto',
+        tituloIframe: 'Experiência interativa de {projeto}',
+        capturaProjeto: 'Visão geral do painel demonstrativo do {projeto}',
+        carregando: 'Carregando experiência…',
+        carregandoSobre: 'Carregando detalhes do projeto…',
+        indisponivel: 'A experiência não carregou. Estas imagens mostram a demonstração.',
+        somenteExterno: 'A demonstração interativa do {projeto} abre em nova aba.',
+        tentarNovamente: 'Tentar novamente',
+      },
     },
     rodape: {
       feitoEm: 'Feito em Pernambuco',
@@ -216,9 +244,9 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       verMenosProjetos: 'Show fewer projects',
       verDetalhes: 'View details for',
       fechar: 'Close',
-      colaboracaoCom: 'in collaboration with',
-      colaboracaoCurta: 'Collaboration:',
+      projetoEmGrupo: 'Group project with:',
       conjuncaoColaboradores: ' and ',
+      desenvolvimentoAutoral: 'What was developed?',
       linkedinDe: 'LinkedIn profile of',
       imagensProjeto: 'Images from project',
       conteudoProjeto: 'Project content',
@@ -227,7 +255,21 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       posicaoImagem: 'Image {atual} of {total}',
       previaAtualizacao: 'Visual preview being updated',
       tecnologiasCompetencias: 'Technologies and skills',
-      linksProjeto: 'Project links',
+      acoesProjeto: 'Project actions',
+      experiencia: {
+        experimentar: 'Try it',
+        verPrevia: 'View preview',
+        voltar: 'Back to project',
+        abrir: 'Open project in a new tab',
+        abrirCurto: 'Open project',
+        tituloIframe: 'Interactive experience for {projeto}',
+        capturaProjeto: 'Overview of the {projeto} demo dashboard',
+        carregando: 'Loading experience…',
+        carregandoSobre: 'Loading project details…',
+        indisponivel: 'The experience couldn’t load. These images show the demo.',
+        somenteExterno: '{projeto}’s interactive demo opens in a new tab.',
+        tentarNovamente: 'Retry',
+      },
     },
     rodape: {
       feitoEm: 'Made in Pernambuco',
@@ -298,9 +340,9 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       verMenosProjetos: 'Ver menos proyectos',
       verDetalhes: 'Ver detalles de',
       fechar: 'Cerrar',
-      colaboracaoCom: 'en colaboración con',
-      colaboracaoCurta: 'Colaboración:',
+      projetoEmGrupo: 'Proyecto en equipo con:',
       conjuncaoColaboradores: ' y ',
+      desenvolvimentoAutoral: '¿Qué se desarrolló?',
       linkedinDe: 'LinkedIn de',
       imagensProjeto: 'Imágenes del proyecto',
       conteudoProjeto: 'Contenido del proyecto',
@@ -309,7 +351,21 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       posicaoImagem: 'Imagen {atual} de {total}',
       previaAtualizacao: 'Vista previa visual en actualización',
       tecnologiasCompetencias: 'Tecnologías y competencias',
-      linksProjeto: 'Enlaces del proyecto',
+      acoesProjeto: 'Acciones del proyecto',
+      experiencia: {
+        experimentar: 'Probar',
+        verPrevia: 'Ver vista previa',
+        voltar: 'Volver al proyecto',
+        abrir: 'Abrir proyecto en una pestaña nueva',
+        abrirCurto: 'Abrir proyecto',
+        tituloIframe: 'Experiencia interactiva de {projeto}',
+        capturaProjeto: 'Vista general del panel de demostración de {projeto}',
+        carregando: 'Cargando experiencia…',
+        carregandoSobre: 'Cargando los detalles del proyecto…',
+        indisponivel: 'No se pudo cargar la experiencia. Estas imágenes muestran la demo.',
+        somenteExterno: 'La demo interactiva de {projeto} se abre en una pestaña nueva.',
+        tentarNovamente: 'Volver a intentar',
+      },
     },
     rodape: {
       feitoEm: 'Hecho en Pernambuco',
@@ -380,9 +436,9 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       verMenosProjetos: 'Voir moins de projets',
       verDetalhes: 'Voir les détails de',
       fechar: 'Fermer',
-      colaboracaoCom: 'en collaboration avec',
-      colaboracaoCurta: 'Collaboration\u00a0:',
+      projetoEmGrupo: 'Projet en équipe avec :',
       conjuncaoColaboradores: ' et ',
+      desenvolvimentoAutoral: 'Qu’est-ce qui a été développé ?',
       linkedinDe: 'Profil LinkedIn de',
       imagensProjeto: 'Images du projet',
       conteudoProjeto: 'Contenu du projet',
@@ -391,7 +447,21 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       posicaoImagem: 'Image {atual} sur {total}',
       previaAtualizacao: 'Aperçu visuel en cours de mise à jour',
       tecnologiasCompetencias: 'Technologies et compétences',
-      linksProjeto: 'Liens du projet',
+      acoesProjeto: 'Actions du projet',
+      experiencia: {
+        experimentar: 'Essayer',
+        verPrevia: 'Voir l’aperçu',
+        voltar: 'Retour au projet',
+        abrir: 'Ouvrir le projet dans un nouvel onglet',
+        abrirCurto: 'Ouvrir le projet',
+        tituloIframe: 'Expérience interactive de {projeto}',
+        capturaProjeto: 'Aperçu du tableau de bord de démonstration de {projeto}',
+        carregando: 'Chargement de l’expérience…',
+        carregandoSobre: 'Chargement des détails du projet…',
+        indisponivel: 'L’expérience n’a pas pu se charger. Ces images présentent la démo.',
+        somenteExterno: 'La démo interactive de {projeto} s’ouvre dans un nouvel onglet.',
+        tentarNovamente: 'Réessayer',
+      },
     },
     rodape: {
       feitoEm: 'Créé au Pernambuco',
@@ -462,9 +532,9 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       verMenosProjetos: 'Weniger Projekte anzeigen',
       verDetalhes: 'Details anzeigen für',
       fechar: 'Schließen',
-      colaboracaoCom: 'in Zusammenarbeit mit',
-      colaboracaoCurta: 'Mitwirkung:',
+      projetoEmGrupo: 'Gruppenprojekt mit:',
       conjuncaoColaboradores: ' und ',
+      desenvolvimentoAutoral: 'Was wurde entwickelt?',
       linkedinDe: 'LinkedIn-Profil von',
       imagensProjeto: 'Bilder des Projekts',
       conteudoProjeto: 'Projektinhalte',
@@ -473,7 +543,21 @@ export const traducoes: Record<Idioma, TraducaoInterface> = {
       posicaoImagem: 'Bild {atual} von {total}',
       previaAtualizacao: 'Visuelle Vorschau wird aktualisiert',
       tecnologiasCompetencias: 'Technologien und Kompetenzen',
-      linksProjeto: 'Projektlinks',
+      acoesProjeto: 'Projektaktionen',
+      experiencia: {
+        experimentar: 'Ausprobieren',
+        verPrevia: 'Vorschau ansehen',
+        voltar: 'Zurück zum Projekt',
+        abrir: 'Projekt in einem neuen Tab öffnen',
+        abrirCurto: 'Projekt öffnen',
+        tituloIframe: 'Interaktives Erlebnis für {projeto}',
+        capturaProjeto: 'Übersicht des Demo-Dashboards von {projeto}',
+        carregando: 'Erlebnis wird geladen…',
+        carregandoSobre: 'Projektdetails werden geladen…',
+        indisponivel: 'Das Erlebnis konnte nicht geladen werden. Diese Bilder zeigen die Demo.',
+        somenteExterno: 'Die interaktive {projeto}-Demo öffnet sich in einem neuen Tab.',
+        tentarNovamente: 'Erneut versuchen',
+      },
     },
     rodape: {
       feitoEm: 'Entstanden in Pernambuco',
