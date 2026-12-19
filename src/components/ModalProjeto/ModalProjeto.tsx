@@ -5,9 +5,11 @@ import type { Projeto } from '../../types/projeto';
 import CabecalhoProjeto from './CabecalhoProjeto';
 import ExperienciaIncorporada from './ExperienciaIncorporada';
 import GaleriaProjeto from './GaleriaProjeto';
+import type { ComposicoesSelecionadas } from './composicoesNarrativas';
 
 type PropriedadesModalProjeto = {
   projeto: Projeto;
+  composicoes?: ComposicoesSelecionadas;
   aoFechar: () => void;
   aoDefinirDestinoControles: (elemento: HTMLElement | null) => void;
 };
@@ -16,7 +18,7 @@ type EstadoDemonstracao = 'inicial' | 'aberta' | 'recolhida';
 
 const DetalhesProjeto = lazy(() => import('./DetalhesProjeto'));
 
-function ModalProjeto({ projeto, aoFechar, aoDefinirDestinoControles }: PropriedadesModalProjeto) {
+function ModalProjeto({ projeto, composicoes, aoFechar, aoDefinirDestinoControles }: PropriedadesModalProjeto) {
   const { traducao } = useIdioma();
   const rotulos = traducao.projetos.experiencia;
   const experiencia = experiencias[projeto.id];
@@ -146,7 +148,7 @@ function ModalProjeto({ projeto, aoFechar, aoDefinirDestinoControles }: Propried
         <div className="area-modal" id={areaId}>
           <section className="painel-texto-modal" aria-label={traducao.projetos.conteudoProjeto} tabIndex={0} hidden={demonstrando}>
             <Suspense fallback={<p role="status">{rotulos.carregandoSobre}</p>}>
-              <DetalhesProjeto projeto={projeto} />
+              <DetalhesProjeto projeto={projeto} composicoes={composicoes} />
             </Suspense>
           </section>
 

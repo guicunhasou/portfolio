@@ -5,46 +5,56 @@ import { traduzirProjeto } from '../../idiomas/traducoes';
 import type { Projeto } from '../../types/projeto';
 import CardProjeto from '../CardProjeto/CardProjeto';
 import ModalProjeto from '../ModalProjeto/ModalProjeto';
+import { escolherComposicaoDaPrevia, sortearComposicoes, type ComposicoesSelecionadas } from '../ModalProjeto/composicoesNarrativas';
 
 type PropriedadesSecaoProjetos = {
   aoDefinirDestinoControles: (elemento: HTMLElement | null) => void;
 };
 
+type Abertura = { projeto: string; composicoes?: ComposicoesSelecionadas };
+
+function abrirHomologacao(): Abertura | null {
+  if (import.meta.env.MODE !== 'homologacao') return null;
+  const consulta = new URLSearchParams(window.location.search);
+  const projeto = consulta.get('projeto');
+  const numero = projeto && escolherComposicaoDaPrevia(projeto, consulta.get('composicao'));
+  return projeto && numero
+    ? { projeto, composicoes: { desktop: numero, mobile: numero } }
+    : null;
+}
+
 function SecaoProjetos({
   aoDefinirDestinoControles,
 }: PropriedadesSecaoProjetos) {
   const { idioma, traducao } = useIdioma();
-  const [idProjetoSelecionado, setIdProjetoSelecionado] =
-    useState<string | null>(null);
-  const [projetosExpandidos, setProjetosExpandidos] = useState(false);
+  const [abertura, definirAbertura] = useState(abrirHomologacao);
+  const ultimasComposicoes = useRef<Record<string, ComposicoesSelecionadas | undefined>>(
+    abertura?.composicoes ? { [abertura.projeto]: abertura.composicoes } : {},
+  );
   const acionadorModalRef = useRef<HTMLButtonElement | null>(null);
   // Emojis! permanece cadastrado para uma versão futura.
   const projetosTraduzidos = projetos
     .filter((projeto) => projeto.id !== "emojis")
     .map((projeto) => traduzirProjeto(projeto, idioma));
   const projetoSelecionado =
-    projetosTraduzidos.find(({ id }) => id === idProjetoSelecionado) ?? null;
+    projetosTraduzidos.find(({ id }) => id === abertura?.projeto) ?? null;
 
   const abrirModal = (projeto: Projeto, acionador: HTMLButtonElement) => {
     acionadorModalRef.current = acionador;
-    setIdProjetoSelecionado(projeto.id);
+    const composicoes = sortearComposicoes(projeto.id, ultimasComposicoes.current[projeto.id]);
+    ultimasComposicoes.current[projeto.id] = composicoes;
+    definirAbertura({ projeto: projeto.id, composicoes });
   };
 
   const fecharModal = () => {
     acionadorModalRef.current?.focus({ preventScroll: true });
+    if (import.meta.env.MODE === 'homologacao' && !acionadorModalRef.current && abertura) {
+      document.getElementById(`titulo-card-${abertura.projeto}`)?.closest('article')
+        ?.querySelector('button')?.focus();
+    }
     acionadorModalRef.current = null;
-    setIdProjetoSelecionado(null);
+    definirAbertura(null);
   };
-
-  const renderizarLista = (lista: Projeto[]) => (
-    <ul className="lista-cards-projetos" role="list">
-      {lista.map((projeto) => (
-        <li className="item-projeto" key={projeto.id}>
-          <CardProjeto projeto={projeto} aoAbrirDetalhes={abrirModal} />
-        </li>
-      ))}
-    </ul>
-  );
 
   return (
     <>
@@ -58,33 +68,20 @@ function SecaoProjetos({
         </header>
 
         <div className="rolagem-projetos">
-          {renderizarLista(projetosTraduzidos.slice(0, 4))}
-          <button
-            type="button"
-            className="botao-acao botao-completo alternar-projetos"
-            aria-controls="projetos-adicionais"
-            aria-expanded={projetosExpandidos}
-            onClick={() => setProjetosExpandidos((expandido) => !expandido)}
-          >
-            {projetosExpandidos
-              ? traducao.projetos.verMenosProjetos
-              : traducao.projetos.verMaisProjetos}
-          </button>
-          <div
-            id="projetos-adicionais"
-            className="projetos-adicionais"
-            data-expandido={projetosExpandidos}
-          >
-            <div className="recorte-projetos-adicionais">
-              {renderizarLista(projetosTraduzidos.slice(4))}
-            </div>
-          </div>
+          <ul className="lista-cards-projetos" role="list">
+            {projetosTraduzidos.map((projeto) => (
+              <li className="item-projeto" key={projeto.id}>
+                <CardProjeto projeto={projeto} aoAbrirDetalhes={abrirModal} />
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       {projetoSelecionado && (
         <ModalProjeto
           projeto={projetoSelecionado}
+          composicoes={abertura?.composicoes}
           aoFechar={fecharModal}
           aoDefinirDestinoControles={aoDefinirDestinoControles}
         />

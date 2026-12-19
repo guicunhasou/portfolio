@@ -1,21 +1,21 @@
 import { estudosProjetos, titulosEstudo, topicosEstudo } from '../../data/estudosProjetos';
+import { narrativasProjetos } from '../../data/narrativasProjetos';
 import { useIdioma } from '../../idiomas/IdiomaContexto';
 import type { Projeto } from '../../types/projeto';
-import EstudoEditorial from './EstudoEditorial';
-import { ilustracoesEditoriais } from './ilustracoesEditoriais';
+import NarrativaProjeto from './NarrativaProjeto';
+import type { ComposicoesSelecionadas } from './composicoesNarrativas';
 
-function DetalhesProjeto({ projeto }: { projeto: Projeto }) {
+function DetalhesProjeto({ projeto, composicoes }: { projeto: Projeto; composicoes?: ComposicoesSelecionadas }) {
   const { idioma, traducao } = useIdioma();
   const estudo = estudosProjetos[projeto.id]?.[idioma];
   const titulos = titulosEstudo[idioma];
   const temEquipe = Boolean(projeto.colaboradores?.length);
-  const artes = ilustracoesEditoriais[projeto.id];
-  const editorial = estudo && artes;
+  const narrativa = narrativasProjetos[projeto.id]?.[idioma];
 
   return (
-    <div className="detalhes-projeto-modal" data-estudo-editorial={editorial ? projeto.id : undefined}>
-      {editorial ? (
-        <EstudoEditorial artes={editorial} descricaoCurta={projeto.descricaoCurta} estudo={estudo} temEquipe={temEquipe} />
+    <div className="detalhes-projeto-modal" data-estudo-editorial={narrativa ? projeto.id : undefined}>
+      {narrativa ? (
+        <NarrativaProjeto projeto={projeto.id} paragrafos={narrativa} composicoes={composicoes} />
       ) : (
         <>
           <p className="contexto-estudo">{estudo?.contexto ?? projeto.descricaoCompleta}</p>
