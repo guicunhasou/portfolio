@@ -1,0 +1,45 @@
+.retrato-planos {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.foto-perfil .retrato-pessoa {
+  -webkit-mask: var(--retrato-mascara) center / 100% 100% no-repeat;
+  mask: var(--retrato-mascara) center / 100% 100% no-repeat;
+}
+
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html:not([data-pausar-animacoes="true"]):not([data-reduzir-movimento="true"]) {
+    .retrato-planos {
+      transition: opacity 160ms ease 230ms;
+    }
+
+    .foto-perfil[data-retrato-ativo] .retrato-planos {
+      --retrato-zoom-fundo: 1.055;
+      --retrato-zoom-pessoa: 1.12;
+      opacity: 1;
+      transition-delay: 0ms;
+    }
+
+    .foto-perfil .retrato-planos img {
+      transition: transform 340ms cubic-bezier(0.22, 0.77, 0.25, 1);
+    }
+
+    .foto-perfil[data-retrato-ativo] .retrato-planos img {
+      transition-duration: 170ms;
+    }
+
+    .retrato-fundo {
+      transform: translate3d(calc(var(--retrato-x, 0) * -2.3%), calc(var(--retrato-y, 0) * -1.7%), 0)
+        scale(var(--retrato-zoom-fundo, 1));
+    }
+
+    .retrato-pessoa {
+      transform-origin: 50% 43%;
+      transform: translate3d(calc(var(--retrato-x, 0) * 2.55%), calc(var(--retrato-y, 0) * 2.12%), 0)
+        scale(var(--retrato-zoom-pessoa, 1));
+    }
+  }
+}

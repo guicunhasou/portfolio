@@ -112,7 +112,6 @@
 
 .foto-perfil {
   --escala-enquadramento: 1.03;
-  --escala-zoom-imagem: calc(1.15 / var(--escala-enquadramento));
   --expansao-foto: calc((var(--escala-enquadramento) - 1) * 100%);
 
   position: relative;
