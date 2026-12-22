@@ -19,7 +19,13 @@
     .foto-perfil[data-retrato-ativo] .retrato-planos {
       --retrato-zoom-fundo: 1.055;
       --retrato-zoom-pessoa: 1.12;
-      opacity: 1;
+      &[data-prontos] {
+        opacity: 1;
+
+        @starting-style {
+          opacity: 0;
+        }
+      }
       transition-delay: 0ms;
     }
 

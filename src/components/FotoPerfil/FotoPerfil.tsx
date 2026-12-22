@@ -42,19 +42,34 @@ function FotoPerfil({ mobile }: { mobile: RetratoMobile }) {
   const quadro = useRef<number | null>(null);
   const ponto = useRef({ x: 0, y: 0 });
   const preparacao = useRef(false);
+  const planosRef = useRef<HTMLDivElement>(null);
+  const [planosMontados, montarPlanos] = useState(false);
   const [planosProntos, definirPlanosProntos] = useState(false);
 
   const prepararPlanos = useCallback(() => {
     if (preparacao.current) return;
     preparacao.current = true;
-    void Promise.all([decodificar(fundoPerfil), decodificar(mascaraPerfil)])
-      .then(() => definirPlanosProntos(true))
-      .catch(() => { /* O retrato original continua disponível se algum plano falhar. */ });
+    montarPlanos(true);
   }, []);
 
   useEffect(() => {
     if (mobile.preparar) prepararPlanos();
   }, [mobile.preparar, prepararPlanos]);
+
+  useEffect(() => {
+    const planos = planosRef.current;
+    if (!planosMontados || !planos) return;
+
+    let vigente = true;
+    const imagens = Array.from(planos.querySelectorAll('img'), imagem => imagem.decode());
+    void Promise.all([decodificar(mascaraPerfil), ...imagens])
+      .then(() => {
+        if (vigente) definirPlanosProntos(true);
+      })
+      .catch(() => { /* A foto original continua visível se a composição falhar. */ });
+
+    return () => { vigente = false; };
+  }, [planosMontados]);
 
   function cancelarQuadro() {
     if (quadro.current === null) return;
@@ -114,8 +129,14 @@ function FotoPerfil({ mobile }: { mobile: RetratoMobile }) {
       onDragStart={(evento) => { if (mobile.toque) evento.preventDefault(); }}
     >
       <img {...fontesRetrato} alt={traducao.perfil.fotoAlt} draggable={mobile.toque ? false : undefined} />
-      {planosProntos && (
-        <div className="retrato-planos" aria-hidden="true" style={{ '--retrato-mascara': `url("${mascaraPerfil}")` } as CSSProperties}>
+      {planosMontados && (
+        <div
+          ref={planosRef}
+          className="retrato-planos"
+          data-prontos={planosProntos ? '' : undefined}
+          aria-hidden="true"
+          style={{ '--retrato-mascara': `url("${mascaraPerfil}")` } as CSSProperties}
+        >
           <img src={fundoPerfil} className="retrato-fundo" alt="" width="800" height="800" draggable={mobile.toque ? false : undefined} />
           <img {...fontesRetrato} className="retrato-pessoa" alt="" draggable={mobile.toque ? false : undefined} />
         </div>
