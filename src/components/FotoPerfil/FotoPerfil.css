@@ -1,3 +1,35 @@
+.foto-perfil {
+  --sombra-recorte-retrato:
+    inset 0 3px 9px rgb(38 27 48 / 24%),
+    inset 0 1px 1px rgb(38 27 48 / 18%),
+    inset 0 -1px 0 rgb(255 255 255 / 40%);
+}
+
+:root[data-tema="escuro"] .foto-perfil {
+  --sombra-recorte-retrato:
+    inset 0 4px 10px rgb(3 12 8 / 38%),
+    inset 0 1px 1px rgb(3 12 8 / 26%),
+    inset 0 -1px 0 rgb(230 249 238 / 20%);
+}
+
+.foto-perfil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: var(--sombra-recorte-retrato);
+  pointer-events: none;
+}
+
+.foto-perfil .acionador-retrato:focus-visible { z-index: 2; }
+
+:root[data-contraste-reforcado="true"] .foto-perfil::after { content: none; }
+
+@media (forced-colors: active) {
+  .foto-perfil::after { content: none; }
+}
+
 .retrato-planos {
   position: absolute;
   inset: 0;

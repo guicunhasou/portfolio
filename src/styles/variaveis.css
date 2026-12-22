@@ -64,7 +64,6 @@
   --borda-card-ativa: rgb(102 66 138 / 42%);
   --sombra-card-interacao: 0 10px 24px rgb(64 48 80 / 12%);
   --sombra-suave: 0 14px 34px rgb(64 48 80 / 12%);
-  --sombra-foto: 0 16px 40px rgb(64 48 80 / 16%);
   --fundo-tag-modal: #eee5f3;
   --texto-tag-modal: var(--profundo);
   --borda-tag-modal: #b99bcb;
@@ -83,9 +82,10 @@
   --detalhe-icone-acessibilidade: rgb(102 66 138 / 78%);
   --borda-controle-experiencia: rgb(255 255 255 / 52%);
   --borda-controle-experiencia-aberto: rgb(255 255 255 / 60%);
-  --sombra-controle-experiencia:
-    inset 0 1px 0 rgb(255 255 255 / 62%), inset 0 -1px 0 rgb(64 48 80 / 6%),
-    0 12px 28px rgb(64 48 80 / 10%);
+  --reflexos-controle-experiencia:
+    inset 0 1px 0 rgb(255 255 255 / 62%), inset 0 -1px 0 rgb(64 48 80 / 6%);
+  --sombra-externa-controle-experiencia: 0 12px 28px rgb(64 48 80 / 10%);
+  --sombra-controle-experiencia: var(--reflexos-controle-experiencia), var(--sombra-externa-controle-experiencia);
   --sombra-controle-experiencia-aberto:
     inset 0 1px 0 rgb(255 255 255 / 66%), inset 0 -1px 0 rgb(64 48 80 / 7%),
     0 18px 36px rgb(64 48 80 / 14%);
@@ -171,7 +171,6 @@
   --borda-card-ativa: rgb(155 214 174 / 42%);
   --sombra-card-interacao: 0 10px 24px rgb(3 12 8 / 26%);
   --sombra-suave: 0 16px 38px rgb(3 12 8 / 32%);
-  --sombra-foto: 0 18px 44px rgb(3 12 8 / 38%);
   --fundo-tag-modal: #32473d;
   --texto-tag-modal: var(--texto-principal);
   --borda-tag-modal: #668573;
@@ -187,9 +186,9 @@
     linear-gradient(180deg, rgb(53 72 62 / 8%), rgb(21 34 28 / 12%));
   --borda-controle-experiencia: rgb(223 245 230 / 18%);
   --borda-controle-experiencia-aberto: rgb(223 245 230 / 24%);
-  --sombra-controle-experiencia:
-    inset 0 1px 0 rgb(238 255 244 / 16%), inset 0 -1px 0 rgb(4 13 9 / 16%),
-    0 14px 30px rgb(3 12 8 / 24%);
+  --reflexos-controle-experiencia:
+    inset 0 1px 0 rgb(238 255 244 / 16%), inset 0 -1px 0 rgb(4 13 9 / 16%);
+  --sombra-externa-controle-experiencia: 0 14px 30px rgb(3 12 8 / 24%);
   --sombra-controle-experiencia-aberto:
     inset 0 1px 0 rgb(238 255 244 / 18%), inset 0 -1px 0 rgb(4 13 9 / 18%),
     0 18px 36px rgb(3 12 8 / 28%);

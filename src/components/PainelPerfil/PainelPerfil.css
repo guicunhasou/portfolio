@@ -120,7 +120,6 @@
   overflow: hidden;
   border: 1px solid var(--borda-suave);
   border-radius: 50%;
-  box-shadow: var(--sombra-suave);
 }
 
 .foto-perfil img {
@@ -319,7 +318,6 @@
     width: min(100%, 20vw, clamp(9.375rem, 31.25dvh, 19.219rem));
     aspect-ratio: 1 / 1;
     border-radius: 50%;
-    box-shadow: var(--sombra-foto);
   }
 }
 

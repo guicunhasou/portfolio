@@ -1,5 +1,10 @@
 .card-projeto {
   --altura-arte: clamp(10.2rem, 48vw, 15rem);
+  --margem-painel: 11px;
+  --acrescimo-margem-painel: calc(var(--margem-painel) - 0.36rem);
+  --preenchimento-painel: 0.85rem;
+  --borda-card: var(--borda-controle-experiencia);
+  --sombra-card: var(--sombra-externa-controle-experiencia);
   --texto-capa: #181121;
   --vidro-capa: rgb(249 245 251 / 55%);
   --borda-vidro-capa: rgb(255 255 255 / 55%);
@@ -9,14 +14,31 @@
   width: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(var(--altura-arte), 1fr) auto;
+  /* Compensa a margem inferior do painel para preservar a altura externa. */
+  grid-template-rows: minmax(calc(var(--altura-arte) - var(--acrescimo-margem-painel)), 1fr) auto;
   overflow: clip;
-  border: 1px solid var(--borda-suave);
+  border: 1px solid var(--borda-card);
   border-radius: clamp(24px, 5vw, 36px);
   background: var(--fundo-card);
+  box-shadow: var(--sombra-card);
   cursor: pointer;
   transition: border-color var(--duracao-curta) ease, box-shadow var(--duracao-curta) ease;
 }
+
+.card-projeto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 1px 2px color-mix(in srgb, var(--borda-controle-experiencia-aberto) 64%, var(--foco-claro)),
+    inset 0 -1px 0 var(--borda-controle-experiencia),
+    var(--reflexos-controle-experiencia);
+  pointer-events: none;
+}
+
+:root[data-contraste-reforcado="true"] .card-projeto::after { content: none; }
 
 :root[data-tema="escuro"] .card-projeto {
   --texto-capa: #f9f3ff;
@@ -25,6 +47,8 @@
 }
 
 :root[data-contraste-reforcado="true"] .card-projeto {
+  --borda-card: var(--borda-suave);
+  --sombra-card: none;
   --vidro-capa: #fff;
   --texto-capa: #141018;
   --borda-vidro-capa: #141018;
@@ -83,8 +107,8 @@
   position: relative;
   grid-row: 2;
   container: texto-capa / inline-size;
-  margin: 0 0.36rem 0.36rem;
-  padding: 0.65rem 0.85rem 0.76rem;
+  margin: 0 var(--margem-painel) var(--margem-painel);
+  padding: 0.65rem max(0.4rem, calc(var(--preenchimento-painel) - var(--acrescimo-margem-painel))) 0.76rem;
   border: 1px solid var(--borda-vidro-capa);
   border-radius: clamp(13px, 2vw, 19px);
   background-color: var(--vidro-capa);
@@ -142,6 +166,8 @@
 @media (min-width: 1025px) {
   .card-projeto {
     --altura-arte: clamp(4.5rem, 10.8dvh, 6.4rem);
+    --margem-painel: 9px;
+    --preenchimento-painel: 0.72rem;
     border-radius: clamp(18px, 2vw, 29px);
   }
 
@@ -151,7 +177,7 @@
     width: var(--arte-largura);
   }
 
-  .conteudo-projeto { padding: 0.46rem 0.72rem 0.58rem; }
+  .conteudo-projeto { padding-block: 0.46rem 0.58rem; }
   .textos-projeto h3 { font-size: clamp(1rem, 1.22vw, 1.18rem); }
   .textos-projeto p { font-size: clamp(0.79rem, 0.9vw, 0.89rem); line-height: 1.34; }
 }
@@ -233,6 +259,7 @@
 }
 
 @media (forced-colors: active) {
+  .card-projeto::after { content: none; }
   .conteudo-projeto { background: Canvas; color: CanvasText; border-block-start-color: CanvasText; }
   .card-projeto:has(.acionador-card:focus-visible) { outline-color: Highlight; }
 }
