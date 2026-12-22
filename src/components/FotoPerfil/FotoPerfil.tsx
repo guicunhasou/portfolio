@@ -1,11 +1,23 @@
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import fotoPerfil from '../../assets/imagens/perfil.webp';
 import fotoPerfil480 from '../../assets/imagens/perfil-480.webp';
 import fotoPerfil800 from '../../assets/imagens/perfil-800.webp';
 import fundoPerfil from '../../assets/imagens/retrato-fundo-2286.webp';
 import mascaraPerfil from '../../assets/imagens/retrato-mascara-2286.png';
 import { useIdioma } from '../../idiomas/IdiomaContexto';
+import { rotulosInclinacao } from '../../movimento/rotulosInclinacao';
+import type { ToqueRetrato } from '../../movimento/cenasMobile';
+import type { ControleInclinacao } from '../../movimento/useMovimentoMobile';
+import { useGestoRetrato } from '../../movimento/useGestoRetrato';
 import './FotoPerfil.css';
+
+export type RetratoMobile = {
+  preparar: boolean;
+  toque: boolean;
+  ativo: boolean;
+  inclinacao: ControleInclinacao;
+  atualizar: (toque: ToqueRetrato) => void;
+};
 
 const fontesRetrato = {
   src: fotoPerfil,
@@ -23,12 +35,26 @@ function decodificar(src: string) {
   return recurso.decode();
 }
 
-function FotoPerfil() {
-  const { traducao } = useIdioma();
+function FotoPerfil({ mobile }: { mobile: RetratoMobile }) {
+  const { idioma, traducao } = useIdioma();
+  const rotulos = rotulosInclinacao[idioma];
+  const gesto = useGestoRetrato(mobile.ativo, mobile.atualizar);
   const quadro = useRef<number | null>(null);
   const ponto = useRef({ x: 0, y: 0 });
   const preparacao = useRef(false);
   const [planosProntos, definirPlanosProntos] = useState(false);
+
+  const prepararPlanos = useCallback(() => {
+    if (preparacao.current) return;
+    preparacao.current = true;
+    void Promise.all([decodificar(fundoPerfil), decodificar(mascaraPerfil)])
+      .then(() => definirPlanosProntos(true))
+      .catch(() => { /* O retrato original continua disponível se algum plano falhar. */ });
+  }, []);
+
+  useEffect(() => {
+    if (mobile.preparar) prepararPlanos();
+  }, [mobile.preparar, prepararPlanos]);
 
   function cancelarQuadro() {
     if (quadro.current === null) return;
@@ -47,12 +73,7 @@ function FotoPerfil() {
     ponto.current = { x: evento.clientX, y: evento.clientY };
     if (!figura.dataset.retratoAtivo) figura.dataset.retratoAtivo = 'true';
 
-    if (!preparacao.current) {
-      preparacao.current = true;
-      void Promise.all([decodificar(fundoPerfil), decodificar(mascaraPerfil)])
-        .then(() => definirPlanosProntos(true))
-        .catch(() => { /* O retrato original continua disponível se algum plano falhar. */ });
-    }
+    prepararPlanos();
 
     if (quadro.current !== null) return;
     quadro.current = requestAnimationFrame(() => {
@@ -73,13 +94,45 @@ function FotoPerfil() {
   }
 
   return (
-    <figure className="foto-perfil" onPointerMove={mover} onPointerLeave={repousar} onPointerCancel={repousar}>
-      <img {...fontesRetrato} alt={traducao.perfil.fotoAlt} />
+    <figure
+      ref={gesto.figura}
+      className="foto-perfil"
+      data-retrato-toque={mobile.toque ? '' : undefined}
+      onPointerDown={gesto.iniciar}
+      onPointerMove={(evento) => {
+        if (evento.pointerType === 'touch') gesto.arrastar(evento);
+        else mover(evento);
+      }}
+      onPointerUp={gesto.soltar}
+      onPointerLeave={repousar}
+      onPointerCancel={(evento) => {
+        gesto.soltar(evento);
+        repousar(evento);
+      }}
+      onLostPointerCapture={gesto.soltar}
+      onContextMenu={(evento) => { if (mobile.toque) evento.preventDefault(); }}
+      onDragStart={(evento) => { if (mobile.toque) evento.preventDefault(); }}
+    >
+      <img {...fontesRetrato} alt={traducao.perfil.fotoAlt} draggable={mobile.toque ? false : undefined} />
       {planosProntos && (
         <div className="retrato-planos" aria-hidden="true" style={{ '--retrato-mascara': `url("${mascaraPerfil}")` } as CSSProperties}>
-          <img src={fundoPerfil} className="retrato-fundo" alt="" width="800" height="800" />
-          <img {...fontesRetrato} className="retrato-pessoa" alt="" />
+          <img src={fundoPerfil} className="retrato-fundo" alt="" width="800" height="800" draggable={mobile.toque ? false : undefined} />
+          <img {...fontesRetrato} className="retrato-pessoa" alt="" draggable={mobile.toque ? false : undefined} />
         </div>
+      )}
+      {mobile.inclinacao.disponivel && (
+        <button
+          type="button"
+          className="acionador-retrato"
+          aria-label={rotulos.retrato}
+          aria-disabled={!mobile.inclinacao.podeAtivar}
+          tabIndex={mobile.inclinacao.podeAtivar ? 0 : -1}
+          onClick={(evento) => {
+            if ((!gesto.consumiu.current || evento.detail === 0) && mobile.inclinacao.podeAtivar) {
+              mobile.inclinacao.alternar();
+            }
+          }}
+        />
       )}
     </figure>
   );

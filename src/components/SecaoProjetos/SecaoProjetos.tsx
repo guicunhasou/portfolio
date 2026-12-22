@@ -1,9 +1,11 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { projetos } from '../../data/projetos';
 import { useIdioma } from '../../idiomas/IdiomaContexto';
 import { traduzirProjeto } from '../../idiomas/traducoes';
 import type { Projeto } from '../../types/projeto';
 import CardProjeto from '../CardProjeto/CardProjeto';
+import { prepararDetalhes } from '../ModalProjeto/prepararDetalhes';
+import { movimentoMobileAtivo } from '../../movimento/useMovimentoMobile';
 import ModalProjeto from '../ModalProjeto/ModalProjeto';
 import { escolherComposicaoDaPrevia, sortearComposicoes, type ComposicoesSelecionadas } from '../ModalProjeto/composicoesNarrativas';
 
@@ -31,6 +33,18 @@ function SecaoProjetos({
   const ultimasComposicoes = useRef<Record<string, ComposicoesSelecionadas | undefined>>(
     abertura?.composicoes ? { [abertura.projeto]: abertura.composicoes } : {},
   );
+  useEffect(() => {
+    if (!matchMedia('(any-pointer: coarse)').matches) return;
+    const preparar = () => { if (!document.hidden) void prepararDetalhes().catch(() => {}); };
+    const iniciar = () => window.requestIdleCallback
+      ? window.requestIdleCallback(preparar, { timeout: 400 })
+      : window.setTimeout(preparar, 260);
+    const tarefa = iniciar();
+    return () => {
+      if (window.cancelIdleCallback) window.cancelIdleCallback(tarefa);
+      else clearTimeout(tarefa);
+    };
+  }, []);
   const acionadorModalRef = useRef<HTMLButtonElement | null>(null);
   // Emojis! permanece cadastrado para uma versão futura.
   const projetosTraduzidos = projetos
@@ -62,6 +76,9 @@ function SecaoProjetos({
         id="projetos"
         className="secao-projetos"
         aria-labelledby="titulo-projetos"
+        onPointerDown={(evento) => {
+          if (evento.pointerType === 'touch' && movimentoMobileAtivo()) void prepararDetalhes().catch(() => {});
+        }}
       >
         <header className="cabecalho-projetos">
           <h2 id="titulo-projetos">{traducao.projetos.tituloSecao}</h2>
@@ -82,6 +99,7 @@ function SecaoProjetos({
         <ModalProjeto
           projeto={projetoSelecionado}
           composicoes={abertura?.composicoes}
+          origem={acionadorModalRef.current}
           aoFechar={fecharModal}
           aoDefinirDestinoControles={aoDefinirDestinoControles}
         />

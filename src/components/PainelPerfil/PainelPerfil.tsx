@@ -1,8 +1,8 @@
 import { useIdioma } from '../../idiomas/IdiomaContexto';
-import FotoPerfil from '../FotoPerfil/FotoPerfil';
+import FotoPerfil, { type RetratoMobile } from '../FotoPerfil/FotoPerfil';
 import LinksSociais from '../LinksSociais/LinksSociais';
 
-function PainelPerfil() {
+function PainelPerfil({ retratoMobile }: { retratoMobile: RetratoMobile }) {
   const { traducao } = useIdioma();
 
   return (
@@ -38,7 +38,7 @@ function PainelPerfil() {
         <LinksSociais />
       </div>
 
-      <FotoPerfil />
+      <FotoPerfil mobile={retratoMobile} />
     </section>
   );
 }
