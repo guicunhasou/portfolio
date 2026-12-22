@@ -1,6 +1,8 @@
-import { lazy, Suspense, useCallback, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { Suspense, useCallback, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import experiencias from '../../data/experiencias';
 import { useIdioma } from '../../idiomas/IdiomaContexto';
+import { movimentoMobileAtivo } from '../../movimento/useMovimentoMobile';
+import { capturarCard, transicaoModalMobile, type TransicaoMobile } from '../../movimento/transicaoModalMobile';
 import type { Projeto } from '../../types/projeto';
 import CabecalhoProjeto from './CabecalhoProjeto';
 import ExperienciaIncorporada from './ExperienciaIncorporada';
@@ -9,6 +11,7 @@ import type { ComposicoesSelecionadas } from './composicoesNarrativas';
 
 type PropriedadesModalProjeto = {
   projeto: Projeto;
+  origem: HTMLElement | null;
   composicoes?: ComposicoesSelecionadas;
   aoFechar: () => void;
   aoDefinirDestinoControles: (elemento: HTMLElement | null) => void;
@@ -16,9 +19,9 @@ type PropriedadesModalProjeto = {
 
 type EstadoDemonstracao = 'inicial' | 'aberta' | 'recolhida';
 
-const DetalhesProjeto = lazy(() => import('./DetalhesProjeto'));
+import { obterDetalhes } from './prepararDetalhes';
 
-function ModalProjeto({ projeto, composicoes, aoFechar, aoDefinirDestinoControles }: PropriedadesModalProjeto) {
+function ModalProjeto({ projeto, composicoes, origem, aoFechar, aoDefinirDestinoControles }: PropriedadesModalProjeto) {
   const { traducao } = useIdioma();
   const rotulos = traducao.projetos.experiencia;
   const experiencia = experiencias[projeto.id];
@@ -27,6 +30,13 @@ function ModalProjeto({ projeto, composicoes, aoFechar, aoDefinirDestinoControle
     ? `https://guicunha.com.br${experiencia.caminhoPublico}`
     : projeto.links.find(({ tipo }) => tipo === 'site')?.url;
   const dialogoRef = useRef<HTMLDialogElement>(null);
+  const transicao = useRef<TransicaoMobile | undefined>(undefined);
+  const trocandoPainel = useRef(false);
+  const fechando = useRef(false);
+  const liberarRolagem = useRef<(() => void) | null>(null);
+  const rolagemDaNarrativa = useRef(0);
+  const narrativaRef = useRef<HTMLElement>(null);
+  const experienciaRef = useRef<HTMLElement>(null);
   const fecharRef = useRef<HTMLButtonElement>(null);
   const demonstracaoRef = useRef<HTMLButtonElement>(null);
   const [demonstracao, setDemonstracao] = useState<EstadoDemonstracao>('inicial');
@@ -34,6 +44,7 @@ function ModalProjeto({ projeto, composicoes, aoFechar, aoDefinirDestinoControle
   const demonstrando = demonstracao === 'aberta';
   const imagemPrevia = experiencia?.imagemPrevia;
   const temPrevia = Boolean(incorporacao || imagemPrevia || projeto.imagensModal?.length);
+  const DetalhesProjeto = obterDetalhes();
   const areaId = `area-${projeto.id}`;
   const tituloId = `titulo-modal-${projeto.id}`;
 
@@ -54,25 +65,105 @@ function ModalProjeto({ projeto, composicoes, aoFechar, aoDefinirDestinoControle
     window.addEventListener('resize', ajustarViewport);
     viewport?.addEventListener('resize', ajustarViewport);
     viewport?.addEventListener('scroll', ajustarViewport);
+    const aberturaMobile = movimentoMobileAtivo();
+    const ponte = aberturaMobile ? capturarCard(origem) : undefined;
+    if (document.documentElement.dataset.entradaMobile === 'true') {
+      const corpo = document.body;
+      const x = window.scrollX;
+      const y = window.scrollY;
+      // O diálogo nativo pode zerar o scroll do documento. A posição visual do card fica ancorada.
+      corpo.style.setProperty('--modal-rolagem-x', `${-x}px`);
+      corpo.style.setProperty('--modal-rolagem-y', `${-y}px`);
+      corpo.dataset.rolagemModal = '';
+      liberarRolagem.current = () => {
+        delete corpo.dataset.rolagemModal;
+        corpo.style.removeProperty('--modal-rolagem-x');
+        corpo.style.removeProperty('--modal-rolagem-y');
+        corpo.classList.remove('modal-aberto', 'modal-saindo-mobile');
+        if (window.scrollX !== x || window.scrollY !== y) {
+          window.scrollTo({ left: x, top: y, behavior: 'instant' });
+        }
+        liberarRolagem.current = null;
+      };
+    }
+    if (aberturaMobile) dialogo.dataset.transicaoMobile = '';
     document.body.classList.add('modal-aberto');
     if (!dialogo.open) {
       dialogo.showModal();
     }
     fecharRef.current?.focus({ preventScroll: true });
+    if (aberturaMobile) {
+      transicao.current = transicaoModalMobile(dialogo, ponte, false);
+      const entrada = transicao.current;
+      void entrada?.termino.then(() => {
+        if (transicao.current === entrada) transicao.current = undefined;
+      }, () => {});
+    }
+    const preferencias = new MutationObserver(() => {
+      if (!movimentoMobileAtivo()) transicao.current?.concluir();
+    });
+    preferencias.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-movimento-mobile', 'data-reduzir-movimento', 'data-pausar-animacoes'],
+    });
+    const finalizarEmSegundoPlano = () => {
+      if (document.hidden) transicao.current?.concluir();
+    };
+    document.addEventListener('visibilitychange', finalizarEmSegundoPlano);
     return () => {
       window.removeEventListener('resize', ajustarViewport);
       viewport?.removeEventListener('resize', ajustarViewport);
       viewport?.removeEventListener('scroll', ajustarViewport);
-      document.body.classList.remove('modal-aberto');
+      preferencias.disconnect();
+      document.removeEventListener('visibilitychange', finalizarEmSegundoPlano);
+      transicao.current?.cancelar();
+      transicao.current = undefined;
+      delete dialogo.dataset.transicaoMobile;
+      delete dialogo.dataset.saindoMobile;
+      liberarRolagem.current?.();
+      document.body.classList.remove('modal-aberto', 'modal-saindo-mobile');
     };
-  }, []);
+  }, [origem]);
+
+  useLayoutEffect(() => {
+    if (!trocandoPainel.current) return;
+    trocandoPainel.current = false;
+    const painel = demonstrando ? experienciaRef.current : narrativaRef.current;
+    if (!painel) return;
+    if (!demonstrando) painel.scrollTop = rolagemDaNarrativa.current;
+    if (!movimentoMobileAtivo() || !painel.animate) return;
+    const efeito = painel.animate(
+      [{ opacity: 0.55, transform: `translateY(${demonstrando ? 9 : -7}px)` }, { opacity: 1, transform: 'none' }],
+      { duration: 190, easing: 'ease-out' },
+    );
+    return () => efeito.cancel();
+  }, [demonstrando]);
 
   const fechar = () => {
-    dialogoRef.current?.close();
-    aoFechar();
+    if (fechando.current) return;
+    const dialogo = dialogoRef.current;
+    const concluir = () => {
+      dialogo?.close();
+      liberarRolagem.current?.();
+      aoFechar();
+    };
+    if (!dialogo) return concluir();
+    transicao.current?.cancelar();
+    const saida = transicaoModalMobile(dialogo, capturarCard(origem), true);
+    if (!saida) return concluir();
+    fechando.current = true;
+    transicao.current = saida;
+    dialogo.dataset.saindoMobile = '';
+    document.body.classList.add('modal-saindo-mobile');
+    void saida.termino.then(concluir, () => {});
   };
 
   const alternarDemonstracao = () => {
+    if (fechando.current) return;
+    if (liberarRolagem.current || movimentoMobileAtivo()) {
+      trocandoPainel.current = true;
+      if (!demonstrando) rolagemDaNarrativa.current = narrativaRef.current?.scrollTop ?? 0;
+    }
     setDemonstracao(demonstrando ? 'recolhida' : 'aberta');
     demonstracaoRef.current?.focus({ preventScroll: true });
   };
@@ -146,14 +237,14 @@ function ModalProjeto({ projeto, composicoes, aoFechar, aoDefinirDestinoControle
         />
 
         <div className="area-modal" id={areaId}>
-          <section className="painel-texto-modal" aria-label={traducao.projetos.conteudoProjeto} tabIndex={0} hidden={demonstrando}>
+          <section ref={narrativaRef} className="painel-texto-modal" aria-label={traducao.projetos.conteudoProjeto} tabIndex={0} hidden={demonstrando}>
             <Suspense fallback={<p role="status">{rotulos.carregandoSobre}</p>}>
               <DetalhesProjeto projeto={projeto} composicoes={composicoes} />
             </Suspense>
           </section>
 
           {demonstracao !== 'inicial' && (
-            <section className="painel-experiencia" aria-label={rotulos.verPrevia} hidden={!demonstrando}>
+            <section ref={experienciaRef} className="painel-experiencia" aria-label={rotulos.verPrevia} hidden={!demonstrando}>
               <div className="palco-experiencia">
                 <div className="moldura-dispositivo" data-dispositivo={experiencia?.dispositivo ?? 'macbook'}>
                   <div className="tela-dispositivo">

@@ -1,0 +1,171 @@
+body[data-rolagem-modal].modal-aberto {
+  position: fixed;
+  top: var(--modal-rolagem-y);
+  left: var(--modal-rolagem-x);
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-movimento-mobile]:not([data-pausar-animacoes="true"]):not([data-reduzir-movimento="true"]) {
+    .imagem-projeto .grafismo-capa {
+      transform: translate3d(var(--mobile-grafismo-x, 0px), var(--mobile-grafismo-y, 0px), 0);
+    }
+
+    .imagem-projeto .camada-parallax {
+      transform: translate3d(var(--mobile-x, 0px), var(--mobile-y, 0px), 0) rotate(var(--mobile-giro, 0deg));
+      transition: none;
+    }
+
+    .card-projeto[data-capa-ativa] .imagem-projeto .camada-parallax img {
+      transform: none;
+    }
+
+    .imagem-projeto .recorte-capa {
+      transform: none;
+      transition: transform 200ms cubic-bezier(.2,.76,.24,1);
+    }
+
+    .imagem-projeto [data-papel="fundo"] { --toque-profundidade: -0.45; }
+    .imagem-projeto [data-papel="principal"] { --toque-profundidade: 0.72; }
+    .imagem-projeto [data-papel="frente"] { --toque-profundidade: 1.1; }
+
+    .card-projeto:has(.acionador-card[data-pressao-mobile]) .imagem-projeto .recorte-capa {
+      transform: perspective(480px)
+        rotateX(calc(var(--toque-giro-x, 0deg) * var(--toque-profundidade)))
+        rotateY(calc(var(--toque-giro-y, 0deg) * var(--toque-profundidade)))
+        translateZ(calc(9px * var(--toque-profundidade)));
+      transition-duration: 105ms;
+    }
+
+    .foto-perfil[data-retrato-toque] .retrato-planos {
+      opacity: 1;
+      transition: opacity 210ms ease;
+    }
+
+    .foto-perfil .retrato-planos img {
+      transition: none;
+    }
+
+    .foto-perfil .retrato-fundo {
+      transform: translate3d(var(--mobile-retrato-fundo-x, 0px), var(--mobile-retrato-fundo-y, 0px), 0) scale(1.12);
+    }
+
+    .foto-perfil .retrato-pessoa {
+      transform-origin: 50% 43%;
+      transform: translate3d(var(--mobile-retrato-x, 0px), var(--mobile-retrato-y, 0px), 0)
+        perspective(580px) rotateX(var(--mobile-retrato-inclinacao, 0deg))
+        rotateY(var(--mobile-retrato-horizonte, 0deg)) scale(var(--mobile-retrato-zoom, 1.047));
+    }
+
+    :is(button, a)[data-pressao-mobile]:not(.acionador-card) {
+      translate: 0 1px;
+      scale: 0.985;
+    }
+
+    :is(.painel-perfil, .secao-projetos, .rodape) {
+      transition: opacity 150ms ease;
+    }
+
+    body.modal-aberto .forma-lava {
+      animation-play-state: paused;
+    }
+
+    body.modal-aberto:not(.modal-saindo-mobile) .card-projeto {
+      transition: none;
+    }
+
+    body[data-rolagem-modal] .secao-projetos .conteudo-projeto,
+    .modal-projeto[data-ponte-mobile] :is(.conteudo-modal, .controle-experiencia),
+    .ponte-card-modal .conteudo-projeto {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    .ponte-card-modal .recorte-capa {
+      filter: none;
+    }
+
+    .ponte-card-modal {
+      position: absolute;
+      z-index: 2;
+      margin: 0;
+      pointer-events: none;
+      transform-origin: top left;
+      contain: layout paint;
+      overflow: hidden;
+      transition: none;
+      box-shadow: none;
+      background: var(--cenario-capa, var(--fundo-imagem));
+    }
+
+    .ponte-card-modal .imagem-projeto {
+      transform-origin: top center;
+      background: transparent;
+    }
+
+    .modal-projeto[data-transicao-mobile]::backdrop {
+      animation: surgir-anteparo-mobile 240ms ease both;
+    }
+
+    body.modal-saindo-mobile :is(.painel-perfil, .secao-projetos, .rodape) {
+      opacity: 1;
+    }
+
+    .modal-projeto[data-saindo-mobile]::backdrop {
+      animation: recolher-anteparo-mobile 220ms ease both;
+    }
+  }
+}
+
+@keyframes surgir-anteparo-mobile {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes recolher-anteparo-mobile {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.opcoes-acessibilidade .estado-inclinacao {
+  margin: 0;
+  padding-inline: 0.4rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.foto-perfil[data-retrato-toque] {
+  touch-action: pan-y pinch-zoom;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  isolation: isolate;
+  /* Keep the transformed children inside the same compositing clip in Safari. */
+  clip-path: circle(50%);
+}
+
+.foto-perfil[data-retrato-toque] img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+.acionador-retrato {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--texto-principal);
+  touch-action: inherit;
+  -webkit-touch-callout: none;
+}
+
+.acionador-retrato:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -6px;
+}

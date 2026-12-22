@@ -15,6 +15,8 @@ import {
   IDIOMAS_DISPONIVEIS,
   type Idioma,
 } from '../../idiomas/tipos';
+import { rotulosInclinacao } from '../../movimento/rotulosInclinacao';
+import type { ControleInclinacao } from '../../movimento/useMovimentoMobile';
 import IconeControle from '../IconeControle/IconeControle';
 
 type TipoControle = 'tema' | 'idioma' | 'acessibilidade';
@@ -99,8 +101,9 @@ function navegarGrupoOpcoes<T extends string>(
   });
 }
 
-function ControlesExperiencia() {
+function ControlesExperiencia({ inclinacao }: { inclinacao: ControleInclinacao }) {
   const { idioma, definirIdioma, traducao } = useIdioma();
+  const rotulosSensor = rotulosInclinacao[idioma];
   const {
     preferencias,
     acessibilidadeAtiva,
@@ -536,7 +539,7 @@ function ControlesExperiencia() {
                           key={preferencia}
                           onClick={() => alternarPreferencia(preferencia)}
                           onKeyDown={(evento) => {
-                            if (ultimaOpcao) {
+                            if (ultimaOpcao && !inclinacao.disponivel) {
                               encaminharFocoParaConteudo(evento, true);
                             }
                           }}
@@ -557,6 +560,28 @@ function ControlesExperiencia() {
                         </button>
                       );
                     })}
+                    {inclinacao.disponivel && (
+                      <>
+                        <button
+                          className="opcao-acessibilidade"
+                          type="button"
+                          role="switch"
+                          aria-checked={inclinacao.estado === 'ativa'}
+                          disabled={!aberto}
+                          tabIndex={aberto ? 0 : -1}
+                          onClick={inclinacao.alternar}
+                          onKeyDown={(evento) => encaminharFocoParaConteudo(evento, true)}
+                        >
+                          <span className="indicador-preferencia" aria-hidden="true"><span /></span>
+                          <span>{rotulosSensor.controle}</span>
+                        </button>
+                        <p className="estado-inclinacao" role="status" hidden={
+                          inclinacao.estado !== 'aguardando' && inclinacao.estado !== 'indisponivel'
+                        }>
+                          {inclinacao.estado === 'aguardando' ? rotulosSensor.aguardando : rotulosSensor.indisponivel}
+                        </p>
+                      </>
+                    )}
                   </div>
                 )}
               </section>
