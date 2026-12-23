@@ -37,17 +37,6 @@ body[data-rolagem-modal].modal-aberto {
       transition-duration: 105ms;
     }
 
-    .foto-perfil[data-retrato-toque] .retrato-planos {
-      &[data-prontos] {
-        opacity: 1;
-
-        @starting-style {
-          opacity: 0;
-        }
-      }
-      transition: opacity 210ms ease;
-    }
-
     .foto-perfil .retrato-planos img {
       transition: none;
     }

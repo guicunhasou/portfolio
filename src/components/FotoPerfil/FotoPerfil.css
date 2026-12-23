@@ -37,28 +37,32 @@
   opacity: 0;
 }
 
-.foto-perfil .retrato-pessoa {
-  -webkit-mask: var(--retrato-mascara) center / 100% 100% no-repeat;
-  mask: var(--retrato-mascara) center / 100% 100% no-repeat;
+.retrato-planos[data-prontos] {
+  opacity: 1;
+}
+
+.foto-perfil .retrato-fundo {
+  opacity: 0.3;
+}
+
+.foto-perfil .retrato-original {
+  transition: opacity 160ms ease;
+}
+
+.foto-perfil[data-retrato-pronto] .retrato-original {
+  opacity: 0;
+  pointer-events: none;
+}
+
+html[data-pausar-animacoes="true"] .foto-perfil .retrato-original {
+  transition: none;
 }
 
 @media (min-width: 1025px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   html:not([data-pausar-animacoes="true"]):not([data-reduzir-movimento="true"]) {
-    .retrato-planos {
-      transition: opacity 160ms ease 230ms;
-    }
-
     .foto-perfil[data-retrato-ativo] .retrato-planos {
       --retrato-zoom-fundo: 1.055;
       --retrato-zoom-pessoa: 1.12;
-      &[data-prontos] {
-        opacity: 1;
-
-        @starting-style {
-          opacity: 0;
-        }
-      }
-      transition-delay: 0ms;
     }
 
     .foto-perfil .retrato-planos img {
